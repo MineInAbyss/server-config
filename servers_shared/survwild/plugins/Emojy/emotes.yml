@@ -6,6 +6,11 @@ emotes:
     height: 30
     ascent: 30
     bitmapWidth: 3
+# Guild marker in lock info, a placeholder until guilds have emblems
+  - id: lock_guild
+    texture: mineinabyss:ui/mia_privating/lock_guild.png
+    height: 8
+    ascent: 7
 # chat emotes
   - id: caught
   - id: pog

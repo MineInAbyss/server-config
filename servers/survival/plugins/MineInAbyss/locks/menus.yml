@@ -1,0 +1,190 @@
+# Lore lines holding only an empty placeholder are removed
+stateEnabled: "<green>Enabled"
+stateDisabled: "<red>Disabled"
+stateMixed: "<yellow>Mixed, click to enable on all"
+roleAccess: "<green>Access <gray>(open)"
+roleBreak: "<gold>Break <gray>(open and break)"
+roleMixed: "<yellow>Mixed roles"
+# Players in the access list
+entry:
+  itemName: "<gold><player>"
+  lore:
+  - "<gray>Role: <role>"
+  - "<bulk_count>"
+  - "<yellow>Left click <gray>to switch role"
+  - "<red>Right click <gray>to remove"
+entryBulkCount: "<gray>On <present> of <total> locks"
+close:
+  slot: "0,5"
+  item:
+    type: "minecraft:barrier"
+    itemName: "<red><b>Close"
+addPlayerButton:
+  slot: "4,5"
+  item:
+    type: "minecraft:writable_book"
+    itemName: "<green><b>Add player"
+    lore:
+    - "<gray>Online players and"
+    - "<gray>your guild members"
+lock:
+  title: "Lock"
+  bulkTitle: "<count> locks"
+  rows: 6
+  owner:
+    slot: "0,0"
+    item:
+      itemName: "<gold>Owner: <yellow><owner>"
+  bulkInfo:
+    slot: "0,0"
+    item:
+      type: "minecraft:chest"
+      itemName: "<gold><b><count> locks selected"
+      lore:
+      - "<owners>"
+      - "<gray>Changes here apply"
+      - "<gray>to every selected lock"
+  bulkOneOwner: "<gray>Owner: <yellow><owner>"
+  bulkManyOwners: "<gray><count> different owners"
+  guild:
+    slot: "2,0"
+    item:
+      type: "minecraft:white_banner"
+      itemName: "<gold>Guild access"
+      lore:
+      - "<guild>"
+      - "<gray>Members open, stewards break,"
+      - "<gray>captains manage"
+      - "<state>"
+  guildLine: "<gray>Guild: <yellow><name>"
+  severalGuildsLine: "<gray>Several guilds"
+  publicUse:
+    slot: "3,0"
+    item:
+      type: "minecraft:oak_door"
+      itemName: "<gold>Public use"
+      lore:
+      - "<gray>Anyone can use it,"
+      - "<gray>only trusted players break it"
+      - "<state>"
+  # Filled in order with the toggles the locks support
+  toggleSlots:
+  - "4,0"
+  - "5,0"
+  - "6,0"
+  - "7,0"
+  toggles:
+    "ITEM_INPUT":
+      type: "minecraft:hopper"
+      itemName: "<gold>Item input"
+      lore:
+      - "<gray>Hoppers, droppers, hopper minecarts"
+      - "<gray>and crafters can put items in,"
+      - "<gray>a hopper can pick items up"
+      - "<state>"
+    "ITEM_OUTPUT":
+      type: "minecraft:hopper_minecart"
+      itemName: "<gold>Item output"
+      lore:
+      - "<gray>Hoppers and hopper minecarts"
+      - "<gray>can take items out, a hopper"
+      - "<gray>can push its own items on"
+      - "<state>"
+    "REDSTONE":
+      type: "minecraft:redstone"
+      itemName: "<gold>Redstone"
+      lore:
+      - "<gray>Redstone can fire or"
+      - "<gray>activate this block"
+      - "<state>"
+    "COMPARATOR":
+      type: "minecraft:comparator"
+      itemName: "<gold>Comparator readout"
+      lore:
+      - "<gray>Comparators can read"
+      - "<gray>how full this is"
+      - "<state>"
+  # Uses the lock item's model unless itemModel is set
+  remove:
+    slot: "8,0"
+    item:
+      type: "minecraft:barrier"
+      itemName: "<red><b>Remove lock"
+      lore:
+      - "<gray>The lock item goes back to you"
+  removeBulk:
+    type: "minecraft:barrier"
+    itemName: "<red><b>Remove <count> locks"
+    lore:
+    - "<gray>The lock items go back to you"
+  # <label> is the remove button's name
+  removeConfirm:
+    type: "minecraft:tnt"
+    itemName: "<red><b>Click again to confirm"
+    lore:
+    - "<gray><label>"
+    enchantmentGlintOverride: true
+  players:
+    slot: "0,1"
+    size: "9,4"
+settings:
+  title: "My lock settings"
+  rows: 6
+  info:
+    slot: "0,0"
+    item:
+      type: "minecraft:book"
+      itemName: "<gold><b>My lock settings"
+      lore:
+      - "<gray>New locks start with the players below"
+      - "<gray>Existing locks are not changed"
+  guildByDefault:
+    slot: "2,0"
+    item:
+      type: "minecraft:white_banner"
+      itemName: "<gold>Guild access by default"
+      lore:
+      - "<gray>New locks let your guild in"
+      - "<state>"
+  shulkerTravel:
+    slot: "4,0"
+    item:
+      type: "minecraft:shulker_box"
+      itemName: "<gold>Lock travels with shulkers"
+      lore:
+      - "<gray>A broken locked shulker box"
+      - "<gray>keeps its lock instead of"
+      - "<gray>dropping the lock item"
+      - "<state>"
+  players:
+    slot: "0,1"
+    size: "9,4"
+addPlayer:
+  title: "Add player"
+  rows: 6
+  candidate:
+    itemName: "<gold><player>"
+    lore:
+    - "<status>"
+    - "<yellow>Click <gray>to give access"
+  online: "<green>Online"
+  guildMember: "<gray>Guild member"
+  candidates:
+    slot: "0,0"
+    size: "9,5"
+  back:
+    slot: "0,5"
+    item:
+      type: "minecraft:arrow"
+      itemName: "<red><b>Back"
+  byName:
+    slot: "4,5"
+    item:
+      type: "minecraft:name_tag"
+      itemName: "<green><b>Add by name"
+      lore:
+      - "<gray>For players that are offline"
+  dialogTitle: "<gold>Add player to lock"
+  dialogInput: "<gold>Player name"
+  dialogAdd: "<green>Add"
+  dialogBack: "<gray>Back"

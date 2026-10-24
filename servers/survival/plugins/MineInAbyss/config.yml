@@ -27,8 +27,91 @@ descent:
   enabled: false
 dialogs:
   enabled: true
-displayLocker:
+locks:
   enabled: true
+  lockItem: "mineinabyss:lock"
+  lockableBlocks:
+    "ACCESS":
+    - "chest"
+    - "trapped_chest"
+    - "#minecraft:copper_chests"
+    - "barrel"
+    - "#minecraft:shulker_boxes"
+    - "furnace"
+    - "blast_furnace"
+    - "smoker"
+    - "hopper"
+    - "dropper"
+    - "dispenser"
+    - "crafter"
+    - "brewing_stand"
+    - "lectern"
+    - "chiseled_bookshelf"
+    - "#minecraft:wooden_shelves"
+    - "decorated_pot"
+    - "player_head"
+    - "player_wall_head"
+    - "jukebox"
+    - "#minecraft:campfires"
+    - "#minecraft:beehives"
+    - "beacon"
+    - "daylight_detector"
+    - "calibrated_sculk_sensor"
+    - "repeater"
+    - "comparator"
+    - "lever"
+    - "#minecraft:buttons"
+    - "note_block"
+    "BREAK_ONLY":
+    - "#minecraft:anvil"
+    - "grindstone"
+    - "stonecutter"
+    - "loom"
+    - "smithing_table"
+    - "cartography_table"
+    - "ender_chest"
+    - "enchanting_table"
+    - "redstone_wire"
+    - "redstone_torch"
+    - "redstone_wall_torch"
+    - "redstone_block"
+    - "observer"
+    - "piston"
+    - "sticky_piston"
+    - "target"
+    - "tripwire_hook"
+    - "redstone_lamp"
+    - "#minecraft:pressure_plates"
+  lockableEntities:
+    "ACCESS":
+    - "armor_stand"
+    - "item_frame"
+    - "glow_item_frame"
+    "BREAK_ONLY":
+    - "painting"
+  redstone:
+    selectLimit: 128
+    # How many connected locked parts share one padlock
+    groupSize: 8
+    pathFill: true
+  display:
+    padlock:
+      scale: 0.5
+      shadowRadius: 0.0
+    hitbox:
+      range: 6.0
+      sizePerScale: 0.7
+    outline:
+      range: 16.0
+      max: 256
+    info:
+      range: 5.0
+      backgroundColor: "#00000000"
+      shadow: false
+      seeThrough: false
+      lineWidth: 200
+      alignment: "CENTER"
+      scale: 1.0
 guilds:
   enabled: true
 hubstorage:

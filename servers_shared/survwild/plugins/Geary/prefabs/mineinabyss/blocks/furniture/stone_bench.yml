@@ -24,3 +24,11 @@ nexo:furniture:
     step_sound: block.amethyst_cluster.step
     hit_sound: block.amethyst_cluster.hit
     fall_sound: block.amethyst_cluster.fall
+mineinabyss:lockable:
+  mode: BREAK_ONLY
+  padlock:
+    offset: 0.5,0.8,0
+    billboard: VERTICAL
+  hitbox:
+    size: 2,0.6,1
+    offset: 0.5,0,0

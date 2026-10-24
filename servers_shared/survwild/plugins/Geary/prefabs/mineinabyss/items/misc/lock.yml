@@ -1,0 +1,63 @@
+set.item:
+  itemName: <#C9A66B>Lock
+  lore:
+  - <gray>Right click a container, head, armor stand
+  - <gray>or item frame to lock it
+  - <gray>Sneak right click a container to select several
+  - <gray>Sneak right click the air for your lock settings
+  type: minecraft:clock
+  itemModel: mineinabyss:misc/lock
+itemModel:
+  model:
+    type: minecraft:select
+    property: minecraft:display_context
+    cases:
+    - when: fixed
+      model:
+        type: minecraft:condition
+        property: minecraft:keybind_down
+        keybind: key.sneak
+        onTrue:
+          type: minecraft:condition
+          property: minecraft:custom_model_data
+          index: 1
+          onTrue:
+            texture: mineinabyss:misc/lock_open
+          onFalse:
+            texture: mineinabyss:misc/lock
+        onFalse:
+          type: minecraft:condition
+          property: minecraft:custom_model_data
+          index: 0
+          onTrue:
+            type: minecraft:condition
+            property: minecraft:custom_model_data
+            index: 1
+            onTrue:
+              texture: mineinabyss:misc/lock_open
+            onFalse:
+              texture: mineinabyss:misc/lock
+          onFalse:
+            type: minecraft:empty
+    fallback:
+      type: minecraft:condition
+      property: minecraft:custom_model_data
+      index: 1
+      onTrue:
+        texture: mineinabyss:misc/lock_open
+      onFalse:
+        texture: mineinabyss:misc/lock
+set.recipes:
+  discoverRecipes: true
+  group: mineinabyss:lock
+  recipes:
+  - type: shaped
+    items:
+      N:
+        type: minecraft:iron_nugget
+      I:
+        type: minecraft:copper_ingot
+    shape:
+    - " N "
+    - "N N"
+    - " I "
