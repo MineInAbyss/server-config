@@ -1,0 +1,103 @@
+regions:
+  layer4:
+    flags:
+      pvp: allow
+    children:
+      l4s1:
+        from: "130177, -256, -895"
+        to: "131966, -39, 894"
+        children:
+          l4s1_goblets:
+            from: "130732,-67,-348"
+            to: "131442,-256,348"
+          l4s1_lush_soul_ruins:
+            from: "130891,-93,724"
+            to: "131075,-208,895"
+            settings:
+              spawnOverride: true
+          poi_l4_nanachi_hut:
+            from: "130746,-64,-388"
+            to: "130639,-130,-468"
+            inherit: template_protected
+      l4s2:
+        from: "146560, -256, -896"
+        to: "148350, 255, 895"
+        children:
+          l4s2_goblets:
+            from: "147183,-256,-316"
+            to: "147805,255,313"
+          l4s2_lush_botanical:
+            from: "147828,246,-494"
+            to: "148199,45,-81"
+            settings:
+              spawnOverride: true
+          l4s2_lush_lora_elinu:
+            from: "147927,-161,91"
+            to: "148188,0,-146"
+            settings:
+              spawnOverride: true
+      l4s3:
+        from: "162944, -256, -896"
+        to: "164735, 255, 895"
+        children:
+          l4s3_goblets:
+            from: "163490,-39,-204"
+            to: "163906,255,89"
+          l4s3_fortune_field:
+            from: "163588,153,258"
+            to: "163280,230,-6"
+            settings:
+              spawnOverride: true
+          l4s3_dry_a:
+            from: "163220,89,53"
+            to: "163583,-180,374"
+            settings:
+              spawnOverride: true
+          l4s3_dry_b:
+            from: "163934,57,530"
+            to: "164432,-142,113"
+            settings:
+              spawnOverride: true
+          l4s3_orby_caves:
+            from: "163096,-126,-590"
+            to: "163355,130,-63"
+            settings:
+              spawnOverride: true
+          poi_l4_exador:
+            from: "164284, -68, -218"
+            to: "164312, 37, -176"
+            inherit: template_protected
+      l4s4:
+        from: "178688, -256, -1536"
+        to: "181759, 255, 1535"
+        children:
+          l4s4_mushroom_swamp:
+            from: "179508,-110,90"
+            to: "179046,-208,-279"
+            settings:
+              spawnOverride: true
+          l4s4_lush_arca_ruins:
+            from: "179718,4,-232"
+            to: "179091,-193,-908"
+            settings:
+              spawnOverride: true
+          l4s4_swamp_a:
+            from: "179800,255,373"
+            to: "180508,179,749"
+            settings:
+              spawnOverride: true
+          l4s4_lush_a:
+            from: "180876,105,117"
+            to: "180613,255,560"
+            settings:
+              spawnOverride: true
+          poi_l4_chunkerr:
+            from: "181035,13,623"
+            to: "181445,-225,1026"
+      l4s5:
+        from: "193921, 132, -2687"
+        to: "199422, 255, 2814"
+        children:
+          l4s5_goblet_cave:
+            from: "197762,255,173"
+            to: "198007,132,473"

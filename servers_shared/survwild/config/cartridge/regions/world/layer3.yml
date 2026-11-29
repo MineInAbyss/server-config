@@ -1,0 +1,91 @@
+regions:
+  layer3:
+    flags:
+      pvp: allow
+    children:
+      l3s0:
+        from: "81537, -256, -383"
+        to: "82301, -22, 382"
+        children:
+          l3s0_center:
+            from: "81792,-256,-144"
+            to: "82047,-22,127"
+            settings:
+              spawnOverride: true
+      l3s1:
+        from: "97920, -256, -384"
+        to: "98687, 255, 383"
+        children:
+          l3s1_center:
+            from: "98169,-256,-144"
+            to: "98447,255,143"
+            settings:
+              spawnOverride: true
+          l3s1_water_cave_barren:
+            from: "98220,214,83"
+            to: "97921,149,276"
+            settings:
+              spawnOverride: true
+          l3s1_mushroom_cave:
+            from: "98597,255,-67"
+            to: "98205,-3,383"
+            settings:
+              spawnOverride: true
+          l3s1_amakagame_cave:
+            from: "98221,-243,357"
+            to: "98387,-153,209"
+            settings:
+              spawnOverride: true
+          l3s1_ancientship_cave:
+            from: "98366,-106,291"
+            to: "98288,-49,70"
+            settings:
+              spawnOverride: true
+          l3s1_icecube_cave_a:
+            from: "98305,121,-125"
+            to: "98458,-68,-342"
+            settings:
+              spawnOverride: true
+          l3s1_icecube_cave_b:
+            from: "98459,-33,-249"
+            to: "98686,-256,72"
+            settings:
+              spawnOverride: true
+      l3s2:
+        from: "114304, -256, -384"
+        to: "115071, 255, 383"
+        children:
+          l3s2_center:
+            from: "114528,-256,-160"
+            to: "114847,255,143"
+            settings:
+              spawnOverride: true
+          l3s2_water_cave_lush:
+            from: "114537,242,42"
+            to: "114356,159,-338"
+            settings:
+              spawnOverride: true
+          l3s2_grave_cave:
+            from: "114919,86,351"
+            to: "114629,-90,167"
+            settings:
+              spawnOverride: true
+      l3s3:
+        from: "130688, -38, -384"
+        to: "131454, 255, 383"
+        children:
+          l3s3_center:
+            from: "130912,-38,-160"
+            to: "131231,255,143"
+            settings:
+              spawnOverride: true
+          l3s3_lava_cave:
+            from: "130747,121,-1"
+            to: "131060,216,-292"
+            settings:
+              spawnOverride: true
+          l3s3_jungle_cave:
+            from: "131255,43,-210"
+            to: "131433,-28,-40"
+            settings:
+              spawnOverride: true

@@ -1,0 +1,32 @@
+regions:
+  template_protected:
+    flags:
+      # protection against player
+      build: deny
+      blockBreak: deny
+      blockPlace: deny
+      interact: deny
+      chestAccess: deny
+      useAnvil: deny
+      itemFrameRotation: deny
+      entityPaintingDestroy: deny
+      entityItemFrameDestroy: deny
+      vehicleDestroy: allow # prevent people from entering with vehicle and not being able to break it afterward
+      vehiclePlace: deny
+      pistons: deny
+      # protection against random ticks
+      leafDecay: deny
+      grassGrowth: deny
+      coralFade: deny
+      myceliumSpread: deny
+      rockGrowth: deny
+      cropGrowth: deny
+      moistureChange: deny
+      vineGrowth: deny
+      denySpawn: [] # e.g. chicken
+  template_nest:
+    inherit: template_protected
+    flags:
+      damageAnimals: allow
+    settings:
+      spawnOverride: true

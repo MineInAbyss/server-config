@@ -1,10 +1,13 @@
 global:
   use: allow
+  blockBreak: allow
+  blockPlace: allow
   autoCloseDoors: allow
   build: allow
   interact: allow
   chestAccess: allow
   sleep: deny
+  mobDamage: allow
   respawnAnchors: deny
   useAnvil: allow
   useDripleaf: allow
@@ -12,6 +15,8 @@ global:
   itemFrameRotation: allow
   pvp: allow
   damageAnimals: allow
+  vehicleDestroy: allow
+  vehiclePlace: allow
   potionSplash: allow
   windChargeBurst: allow
   itemPickup: allow
@@ -49,7 +54,7 @@ global:
   leafDecay: allow
   grassGrowth: allow
   myceliumSpread: allow
-  vineGrowth: allow
+  vineGrowth: deny
   rockGrowth: allow
   sculkGrowth: deny
   cropGrowth: allow

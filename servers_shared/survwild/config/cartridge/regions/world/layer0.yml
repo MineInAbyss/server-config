@@ -1,0 +1,11 @@
+regions:
+  layer0:
+    from: "-1547, -1, -1547"
+    to: "1546, 255, 1546"
+    inherit: template_protected
+    children:
+      poi_l0_orth:
+        from: "-742,-1,-638"
+        to: "670,255,794"
+        settings:
+          spawnOverride: true

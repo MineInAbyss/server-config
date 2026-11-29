@@ -1,0 +1,70 @@
+regions:
+  layer5:
+    flags:
+      pvp: allow
+    children:
+      l5s1:
+        from: "193921, -256, -2687"
+        to: "199422, 131, 2814"
+        children:
+          l5s1_reddesert:
+            from: "197207,-137,200"
+            to: "196324,-256,-526"
+            settings:
+              spawnOverride: true
+            children:
+              l5s1_nest_stingerhead_reddesert:
+                from: "196707, -246, 4"
+                to: "197011, -156, 239"
+                inherit: template_nest
+      l5s2:
+        from: "210304, -256, -2432"
+        to: "215935, 256, 2815"
+        children:
+          l5s2_nest_stingerhead_icecave:
+            from: "212590, -139, 1390"
+            to: "212775, -80, 1615"
+            inherit: template_nest
+          l5s2_fortune_cave:
+            from: "213670,207,2703"
+            to: "212052,8,1786"
+            settings:
+              spawnOverride: true
+          l5s2_sea_of_glass:
+            from: "213098,168,-2283"
+            to: "211115,-48,-1379"
+            settings:
+              spawnOverride: true
+          l5s2_quartz_cave_a:
+            from: "214411,-37,3"
+            to: "215799,-256,2446"
+            settings:
+              spawnOverride: true
+          l5s2_quartz_cave_b:
+            from: "213618,-55,1207"
+            to: "214410,-256,2446"
+      l5s3:
+        from: "227328, -256, -2176"
+        to: "232319, 256, 2559"
+        children:
+          l5s3_idodesert:
+            from: "228700,31,-387"
+            to: "229595,138,-888"
+            settings:
+              spawnOverride: true
+            children:
+              l5s3_nest_stingerhead_idodesert:
+                from: "228759, 74, -601"
+                to: "228864, 155, -468"
+                inherit: template_nest
+          l5s3_nest_stingerhead_snowcave:
+            from: "228471, 18, -573"
+            to: "228627, 138, -375"
+            inherit: template_nest
+          poi_l5_idofront:
+            from: "229312, -195, -406"
+            to: "230254, 229, 654"
+            inherit: template_protected
+            settings:
+              greetingTitle: "§5§lIdofront"
+              spawnOverride: true

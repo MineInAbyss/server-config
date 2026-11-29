@@ -1,11 +1,21 @@
 mineinabyss:l2_default:
   parent: plains
 
-mineinabyss:l2_invforest_default:
-  parent: mineinabyss:l2_default
+mineinabyss:l2_invforest_ceiling:
+  parent: plains
+  fogColor: fce3f9
+  minecraft:visual/ambient_light_color: 050505
 
-mineinabyss:l2_invforest_pinkwater:
-  parent: mineinabyss:l2_invforest_default
+mineinabyss:l2_invforest_jungle:
+  parent: plains
+  fogColor: abc9c3
+  minecraft:visual/ambient_light_color: 050505
 
-mineinabyss:l2_seeker_camp:
-  parent: mineinabyss:l2_invforest_default
+mineinabyss:l2_invforest_jungle_rohanalake:
+  parent: mineinabyss:l2_invforest_jungle
+  waterColor: 5d4560
+
+mineinabyss:l2_invforest_center:
+  parent: plains
+  minecraft:visual/ambient_light_color: 080808
+  minecraft:visual/fog_start_distance: 150
