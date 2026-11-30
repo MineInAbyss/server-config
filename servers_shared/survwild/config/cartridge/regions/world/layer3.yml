@@ -12,6 +12,10 @@ regions:
             to: "82047,-22,127"
             settings:
               spawnOverride: true
+          poi_l3_quicktravel_2_upper:
+            from: "82093,-138,-163"
+            to: "82111,-123,-184"
+            inherit: template_protected
       l3s1:
         from: "97920, -256, -384"
         to: "98687, 255, 383"
