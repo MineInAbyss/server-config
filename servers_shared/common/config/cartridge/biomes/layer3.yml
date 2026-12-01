@@ -1,2 +1,7 @@
 mineinabyss:l3_default:
   parent: plains
+
+mineinabyss:l3_center:
+  parent: mineinabyss:l3_default
+  attributes:
+    minecraft:visual/ambient_light_color: "#69665C"

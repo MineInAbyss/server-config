@@ -5,11 +5,11 @@ regions:
     children:
       l3s0:
         from: "81537, -256, -383"
-        to: "82301, -22, 382"
+        to: "82301, -80, 382"
         children:
           l3s0_center:
             from: "81792,-256,-144"
-            to: "82047,-22,127"
+            to: "82047,-80,127"
             settings:
               spawnOverride: true
           poi_l3_quicktravel_2_upper:

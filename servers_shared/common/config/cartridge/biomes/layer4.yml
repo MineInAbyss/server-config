@@ -1,8 +1,18 @@
 mineinabyss:l4_default:
   parent: plains
+  attributes:
+    minecraft:visual/ambient_light_color: "#070707"
+    minecraft:visual/fog_start_distance: 125
+    minecraft:visual/fog_end_distance: 700
 
 mineinabyss:l4_goblets:
   parent: mineinabyss:l4_default
+  waterColor: "#A6FFFD"
+  attributes:
+    minecraft:visual/fog_start_distance: 20
+    minecraft:visual/fog_end_distance: 256
 
 mineinabyss:l4_nanachi_hut:
   parent: mineinabyss:l4_default
+  waterColor: "#65c2a8"
+  grassColor: "#7bba6e"
