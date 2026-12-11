@@ -10,13 +10,17 @@ fuwagi:
     - lookatplayers
     - randomlookaround
     - float
-    - fleeplayers{distance=5;speed=1;safespeed=1;conditions=[ - inlineofsight true ]}
+    - fleeConditional{distance=8;speed=1.6;safespeed=1;conditions=[ - mythicmobtype{t=beniguma,chimokami} true - inlineofsight true]}
+    - fleeConditional{distance=8;speed=1.6;safespeed=1;conditions=[ - incombat true ];mconditions=[ - incombat true ]}
+    - fleeplayers{distance=7;speed=1.1;safespeed=1;conditions=[ - inlineofsight true ]}
   AITargetSelectors:
     - clear
+    - attacker
   Options:
     Collidable: true
     Silent: true
     FollowRange: 20
+    MaxCombatDistance: 30
     Interactable: true
     MovementSpeed: 0.25
     PreventOtherDrops: true
@@ -25,15 +29,13 @@ fuwagi:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - exp 3-7
-    - geary mineinabyss:fuwagi_meat_raw 1-2 0.6
-    - geary mineinabyss:fuwagi_foot 1-2 0.3
-    - geary mineinabyss:fuwagi_hide 1 0.7
-
-
+    - geary mineinabyss:fuwagi_meat_raw 1-2 1
+    - geary mineinabyss:fuwagi_foot 1-1 0.1
+    - geary mineinabyss:fuwagi_hide 1-1 1
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Sounds
     - effect:sound{s=mineinabyss:fuwagi;v=1;p=0.2} @self ~onAmbient
     - effect:sound{s=mineinabyss:entity.fuwagi.death;v=1;p=0.2} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.fuwagi.hurt;v=1;p=0.2} @self ~onDamaged

@@ -1,0 +1,28 @@
+set.item:
+  type: minecraft:shears
+  itemName: Knife
+  itemModel: mineinabyss:gear/utility/knife
+  maxStackSize: 1
+  maxDamage: 100
+  lore:
+  - <yellow>Knife.
+  - <font:small_text><gray><shadow:#00000000>Used to shear and cut.
+resourcepack:
+  model: mineinabyss:gear/utility/knife
+  textures:
+    layers:
+    - mineinabyss:gear/utility/knife
+
+set.recipes: 
+  discoverRecipes: true
+  result:
+    prefab: mineinabyss:knife
+  recipes:
+    - type: shapeless
+      items:
+        - type: minecraft:stick
+        - type: minecraft:iron_ingot
+        - type: minecraft:iron_ingot
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

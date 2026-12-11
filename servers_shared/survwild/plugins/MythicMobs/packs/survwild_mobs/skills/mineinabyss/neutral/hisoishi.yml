@@ -1,14 +1,29 @@
-hs_backup:
+####### Combat
+hisoishi_attack:
+  Cooldown: 0.5
   Skills:
-    - rally{types=hisoishi,baby_hisoishi;radius=30;ot=false} @Trigger
+    - state{mid=hisoishi;s=attack} @self
+    - stun{d=40} @self
+    - sound{s=item.flint_and_steel.click;sc=neutral;p=0.7;v=<random.float.0.9to1.2>} @self
+    - sound{s=item.flint_and_steel.click;sc=neutral;p=0.55;v=<random.float.0.7to0.85>} @self
+    - delay 22
+    - totem{ch=1;md=2;oH=hisoishi_attack_damage;hS=1;vS=0.5} @forward{f=0.5}
 
-hsAmbient:
+hisoishi_attack_damage:
+  Cooldown: 0.5
+  Skills:
+    - damage{a=15} @targetedtarget
+    - potion{type=SLOWNESS;d=20;level=4;ow=false} @targetedtarget
+    #- aura{d=20;components=[ - stun{f=true} ]} @targetedtarget
+
+####### Sounds
+hisoishi_ambient:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.shulker.ambient;sc=neutral;p=<random.float.1.65to2.00>;v=1.1} @self
     - sound{s=entity.salmon.ambient;sc=neutral;p=<random.float.0.85to0.95>;v=0.7} @self
 
-hsHurt:
+hisoishi_hurt:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.salmon.hurt;sc=neutral;p=<random.float.0.8to0.9>;v=1.1} @self
@@ -22,7 +37,7 @@ hsHurt:
     - sound{s=block.coral_block.break;p=2.0;v=0.26;sc=neutral;sync=true} @self
     - sound{s=block.frogspawn.hatch;p=2.0;v=0.82;sc=neutral;sync=true} @self
 
-hsDeath:
+hisoishi_death:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.shulker.sit;sc=neutral;p=<random.float.1.7to1.8>;v=1.1} @self

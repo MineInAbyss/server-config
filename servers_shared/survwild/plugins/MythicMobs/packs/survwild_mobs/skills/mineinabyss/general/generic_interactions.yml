@@ -1,0 +1,34 @@
+####### Shear interactions
+
+generic_shear_mob:
+  Cooldown: 0.5
+  Skills:
+    - aura{auraName=genericshearedstate;onStart=generic_sheared_start;onEnd=generic_sheared_end;duration=1200;c=1;maxStacks=1;cotd=false} @self
+    - playanimation{a=0} @trigger
+    - sound{s=item.shears.snip} @self
+    - delay 5
+    - dropitem{i=<skill.shear_drop> <skill.shear_amount>;dynamic=true} @self
+    - itemdamage{amount=1} @trigger{slot=HAND}
+
+generic_sheared_start:
+  Cooldown: 1
+  Skills:
+    - state{s=sheared;remove=false;li=0;lo=0} @self
+    - variablesubtract{var=caster.shearable;amount=1} @self
+
+generic_sheared_end:
+  Cooldown: 1
+  Skills:
+    - state{s=sheared;remove=true;li=0;lo=0} @self
+    - variableadd{var=caster.shearable;amount=1} @self
+
+####### Milk interactions
+
+generic_milk_mob:
+  Cooldown: 0.1
+  Skills:
+    - consumeslot @trigger
+    - giveitem{i=MilkBucketDrop;delay=1} @trigger
+    - playanimation{a=0} @trigger
+    - sound{s=entity.goat.milk;p=0.5} @self
+    - variablesubtract{var=caster.milkable;amount=1} @self

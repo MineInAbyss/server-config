@@ -1,0 +1,92 @@
+hisoishi:
+  Type: VINDICATOR
+  SpawnCategory: passive
+  Display: "<#303e77>Hisoishi"
+  Modules:
+    ThreatTable: true
+  Health: 30 
+  Damage: 0 #damage defined through skills
+  Options:
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    MaxCombatDistance: 30
+    DigOutOfGround: true
+    PreventOtherDrops: true
+    MovementSpeed: 0.25
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - attacker
+  Equipment:
+    - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:2} FEET
+  Model:
+    Id: hisoishi
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - geary mineinabyss:hisoishi_claw 1-2 1
+    - geary mineinabyss:hisoishi_shell 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Misc
+    #- skill{s=generic_shell_damaged;stacks=1;mob=hisoishi} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
+
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - skill{s=hisoishi_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+
+    ####### Sounds
+    - skill{s=hisoishi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=hisoishi_hurt} @self ~onDamaged
+    - skill{s=hisoishi_death} @self ~onDeath
+
+# baby_hisoishi:
+#   Type: RAVAGER
+#   Modules:
+#     ThreatTable: true
+#   Health: 40 # change this
+#   Damage: 4
+#   Options:
+#     PreventSunburn: true
+#     KnockbackResistance: 0.6
+#     DigOutOfGround: true
+#     Collidable: true
+#     Silent: true
+#     FollowRange: 48
+#     MaxCombatDistance: 35
+#   AIGoalSelectors:
+#     - clear
+#     - gotoparent
+#     - randomstroll
+#     - lookatplayers
+#     - randomlookaround
+#   AITargetSelectors:
+#     - clear
+#     - attacker
+#   Equipment:
+#     - diamond_axe HAND
+#   Model:
+#     Id: hisoishi
+#     ViewRadius: 48
+#     Drive: false
+#     DamageTint: true
+#     Scale: 0.4
+#   Skills:
+#     ####### Misc
+#     - CancelEvent{sync=true} @self ~onAttack
+#     - skill{s=tj_backup} @self ~ondamaged
+#     - skill{s=tjAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
+#     - skill{s=tjHurt} @self ~onHurt
+#     - skill{s=tjDeath} @self ~onDeath
+#     - state{mid=hisoishi;s=attack;li=3;lo=3} @self ~onAttack

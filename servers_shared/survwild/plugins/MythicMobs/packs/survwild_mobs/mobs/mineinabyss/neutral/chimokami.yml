@@ -1,0 +1,45 @@
+chimokami:
+  Type: VINDICATOR
+  SpawnCategory: passive
+  Display: "<#eeffff>Chimokami"
+  Health: 30
+  Damage: 0 #damage defined through skills
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - attacker
+    - nearestconditionaltarget{mr=true;ms=true;conditions=[ - mythicmobtype{t=fuwagi} true ]}
+  Options:
+    KnockbackResistance: 0
+    Collidable: true
+    Silent: true
+    FollowRange: 10
+    MaxCombatDistance: 30
+    Interactable: true
+    MovementSpeed: 0.3
+    DigOutOfGround: true
+    PreventOtherDrops: true
+  Model:
+    Id: chimokami
+    ViewRadius: 48
+    DamageTint: true
+  Drops:
+    - geary mineinabyss:chimokami_tail 1-1 1
+    - geary mineinabyss:chimokami_fang 2-2 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - skill{s=chimokami_attack} @self ~onTimer:30 ?incombat ?targetwithin{d=3}
+
+    ####### Sounds
+    - skill{s=chimokami_ambient;delay=<random.0to10>} @self ~onTimer:95 0.5
+    - sound{s=entity.wolf.panting;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self ~onTimer:25
+    - skill{s=chimokami_hurt} @self ~onHurt
+    - skill{s=chimokami_death} @self ~onDeath

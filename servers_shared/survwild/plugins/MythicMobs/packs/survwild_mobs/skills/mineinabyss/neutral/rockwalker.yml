@@ -1,0 +1,110 @@
+####### Misc
+rockwalker_player_detect:
+  Conditions:
+    - playerwithin{d=2} true
+  Cooldown: 1
+  Skills:
+    - auraremove{aura=rockwalkerplayful} @self
+
+rockwalker_clamp:
+  Cooldown: 1
+  Skills:
+    - stance{s=playful} @self
+    - state{state=open;ov=true;li=1;lo=4} @self
+    - potion{t=SLOWNESS;l=4;force=true;p=false;d=45} @self
+    - settarget @NearestPlayer
+    - look{headOnly=false;immediately=true;repeat=3;repeatInterval=5} @NearestPlayer
+    - delay 15
+    - skill{s=rockwalker_clamp_grab} @target
+
+rockwalker_clamp_grab:
+  Conditions:
+    - targetinlineofsight true
+    - targetwithin{d=2} true
+  Cooldown: 1
+  Skills:
+    - aura{auraName=rockwalkerclampedplayer;onTick=rockwalker_clamped_player_tick;c=1;ms=10;i=20;d=6000;components=[ - stun{f=true} ];ma=true;cocd=true} @targetedtarget
+    - delay 25
+    - cleartarget @self
+    - aura{auraName=rockwalkerclampstate;onTick=rockwalker_clamp_detect;onEnd=rockwalker_clamp_fail;d=6000;components=[ - stun{stopai=true} ]} @self
+    - state{state=grab;ov=true;li=1;lo=1} @self
+
+rockwalker_clamped_player_tick:
+  Cooldown: 0.5
+  Skills:
+    - aura{auraName=rockwalkerclampedplayer;onTick=rockwalker_clamped_player_tick;c=1;ms=10;i=20;d=6000;components=[ - stun{f=true} ];ma=true;cocd=true} @targetedtarget
+    - potion{t=WITHER;l=0;p=false;d=40} @targetedtarget hasaurastacks{n=rockwalkerclampedplayer;s=4to5}
+    - potion{t=WITHER;l=1;p=false;d=40} @targetedtarget hasaurastacks{n=rockwalkerclampedplayer;s=6to7}
+    - potion{t=WITHER;l=2;p=false;d=40} @targetedtarget hasaurastacks{n=rockwalkerclampedplayer;s=8to9}
+    - potion{t=WITHER;l=4;p=false;d=40} @targetedtarget hasaurastacks{n=rockwalkerclampedplayer;s=10}
+
+rockwalker_clamp_detect:
+  Conditions:
+    - playerwithin{d=2} false
+  Cooldown: 1
+  Skills:
+    - auraremove{aura=rockwalkerclampstate} @self
+
+rockwalker_clamp_fail:
+  Cooldown: 1
+  Skills:
+    - state{state=grab;remove=true} @self
+    - state{state=letsgo;speed=1.25;li=1;lo=1;ov=true;delay=1} @self
+    - potion{t=SLOWNESS;l=2;force=true;p=false;d=30} @self
+    - delay 7
+    - auraremove{aura=rockwalkerclampedplayer} @PiR{r=3;conditions=[  - hasaura{aura=rockwalkerclampedplayer} true  - lineofsight true ]}
+    - delay 13
+    - stance{s=default} @self
+
+####### Combat
+rockwalker_attack:
+  Cooldown: 0.5
+  Skills:
+    - state{mid=rockwalker;s=attack;lo=3} @self
+    - potion{type=SLOWNESS;d=20;level=1;ow=false} @self
+    - delay 4
+    - sound{s=item.flint_and_steel.click;sc=neutral;p=0.2;v=<random.float.0.9to1.2>} @self
+    - sound{s=item.flint_and_steel.click;sc=neutral;p=0.1;v=<random.float.0.7to0.85>} @self
+    - sound{s=item.crop.plant;p=0.4;v=1.18;sc=neutral;sync=true} @self
+    - totem{ch=1;md=2;oH=rockwalker_attack_damage;hS=1;vS=0.5} @forward{f=1}
+
+rockwalker_attack_damage:
+  Cooldown: 0.5
+  Skills:
+    - damage{a=10} @targetedtarget
+    - potion{type=WITHER;d=100;ow=false} @targetedtarget
+    #- aura{d=20;components=[ - stun{f=true} ]} @targetedtarget
+
+rockwalker_backup:
+  Cooldown: 5
+  Skills:
+    # add sound - click click click chirp
+    - rally{types=rockwalker;radius=20;ot=false} @trigger
+
+####### Sounds
+rockwalker_ambient:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.shulker.ambient;sc=neutral;p=<random.float.1.65to2.00>;v=1.1} @self
+    - sound{s=entity.salmon.ambient;sc=neutral;p=<random.float.0.85to0.95>;v=0.7} @self
+
+rockwalker_hurt:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.salmon.hurt;sc=neutral;p=<random.float.0.8to0.9>;v=1.1} @self
+    - sound{s=entity.shulker.hurt;sc=neutral;p=<random.float.1.5to1.6>;v=1.1} @self
+    - sound{s=item.crop.plant;p=2.0;v=1.18;sc=neutral;sync=true} @self
+    - sound{s=block.candle.extinguish;p=0.8;v=2.0;sc=neutral;sync=true} @self
+    - sound{s=block.sand.place;p=0.66;v=0.88;sc=neutral;sync=true} @self
+    - sound{s=block.honey_block.place;p=2.0;v=0.46;sc=neutral;sync=true} @self
+    - sound{s=block.beehive.drop;p=1.22;v=1.22;sc=neutral;sync=true} @self
+    - sound{s=block.composter.ready;p=2.0;v=0.16;sc=neutral;sync=true} @self
+    - sound{s=block.coral_block.break;p=2.0;v=0.26;sc=neutral;sync=true} @self
+    - sound{s=block.frogspawn.hatch;p=2.0;v=0.82;sc=neutral;sync=true} @self
+
+rockwalker_death:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.shulker.sit;sc=neutral;p=<random.float.1.7to1.8>;v=1.1} @self
+    - sound{s=entity.salmon.death;sc=neutral;p=<random.float.0.8to0.9>;v=1.1} @self
+    - sound{s=particle.soul_escape;sc=neutral;p=2.0;v=2.25;delay=5;repeat=5;repeatInterval=1} @self

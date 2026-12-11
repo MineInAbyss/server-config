@@ -1,10 +1,10 @@
 titanjaw:
-  Type: RAVAGER
+  Type: VINDICATOR
   SpawnCategory: passive
   Modules:
     ThreatTable: true
   Health: 60 # change this
-  Damage: 8
+  Damage: 0 #damage specified in skills
   Display: "<#3C3B4A>Titanjaw"
   Options:
     PreventSunburn: true
@@ -14,7 +14,7 @@ titanjaw:
     Collidable: true
     Silent: true
     FollowRange: 48
-    MaxCombatDistance: 35
+    MaxCombatDistance: 30
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -31,17 +31,20 @@ titanjaw:
     DamageTint: true
     Scale: 2.5
   Drops:
-    - exp 20-25
     - geary mineinabyss:titanjaw_pearl 1 0.2
-    - geary mineinabyss:titanjaw_scale 1-2 0.6
+    - geary mineinabyss:titanjaw_scale 1-2 1
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    ####### Misc
-    - skill{s=tj_backup} @self ~ondamaged
-    - skill{s=tjAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=tjHurt} @self ~onHurt
-    - skill{s=tjDeath} @self ~onDeath
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - skill{s=titanjaw_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+    - skill{s=titanjaw_backup} @self ~onDamaged ?incombat
+
+    ####### Sounds
+    - skill{s=titanjaw_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=titanjaw_hurt} @self ~onHurt
+    - skill{s=titanjaw_death} @self ~onDeath
 
 baby_titanjaw:
   Type: RAVAGER

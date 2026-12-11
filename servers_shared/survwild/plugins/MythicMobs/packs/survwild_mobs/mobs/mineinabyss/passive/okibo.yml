@@ -7,7 +7,6 @@ okibo:
   AIGoalSelectors:
     - clear
     - randomstroll
-    - lookatplayers
     - randomlookaround
     - float
   AITargetSelectors:
@@ -17,23 +16,31 @@ okibo:
     Silent: true
     Interactable: true
     MovementSpeed: 0.2
-    KnockbackResistance: 0.2
+    MaxCombatDistance: 30
+    KnockbackResistance: 0.8
     PreventOtherDrops: true
+  Variables:
+    shearable: int/1
+    milkable: int/3
   Model:
     Id: okibo
     ViewRadius: 48
     DamageTint: true
     Scale: 2.75
   Drops:
-    - exp 20-25
-    - geary mineinabyss:okibo_meat_raw 1-2 0.6
-    - geary mineinabyss:okibo_fur 1-2 0.7
-
+    - geary mineinabyss:okibo_meat_raw 1-1 1
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    - skill{s=milk_mob} ~onInteract ?~holding{m=bucket}
-    #- sound{s=entity.goat.milk;p=0.5} @self ~onInteract ?~holding{m=bucket} # if you want sounds to be mob specific remove them from the milk skill and move them into mob skills
-    - skill{s=shear_okibo} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - skill{s=shear_mob} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - onDeath{onDeathSkill=okibo_death_drop} @self ?!hasaura{auraName=unshearable}
+    ####### Misc
+    - goto{speed=1.0;sh=10;sv=6} @BlocksInRadius{r=16;m=GRASS_BLOCK;limit=1;sort=RANDOM} ~onTimer:600 ?!incombat
+
+    ####### Shear interactions
+    - skill{s=generic_shear_mob;shear_drop=light_gray_wool;shear_amount=<random.8to10>} ~onInteract ?variableInRange{var=caster.shearable;val=>1} ?~holding{m=shears}
+
+    ####### Milk interactions
+    - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}
+    - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<3}
+
+    ####### Variable mob drops
+    - dropitem{i=light_gray_wool 8-10;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}

@@ -1,0 +1,36 @@
+####### Combat
+chimokami_attack:
+  Cooldown: 0.5
+  Skills:
+    - state{mid=chimokami;s=attack} @self
+    - sound{s=entity.fox.aggro;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self
+    - delay 2
+    - totem{ch=1;md=2;oH=chimokami_attack_damage;hS=0.5;vS=0.5} @forward{f=0.5}
+
+chimokami_attack_damage:
+  Cooldown: 0.5
+  Skills:
+    - damage{a=4} @targetedtarget
+    - throw{velocity=0.4;velocityY=2} @targetedtarget ?@mythicmobtype{t=fuwagi}
+
+####### Sounds
+chimokami_ambient:
+  Cooldown: 0.5
+  Skills:
+    - sound{s=entity.fox.idle;sc=neutral;p=<random.float.0.65to0.85>;v=<random.float.0.85to0.95>} @self
+    - sound{s=entity.cat.beg;sc=neutral;p=<random.float.0.65to0.75>;v=<random.float.0.75to0.85>} @self
+    - sound{s=entity.sniffer.scenting;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self
+
+chimokami_hurt:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.sniffer.hurt;sc=neutral;p=<random.float.0.75to0.85>;v=0.7} @self
+    - sound{s=entity.llama.hurt;sc=neutral;p=<random.float.1.15to1.25>;v=0.8} @self 0.5
+    - sound{s=block.wood.place;p=0.8;v=0.7;sc=neutral;sync=true} @self
+
+chimokami_death:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.fox.death;sc=neutral;p=<random.float.0.55to0.65>;v=0.85} @self
+    - sound{s=entity.llama.death;sc=neutral;p=<random.float.1.15to1.25>;v=0.9} @self
+    - sound{s=particle.soul_escape;sc=neutral;p=2.0;v=2.0;delay=5;repeat=5;repeatInterval=1} @self

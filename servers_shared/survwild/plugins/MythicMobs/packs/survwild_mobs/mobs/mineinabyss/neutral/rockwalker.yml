@@ -1,0 +1,50 @@
+rockwalker:
+  Type: SPIDER
+  SpawnCategory: hostile
+  Display: "<#BE6400>Rockwalker"
+  Modules:
+    ThreatTable: true
+  Health: 60 # change this
+  Damage: 0 # damage defined through skills
+  Options:
+    PreventSunburn: true
+    KnockbackResistance: 0.9
+    Collidable: true
+    Silent: true
+    FollowRange: 25
+    MaxCombatDistance: 30
+    PreventOtherDrops: true
+    MovementSpeed: 0.3
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers{r=7}
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+  Model:
+    Id: rockwalker
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - geary mineinabyss:rockwalker_mandible 1-4 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Misc
+    - goto{speed=1;sh=10;sv=5;delay=<random.1to100} @NearestPlayer{r=15} ~onTimer:500 ?!incombat ?!stance{s=playful}
+    - aura{auraName=rockwalkerplayful;onTick=rockwalker_player_detect;onEnd=rockwalker_clamp;duration=500;i=10;c=1;maxStacks=1;cotd=false;rd=true;ma=true} @self ~onTimer:400 ?!incombat ?!stance{s=playful}
+
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - skill{s=rockwalker_attack} @self ~onTimer:45 ?incombat ?targetwithin{d=3} ?!stance{s=playful}
+    - skill{s=rockwalker_backup} @self ~onDamaged ?damageamount{a=>8}
+    - threat{amount=25} @trigger ~onDamaged ?damageamount{a=>8}
+    - auraremove{aura=rockwalkerclampstate} @self ~onDamaged ?damageamount{a=>8} ?stance{s=playful}
+
+    ####### Sounds
+    - skill{s=rockwalker_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=rockwalker_hurt} @self ~onDamaged
+    - skill{s=rockwalker_death} @self ~onDeath

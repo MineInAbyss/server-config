@@ -1,19 +1,31 @@
-i_backup:
+####### Combat
+titanjaw_attack:
+  Cooldown: 0.5
   Skills:
-    - rally{types=ikonia,baby_ikonia;radius=30;ot=false} @Trigger
+    - state{mid=rockwalker;s=attack;lo=3} @self
+    - potion{type=SLOWNESS;d=20;level=1;ow=false} @self
+    - delay 4
+    - totem{ch=1;md=2;oH=titanjaw_attack_damage;hS=1;vS=1} @forward{f=1.5}
 
-tj_backup:
+titanjaw_attack_damage:
+  Cooldown: 0.5
   Skills:
-    - rally{types=titanjaw,baby_titanjaw;radius=30;ot=false} @Trigger
+    - damage{a=30} @targetedtarget
 
+titanjaw_backup:
+  Cooldown: 10
+  Skills:
+    #add chirp / rally sound
+    - rally{types=titanjaw;radius=30;ot=false} @trigger
 
-tjAmbient:
+####### Sounds
+titanjaw_ambient:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.camel.ambient;sc=hostile;p=<random.float.1.65to1.75>;v=1.1} @self
     - sound{s=entity.llama.ambient;sc=hostile;p=<random.float.0.85to0.95>;v=0.7} @self
 
-tjHurt:
+titanjaw_hurt:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.llama.hurt;sc=hostile;p=<random.float.0.8to0.9>;v=1.1} @self
@@ -27,7 +39,7 @@ tjHurt:
     - sound{s=block.coral_block.break;p=2.0;v=0.26;sc=hostile;sync=true} @self
     - sound{s=block.frogspawn.hatch;p=2.0;v=0.82;sc=hostile;sync=true} @self
 
-tjDeath:
+titanjaw_death:
   Cooldown: 0.3
   Skills:
     - sound{s=entity.camel.sit;sc=hostile;p=<random.float.1.7to1.8>;v=1.1} @self

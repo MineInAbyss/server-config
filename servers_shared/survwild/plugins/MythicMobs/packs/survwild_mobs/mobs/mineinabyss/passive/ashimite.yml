@@ -1,11 +1,11 @@
 ashimite:
-  Type: SHEEP #change this :tuh:
+  Type: PIG #change this :tuh:
   SpawnCategory: passive
-  Health: 35
+  Health: 60
   Display: "<#2597D9>Ashimite"
   AIGoalSelectors:
     - clear
-    - fleeplayers{distance=5;speed=1.5;safespeed=1.5;conditions=[ - inlineofsight true ]}
+    - fleeplayers{distance=5;speed=1.6;safespeed=1.3;conditions=[ - inlineofsight true ]}
     - panicWhenOnFire
     - randomstroll
     - lookatplayers
@@ -14,17 +14,19 @@ ashimite:
     - clear
     - players
   Options:
-    KnockbackResistance: 0.0
+    KnockbackResistance: 0
     Collidable: true
-    Color: LIGHT_BLUE
     Silent: true
     FollowRange: 48
+    MaxCombatDistance: 30
     Interactable: true
     PreventOtherDrops: true
-    MovementSpeed: 0.45
+    MovementSpeed: 0.55
+  Variables:
+    shearable: int/1
+    milkable: int/2
   Drops:
-    - exp 5-10
-    - geary mineinabyss:ashimite_meat_raw 1-2 0.6
+    - geary mineinabyss:ashimite_meat_raw 1-1 1
     - geary mineinabyss:ashimite_hoof 1-2 0.3
     - geary mineinabyss:ashimite_antlers 1 0.3
   Model:
@@ -38,19 +40,23 @@ ashimite:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Shear interactions
+    - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
 
-    #- bodyclamp{m=orbpiercer;c=15} @self ~onSpawnOrLoad
-    #- setspeed{type=walking;speed=2.0} @self ~onSpawnOrLoad
-    - skill{s=deerAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=deerHurt} @self ~onHurt
-    - skill{s=deerDeath} @self ~onDeath
-    - skill{s=milk_mob} ~onInteract ?~holding{m=bucket}
-    #- sound{s=entity.goat.milk;p=0.5} @self ~onInteract ?~holding{m=bucket} # if you want sounds to be mob specific remove them from the milk skill and move them into mob skills
-    - skill{s=shear_ashimite} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - skill{s=shear_mob} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - onDeath{onDeathSkill=ashimite_death_drop} @self ?!hasaura{auraName=unshearable}
+    ####### Milk interactions
+    - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}
+    - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<2}
+
+    ####### Variable mob drops
+    - dropitem{i=light_blue_wool 4-6;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
+
+    ####### Sounds
+    - skill{s=ashimite_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=ashimite_hurt} @self ~onHurt
+    - skill{s=ashimite_death} @self ~onDeath
+
 baby_ashimite:
-  Type: SHEEP
+  Type: PIG
   Health: 12
   Display: "<#2597D9>Baby Ashimite"
   AIGoalSelectors:
@@ -71,7 +77,7 @@ baby_ashimite:
     FollowRange: 48
     Interactable: true
     PreventOtherDrops: true
-    #MovementSpeed: 0.25"
+    MovementSpeed: 0.48
   Drops:
     - exp 1-10
     - geary mineinabyss:ashimite_antlers 2 1.0
@@ -87,8 +93,6 @@ baby_ashimite:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    #- bodyclamp{m=orbpiercer;c=15} @self ~onSpawnOrLoad
-    - setspeed{type=walking;speed=1.8} @self ~onSpawn 0.2
     - skill{s=deerAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
     - skill{s=deerHurt} @self ~onHurt
     - skill{s=deerDeath} @self ~onDeath

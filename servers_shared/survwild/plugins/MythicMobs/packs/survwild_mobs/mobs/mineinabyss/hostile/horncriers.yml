@@ -26,6 +26,8 @@ woodcrier:
     PreventSunburn: true
     PreventOtherDrops: true
     PreventJockeyMounts: true
+  Variables:
+    shearable: int/1
   Model:
     Id: woodcrier
     ViewRadius: 48
@@ -36,29 +38,31 @@ woodcrier:
   Modules:
     ThreatTable: true
   Drops:
-    - exp 10-30
     - geary mineinabyss:woodcrier_horn 1-2 0.6
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Misc
     # - CancelEvent{sync=true} ~onAttack
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onSpawnOrLoad
     - DefaultState{m=horncrier_easy;t=walk;s=walk} @self ~onEnterCombat
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onDropCombat
+
+    ####### Combat
     - skill{s=Changetarget} ~onTimer:160 <99%
-
     # - skill{s=hc_dash} @target ~onTimer:20
-    - skill{s=hc_Attack} @self ~onAttack
+    - skill{s=woodcrier_attack} @self ~onAttack
 
-    # - skill{s=hc_backup} @self ~ondamaged
-    - skill{s=hcAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=hcHurt} @self ~onHurt
+    ####### Shear interactions
+    - skill{s=generic_shear_mob;shear_drop=brown_wool;shear_amount=<random.2to4>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
+
+    ####### Variable mob drops
+    - dropitem{i=brown_wool 2-4;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
+    
+    ####### Sounds
+    - skill{s=horncrier_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=horncrier_hurt} @self ~onHurt
     #    - skill{s=hcDeath} @self ~onDeath
-
-    - skill{s=shear_woodcrier} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - skill{s=woodcrier_shear_revert} ~onTimer:40 ?!hasaura{auraName=unshearable} #ideally swap to a onEnd aura skill
-    - skill{s=shear_mob} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - onDeath{onDeathSkill=woodcrier_death_drop} @self ?!hasaura{auraName=unshearable}
 
 
 
@@ -99,6 +103,8 @@ horncrier:
     Silent: true
     PreventSunburn: true
     PreventOtherDrops: true
+  Variables:
+    shearable: int/1
   Model:
     Id: horncrier
     ViewRadius: 48
@@ -109,7 +115,6 @@ horncrier:
   Modules:
     ThreatTable: true
   Drops:
-    - exp 30-60
     - geary mineinabyss:horncrier_horn_0 1 0.001
     - geary mineinabyss:horncrier_horn_1 1 0.001
     - geary mineinabyss:horncrier_horn_2 1 0.001
@@ -121,21 +126,25 @@ horncrier:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Misc
     # - CancelEvent{sync=true} ~onAttack
     - DefaultState{m=horncrier;t=walk;s=not_in_combat} @self ~onSpawnOrLoad
     - DefaultState{m=horncrier;t=walk;s=walk} @self ~onEnterCombat
     - DefaultState{m=horncrier;t=walk;s=not_in_combat} @self ~onDropCombat
+    
+    ####### Combat
     - skill{s=Changetarget} ~onTimer:160 <99%
+    - skill{s=horncrier_dash} @target ~onTimer:200
+    - skill{s=horncrier_attack} @self ~onattack
 
-    - skill{s=hc_dash} @target ~onTimer:200
-    - skill{s=hc_Attack2} @self ~onattack
+    ####### Shear interactions
+    - skill{s=generic_shear_mob;shear_drop=white_wool;shear_amount=<random.3to5>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
 
-    # - skill{s=hc_backup} @self ~ondamaged
-    - skill{s=hcAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=hcHurt} @self ~onHurt
+    ####### Variable mob drops
+    - dropitem{i=white_wool 3-5;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
+
+    ####### Sounds
+    - skill{s=horncrier_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=horncrier_hurt} @self ~onHurt
     #    - skill{s=hcDeath} @self ~onDeath
 
-    - skill{s=shear_horncrier} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - skill{s=horncrier_shear_revert} ~onTimer:40 ?!hasaura{auraName=unshearable} #ideally swap to a onEnd aura skill
-    - skill{s=shear_mob} ~onInteract ?~holding{m=shears} ?!hasaura{auraName=unshearable}
-    - onDeath{onDeathSkill=horncrier_death_drop} @self ?!hasaura{auraName=unshearable}

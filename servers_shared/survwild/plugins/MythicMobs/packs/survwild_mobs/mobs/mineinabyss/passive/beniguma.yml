@@ -1,0 +1,50 @@
+beniguma:
+  Type: VINDICATOR
+  SpawnCategory: passive
+  Display: "<#824243>Beniguma"
+  Health: 16
+  Damage: 3
+  AIGoalSelectors:
+    - clear
+    - fleeConditional{distance=8;speed=1.6;safespeed=1;conditions=[ - isPlayer true ];mconditions=[ - stance{s=incombat} true ]}
+    - meleeattack{s=1;fu=false}
+    - randomstroll
+    - lookatplayers{r=2}
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - attacker
+    - nearestconditionaltarget{mr=true;ms=true;conditions=[ - mythicmobtype{t=fuwagi} true ]}
+  Options:
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    MaxCombatDistance: 30
+    KnockbackResistance: 0
+    Interactable: true
+    MovementSpeed: 0.4
+    DigOutOfGround: true
+    PreventOtherDrops: true
+  Equipment:
+    - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:2} FEET
+  Model:
+    Id: beniguma
+    ViewRadius: 48
+    DamageTint: true
+  Drops:
+    - sweet_berries 1-3 0.6
+    - geary mineinabyss:beniguma_fur 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - setstance{stance=incombat} @self ~onDamaged
+    - setstance{stance=none;delay=100} @self ~onDamaged
+    - potion{type=SLOWNESS;d=100;ow=true} @targetedtarget ~onAttack 0.5
+
+    ####### Sounds
+    - skill{s=beniguma_ambient;delay=<random.0to10>} @self ~onTimer:95 0.5
+    - sound{s=entity.wolf.panting;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self ~onTimer:25
+    - skill{s=beniguma_hurt} @self ~onHurt
+    - skill{s=beniguma_death} @self ~onDeath

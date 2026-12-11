@@ -6,68 +6,61 @@ shroombear:
     ThreatTable: true
   AIGoalSelectors:
     - clear
-    - fleeplayers{distance=5;speed=1;safespeed=1;conditions=[ - inlineofsight true ]}
+    - fleeConditional{distance=10;speed=1.2;safespeed=1;mconditions=[ - varInRange{var=caster.shrooms;val=<4} true ]}
     - panicWhenOnFire
     - randomstroll
-    - lookatplayers
+    - lookatplayers{r=2}
     - randomlookaround
   AITargetSelectors:
     - clear
     - players
-  Health: 25 # change this
+  Health: 80 # change this
   Damage: 0
   Options:
     Silent: true
+    KnockbackResistance: 0.3
     FollowRange: 10
+    MaxCombatDistance: 30
     MovementSpeed: 0.22
     DigOutOfGround: true
     PreventOtherDrops: true
+    PreventLeashing: false
+    PreventRenaming: false
+    Adult: true
+  Variables:
+    shrooms: int/6
   Model:
     Id: shroombear
     ViewRadius: 48
     Drive: false
     DamageTint: true
     Scale: 0.8
-  Observe:
-    onSheared:
-      - ensure:
-          mythicConditions:
-            - hasaura{auraName=shroombear_shear} false
-      - mythicSkills:
-          - shroombearShearCooldown
-      - dropItems:
-          - prefab: mineinabyss:parasitic_watershrooms
-            amount: 2
-      - playSound: { sound: block.frogspawn.hatch, pitch: 2, volume: 0.46 }
-      - playSound: { sound: item.dye.use, pitch: 0.5, volume: 0.82 }
-      - run:
-          - playSound: { sound: item.honeycomb.wax_on, pitch: 1.2, volume: 1.46 }
-          - playSound: { sound: block.candle.extinguish, pitch: 0.5, volume: 0.82 }
-          - playSound: { sound: block.honey_block.place, pitch: 2.0, volume: 0.46 }
-          - playSound: { sound: block.honey_block.slide, pitch: 1.0, volume: 0.46 }
-          - particle: { particle: ITEM, item: minecraft:purple_glazed_terracotta, count: 6, spread: 0.4, spreadY: 0.2, offset: [0, 1, 0] }
-          - particle: { particle: ITEM, item: minecraft:magenta_candle, count: 6, spread: 0.4, spreadY: 0.2, offset: [0, 1, 0] }
-        repeat: 10
-        repeatInterval: 0.5s
-
   Drops:
-    - exp 3-7
-    - geary mineinabyss:shroombear_meat_raw 1-2 0.6
-    - geary mineinabyss:parasitic_watershrooms 1-2 0.6
-
-
+    - geary mineinabyss:shroombear_meat_raw 1-3 1.0
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    - CancelEvent{sync=true} @self ~onAttack
-    - CancelEvent{sync=true} @self ~onInteract
     - defaultstate{t=walk;s=walk;sp=2.4} @self ~onSpawnOrLoad
-    - skill{s=shroombearHeal;delay=<random.0to20>} @self ~onTimer:40 0.8 <55%
-    #    - skill{s=shroombearHarvest} @self ~oninteract
-    - skill{s=shroombearAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=shroombearHurt} @self ~onHurt
-    - skill{s=shroombearDeath} @self ~onDeath
+    - skill{s=shroombear_heal} @self ~onTimer:10 ?healthpercent{p=<95%}
+    - skill{s=shroombear_panicandagony} @self ~onInteract ?varInRange{var=caster.shrooms;val=<3} ?~holding{m=SHEARS}
+    - skill{s=shroombear_agonyandeath} @self ~onInteract ?varInRange{var=caster.shrooms;val=<1} ?~holding{m=SHEARS}
+
+    ####### Water-shroom interactions
+    - skill{s=shroombear_shroom_shear;shroom_number=1} ~onInteract ?hitbox{h=b_shroom1} ?!hasaura{a=shroombearshroomshear1} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=2} ~onInteract ?hitbox{h=b_shroom2} ?!hasaura{a=shroombearshroomshear2} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=3} ~onInteract ?hitbox{h=b_shroom3} ?!hasaura{a=shroombearshroomshear3} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=4} ~onInteract ?hitbox{h=b_shroom4} ?!hasaura{a=shroombearshroomshear4} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=5} ~onInteract ?hitbox{h=b_shroom5} ?!hasaura{a=shroombearshroomshear5} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=6} ~onInteract ?hitbox{h=b_shroom6} ?!hasaura{a=shroombearshroomshear6} ?~holding{m=SHEARS}
+
+    ####### Variable mob drops
+    - dropitem{i=geary mineinabyss:parasitic_watershrooms <caster.var.shrooms>;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shrooms;value=>0}
+
+    ####### Sound
+    - skill{s=shroombear_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=shroombea_hurt} @self ~onHurt
+    - skill{s=shroombear_death} @self ~onDeath
 
 
 baby_shroombear:

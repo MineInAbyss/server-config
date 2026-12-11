@@ -1,0 +1,22 @@
+####### Sounds
+beniguma_ambient:
+  Cooldown: 0.5
+  Skills:
+    - sound{s=entity.polar_bear_baby.idle;sc=neutral;p=<random.float.1.5to1.8>;v=<random.float.0.65to0.85>} @self
+    - sound{s=entity.polar_bear_baby.idle;sc=neutral;p=<random.float.1.3to1.5>;v=<random.float.0.45to0.65>} @self
+    - sound{s=entity.wolf.panting;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self
+    - sound{s=entity.wolf_baby.ambient;sc=neutral;p=<random.float.0.6to0.8>;v=0.75} @self 0.5
+
+beniguma_hurt:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.wolf_baby.hurt;sc=neutral;p=<random.float.0.75to0.85>;v=0.7} @self
+    - sound{s=entity.wolf_baby.whine;sc=neutral;p=<random.float.0.85to0.95>;v=0.8} @self 0.5
+    - sound{s=block.wood.place;p=0.8;v=0.7;sc=neutral;sync=true} @self
+
+beniguma_death:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=entity.wolf.death;sc=neutral;p=<random.float.1.55to1.65>;v=1.2} @self
+    - sound{s=entity.wolf_baby.whine;sc=neutral;p=<random.float.0.85to0.95>;v=1} @self
+    - sound{s=particle.soul_escape;sc=neutral;p=2.0;v=2.0;delay=5;repeat=5;repeatInterval=1} @self
