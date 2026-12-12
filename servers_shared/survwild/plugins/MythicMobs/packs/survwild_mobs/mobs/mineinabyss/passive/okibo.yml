@@ -22,6 +22,7 @@ okibo:
   Variables:
     shearable: int/1
     milkable: int/3
+    saddled: int/0
   Model:
     Id: okibo
     ViewRadius: 48
@@ -33,6 +34,7 @@ okibo:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - goto{speed=1.0;sh=10;sv=6} @BlocksInRadius{r=16;m=GRASS_BLOCK;limit=1;sort=RANDOM} ~onTimer:600 ?!incombat
 
     ####### Shear interactions
@@ -42,5 +44,12 @@ okibo:
     - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}
     - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<3}
 
+    ####### Saddle interactions
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!mounted ?~crouching
+    - mountmodel{mid=okibo;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0}
+    - mountmodel{mid=your_model_id;driver=false;seat=p_seat1,p_seat2,p_seat3,p_seat4} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0}
+
     ####### Variable mob drops
     - dropitem{i=light_gray_wool 8-10;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
+    - dropitem{i=saddle 1} @self ~onDeath ?variableInRange{var=caster.saddled;value=>0}

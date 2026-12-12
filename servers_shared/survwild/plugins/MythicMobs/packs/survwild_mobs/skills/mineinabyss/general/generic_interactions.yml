@@ -1,5 +1,4 @@
 ####### Shear interactions
-
 generic_shear_mob:
   Cooldown: 0.5
   Skills:
@@ -23,7 +22,6 @@ generic_sheared_end:
     - variableadd{var=caster.shearable;amount=1} @self
 
 ####### Milk interactions
-
 generic_milk_mob:
   Cooldown: 0.1
   Skills:
@@ -32,3 +30,20 @@ generic_milk_mob:
     - playanimation{a=0} @trigger
     - sound{s=entity.goat.milk;p=0.5} @self
     - variablesubtract{var=caster.milkable;amount=1} @self
+
+####### Saddle interactions
+generic_saddle_mob:
+  Cooldown: 5
+  Skills:
+    - consumeslot @trigger
+    - delay 5
+    - state{s=saddle_off;remove=true;li=0;lo=0} @self
+    - variableadd{var=caster.saddled;amount=1} @self
+
+generic_saddle_mob:
+  Cooldown: 5
+  Skills:
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self
+    - delay 5
+    - variablesubtract{var=caster.saddled;amount=1} @self
+    - giveitem{i=saddle} @trigger
