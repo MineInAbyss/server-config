@@ -3,12 +3,12 @@ spikewalker_damage:
   Conditions:
     - playerwithin{d=1} true
   Skills:
-    - damage{a=15;pi=true;ii=true}
+    - damage{a=15;pi=true;ii=true} @PiR{r=1}
 
 spikewalker_damage_reflect:
   Cooldown: 1
   Skills:
-    - state{state=open;li=1;lo=1} @self
+    - state{state=attack} @self
     - delay 6
     - particles{p=crit;amount=10;hS=0.4}
     - sound{s=block.spear.hit;p=0.9;v=1.8;sc=neutral;sync=true} @self

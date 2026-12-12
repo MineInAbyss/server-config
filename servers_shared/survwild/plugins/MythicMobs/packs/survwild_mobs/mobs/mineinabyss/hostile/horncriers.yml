@@ -54,7 +54,7 @@ woodcrier:
     - skill{s=woodcrier_attack} @self ~onAttack
 
     ####### Shear interactions
-    - skill{s=generic_shear_mob;shear_drop=brown_wool;shear_amount=<random.2to4>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
+    - skill{s=generic_shear_mob;shear_drop=brown_wool;shear_amount=<random.2to4>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
     ####### Variable mob drops
     - dropitem{i=brown_wool 2-4;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
@@ -138,7 +138,7 @@ horncrier:
     - skill{s=horncrier_attack} @self ~onattack
 
     ####### Shear interactions
-    - skill{s=generic_shear_mob;shear_drop=white_wool;shear_amount=<random.3to5>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
+    - skill{s=generic_shear_mob;shear_drop=white_wool;shear_amount=<random.3to5>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
     ####### Variable mob drops
     - dropitem{i=white_wool 3-5;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}

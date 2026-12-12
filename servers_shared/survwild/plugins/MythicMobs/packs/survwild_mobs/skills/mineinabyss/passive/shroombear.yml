@@ -41,11 +41,11 @@ shroombear_agonyanddeath:
 
 ####### Water-shroom interactions
 shroombear_shroom_shear:
-  Cooldown: 10
+  Cooldown: 2
   Skills:
     - playanimation{a=0} @trigger
     - sound{s=item.spear.use;sc=player;p=1.5;v=1.1} @trigger
-    - aura{auraName=shroombearshroomshear<skill.shroom_number>;onStart=[ - vskill{s=shroombear_sheared_start<skill.shroom_number>} ];onEnd=[ - vskill{s=shroombear_sheared_end<skill.var.aura-name>} ];duration=1000;i=20;c=1000;maxStacks=1000;cotd=false} @self
+    - aura{auraName=shroombearshroomshear<skill.shroom_number>;onStart=[ - vskill{s=shroombear_sheared_start<skill.shroom_number>} ];onEnd=[ - vskill{s=shroombear_sheared_end<skill.var.aura-name>} ];duration=2400;i=20;c=1;maxStacks=1;cotd=false} @self
     - sound{s=entity.pig_big.hurt;sc=neutral;p=<random.float.0.8to0.9>;v=1} @self
     - variablesubtract{var=caster.shrooms;amount=1} @self
     - delay 5

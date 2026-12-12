@@ -41,7 +41,7 @@ ashimite:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Shear interactions
-    - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?varEquals{var=caster.shearable;val=1} ?~holding{m=shears}
+    - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
     ####### Milk interactions
     - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}

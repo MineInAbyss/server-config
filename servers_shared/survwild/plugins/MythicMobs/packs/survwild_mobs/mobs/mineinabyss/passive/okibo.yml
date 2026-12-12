@@ -26,7 +26,7 @@ okibo:
     Id: okibo
     ViewRadius: 48
     DamageTint: true
-    Scale: 2.75
+    Scale: 1.6
   Drops:
     - geary mineinabyss:okibo_meat_raw 1-1 1
   Geary:
@@ -36,7 +36,7 @@ okibo:
     - goto{speed=1.0;sh=10;sv=6} @BlocksInRadius{r=16;m=GRASS_BLOCK;limit=1;sort=RANDOM} ~onTimer:600 ?!incombat
 
     ####### Shear interactions
-    - skill{s=generic_shear_mob;shear_drop=light_gray_wool;shear_amount=<random.8to10>} ~onInteract ?variableInRange{var=caster.shearable;val=>1} ?~holding{m=shears}
+    - skill{s=generic_shear_mob;shear_drop=light_gray_wool;shear_amount=<random.8to10>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
     ####### Milk interactions
     - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}

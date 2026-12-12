@@ -2,7 +2,7 @@
 titanjaw_attack:
   Cooldown: 0.5
   Skills:
-    - state{mid=rockwalker;s=attack;lo=3} @self
+    - state{mid=titanjaw;s=attack} @self
     - potion{type=SLOWNESS;d=20;level=1;ow=false} @self
     - delay 4
     - totem{ch=1;md=2;oH=titanjaw_attack_damage;hS=1;vS=1} @forward{f=1.5}
