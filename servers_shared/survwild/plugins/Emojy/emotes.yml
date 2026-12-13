@@ -6,11 +6,61 @@ emotes:
     height: 30
     ascent: 30
     bitmapWidth: 3
-# Guild marker in lock info, a placeholder until guilds have emblems
   - id: lock_guild
     texture: mineinabyss:ui/mia_privating/lock_guild.png
     height: 8
     ascent: 7
+  - id: lock_background_access
+    template: lock_background
+    texture: mineinabyss:ui/mia_privating/lock_background_access.png
+  - id: lock_background_access_only
+    template: lock_background
+    texture: mineinabyss:ui/mia_privating/lock_background_access_only.png
+  - id: lock_background_rules
+    template: lock_background
+    texture: mineinabyss:ui/mia_privating/lock_background_rules.png
+  - id: lock_remove_button
+    template: lock_button
+    texture: mineinabyss:ui/mia_privating/exit_button.png
+  - id: lock_add_button
+    template: lock_button
+    texture: mineinabyss:ui/mia_privating/lock_add_button.png
+  - id: lock_button_frame
+    template: lock_button
+    texture: mineinabyss:ui/mia_privating/lock_button_frame.png
+# One font per row, Emojy skips a second glyph of the same texture in one font
+  - id: lock_rule_row_1
+    template: lock_rule_row
+    font: mineinabyss:mia_privating_row1
+    ascent: -22
+  - id: lock_rule_row_2
+    template: lock_rule_row
+    font: mineinabyss:mia_privating_row2
+    ascent: -40
+  - id: lock_rule_row_3
+    template: lock_rule_row
+    font: mineinabyss:mia_privating_row3
+    ascent: -58
+  - id: lock_rule_row_4
+    template: lock_rule_row
+    font: mineinabyss:mia_privating_row4
+    ascent: -76
+  - id: lock_role_button_1
+    template: lock_role_button
+    font: mineinabyss:mia_privating_row1
+    ascent: -24
+  - id: lock_role_button_2
+    template: lock_role_button
+    font: mineinabyss:mia_privating_row2
+    ascent: -42
+  - id: lock_role_button_3
+    template: lock_role_button
+    font: mineinabyss:mia_privating_row3
+    ascent: -60
+  - id: lock_role_button_4
+    template: lock_role_button
+    font: mineinabyss:mia_privating_row4
+    ascent: -78
 # chat emotes
   - id: caught
   - id: pog

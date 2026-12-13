@@ -1,0 +1,14 @@
+set.item:
+  type: minecraft:paper
+  itemName: Lock Sort
+  itemModel: mineinabyss:ui/mia_privating/sort
+itemModel:
+  model:
+    type: range_dispatch
+    property: custom_model_data
+    index: 0
+    fallback:
+      texture: mineinabyss:ui/mia_privating/sort/role
+    entries:
+      - threshold: 1
+        texture: mineinabyss:ui/mia_privating/sort/name

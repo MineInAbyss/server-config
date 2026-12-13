@@ -31,3 +31,17 @@ mia_okibotravel:
   font: mineinabyss:mia_okibotravel
   height: 18
   ascent: 14
+lock_background:
+  font: mineinabyss:mia_privating
+  height: 222
+  ascent: 13
+lock_button:
+  font: mineinabyss:mia_privating
+  height: 20
+  ascent: -97
+lock_rule_row:
+  texture: mineinabyss:ui/mia_privating/lock_rule_row.png
+  height: 17
+lock_role_button:
+  texture: mineinabyss:ui/mia_privating/lock_role_button.png
+  height: 14

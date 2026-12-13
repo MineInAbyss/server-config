@@ -1,0 +1,57 @@
+set.item:
+  type: minecraft:paper
+  itemName: Lock Scrollbar
+  itemModel: mineinabyss:ui/mia_privating/scrollbar
+itemModel:
+  oversizedInGui: true
+  model:
+    type: condition
+    property: custom_model_data
+    index: 0
+    on_false:
+      type: empty
+    on_true:
+      type: composite
+      models:
+        # Transparent, the GUI skips drawing the oversized thumb unless something covers its own slot
+        - texture: mineinabyss:ui/mia_privating/scrollbar_slot
+        - type: range_dispatch
+          property: custom_model_data
+          index: 0
+          entries:
+            - threshold: 0
+              model: mineinabyss:ui/scrollbar/vertical/thumb/0
+            - threshold: 1
+              model: mineinabyss:ui/scrollbar/vertical/thumb/1
+            - threshold: 2
+              model: mineinabyss:ui/scrollbar/vertical/thumb/2
+            - threshold: 3
+              model: mineinabyss:ui/scrollbar/vertical/thumb/3
+            - threshold: 4
+              model: mineinabyss:ui/scrollbar/vertical/thumb/4
+            - threshold: 5
+              model: mineinabyss:ui/scrollbar/vertical/thumb/5
+            - threshold: 6
+              model: mineinabyss:ui/scrollbar/vertical/thumb/6
+            - threshold: 7
+              model: mineinabyss:ui/scrollbar/vertical/thumb/7
+            - threshold: 8
+              model: mineinabyss:ui/scrollbar/vertical/thumb/8
+            - threshold: 9
+              model: mineinabyss:ui/scrollbar/vertical/thumb/9
+            - threshold: 10
+              model: mineinabyss:ui/scrollbar/vertical/thumb/10
+            - threshold: 11
+              model: mineinabyss:ui/scrollbar/vertical/thumb/11
+            - threshold: 12
+              model: mineinabyss:ui/scrollbar/vertical/thumb/12
+            - threshold: 13
+              model: mineinabyss:ui/scrollbar/vertical/thumb/13
+            - threshold: 14
+              model: mineinabyss:ui/scrollbar/vertical/thumb/14
+            - threshold: 15
+              model: mineinabyss:ui/scrollbar/vertical/thumb/15
+            - threshold: 16
+              model: mineinabyss:ui/scrollbar/vertical/thumb/16
+            - threshold: 17
+              model: mineinabyss:ui/scrollbar/vertical/thumb/17

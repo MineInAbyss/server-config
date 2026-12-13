@@ -1,0 +1,27 @@
+set.item:
+  type: minecraft:paper
+  itemName: Lock Switch
+  itemModel: mineinabyss:ui/mia_privating/switch
+itemModel:
+  model:
+    type: composite
+    models:
+      - texture: mineinabyss:ui/mia_privating/switch/track
+        tints: { type: custom_model_data, index: 0, default: 2756386 }
+      - type: range_dispatch
+        property: custom_model_data
+        index: 0
+        fallback:
+          texture: mineinabyss:ui/mia_privating/switch/knob
+          tints: { type: custom_model_data, index: 1, default: 8014400 }
+          transformation:
+            translation: -0.1875,0,0
+        entries:
+          - threshold: 1
+            texture: mineinabyss:ui/mia_privating/switch/knob
+            tints: { type: custom_model_data, index: 1, default: 8014400 }
+            transformation:
+              translation: 0.1875,0,0
+          - threshold: 2
+            texture: mineinabyss:ui/mia_privating/switch/knob
+            tints: { type: custom_model_data, index: 1, default: 8014400 }
