@@ -24,7 +24,7 @@ ashimite:
     MovementSpeed: 0.55
   Variables:
     shearable: int/1
-    milkable: int/2
+    milkable: int/3
   Drops:
     - geary mineinabyss:ashimite_meat_raw 1-1 1
     - geary mineinabyss:ashimite_hoof 1-2 0.3
@@ -44,7 +44,8 @@ ashimite:
     - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
     ####### Milk interactions
-    - skill{s=generic_milk_mob} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bucket}
+    - skill{s=generic_milk_mob_bucket} ~onInteract ?variableInRange{var=caster.milkable;value=>2} ?~holding{m=bucket}
+    - skill{s=generic_milk_mob_bowl} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bowl}
     - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<2}
 
     ####### Variable mob drops

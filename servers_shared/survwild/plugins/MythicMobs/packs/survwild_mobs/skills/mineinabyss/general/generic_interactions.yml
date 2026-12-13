@@ -18,15 +18,25 @@ generic_sheared_start:
 generic_sheared_end:
   Cooldown: 1
   Skills:
+    - delay 20 #otherwise variable resets before the onDeath check
     - state{s=sheared;remove=true;li=0;lo=0} @self
     - variableadd{var=caster.shearable;amount=1} @self
 
 ####### Milk interactions
-generic_milk_mob:
+generic_milk_mob_bucket:
   Cooldown: 0.1
   Skills:
     - consumeslot @trigger
-    - giveitem{i=MilkBucketDrop;delay=1} @trigger
+    - giveitem{i=milk_bucket;delay=1} @trigger
+    - playanimation{a=0} @trigger
+    - sound{s=entity.goat.milk;p=0.5} @self
+    - variablesubtract{var=caster.milkable;amount=3} @self
+
+generic_milk_mob_bowl:
+  Cooldown: 0.1
+  Skills:
+    - consumeslot @trigger
+    - giveitem{i=MilkBowlDrop;delay=1} @trigger
     - playanimation{a=0} @trigger
     - sound{s=entity.goat.milk;p=0.5} @self
     - variablesubtract{var=caster.milkable;amount=1} @self

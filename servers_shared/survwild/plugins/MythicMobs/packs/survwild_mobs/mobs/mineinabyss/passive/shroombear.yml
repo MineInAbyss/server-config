@@ -41,7 +41,7 @@ shroombear:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    - defaultstate{t=walk;s=walk;sp=2.4} @self ~onSpawnOrLoad
+    - defaultstate{t=walk;s=walk;sp=2.0} @self ~onSpawnOrLoad
     - skill{s=shroombear_heal} @self ~onTimer:10 ?healthpercent{p=<95%}
     - skill{s=shroombear_panicandagony} @self ~onInteract ?varInRange{var=caster.shrooms;val=<3} ?~holding{m=SHEARS}
     - skill{s=shroombear_agonyandeath} @self ~onInteract ?varInRange{var=caster.shrooms;val=<1} ?~holding{m=SHEARS}

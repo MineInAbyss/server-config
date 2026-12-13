@@ -1,0 +1,19 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#10DEA7>Bowl Of Milk
+  itemModel: mineinabyss:dish/milk_bowl
+  lore:
+  - '<emojy:layer_1><emojy:layer_2><emojy:layer_5>'
+  - <#B5B5B5><i>Wooden bowl with milk.
+  food:
+    saturation: 1
+    nutrition: 2
+  consumable:
+    animation: DRINK
+    consume_seconds: 1
+  customModelData:
+    flags: true
+    strings: shred
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks
