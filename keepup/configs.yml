@@ -186,6 +186,11 @@ feat/survival-lootchests:
     - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/loot
       dest:   plugins/Geary/prefabs/mineinabyss/loot
 
+feat/survival-regions:
+  copyPaths:
+    - source: servers_shared/survwild/config/cartridge/regions
+      dest:   config/cartridge/regions
+
 feat/survival-npcs:
   copyPaths:
     - source: servers/survival/plugins/MineInAbyss
@@ -280,6 +285,7 @@ survival:
     - feat/survival-npcs
     - feat/survival-orespawns
     - feat/survival-events
+    - feat/survival-regions
 
 # Servers for development
 
@@ -306,6 +312,7 @@ dev:
     - feat/survival-npcs
     - feat/survival-orespawns
     - feat/survival-events
+    - feat/survival-regions
     - feat/experimental-delvers
 
 staging:
