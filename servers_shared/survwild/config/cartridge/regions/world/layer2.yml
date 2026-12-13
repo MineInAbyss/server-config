@@ -31,20 +31,21 @@ regions:
             to: "83326, 255, 1405"
             settings:
               spawnOverride: true
-            poi_l2_seeker_camp:
-              from: "82439,255,161"
-              to: "82554,107,69"
-              inherit: template_protected
-              settings:
-                spawnOverride: true
-            poi_l2_seeker_camp_bridge:
-              from: "82444,213,81"
-              to: "82645,112,-36"
-              inherit: template_protected
-            poi_l2_seeker_camp_pillartree:
-              from: "82645,36,-36"
-              to: "82604,198,9"
-              inherit: template_protected
+            children:
+              poi_l2_seeker_camp:
+                from: "82439,255,161"
+                to: "82554,107,69"
+                inherit: template_protected
+                settings:
+                  spawnOverride: true
+              poi_l2_seeker_camp_bridge:
+                from: "82444,213,81"
+                to: "82645,112,-36"
+                inherit: template_protected
+              poi_l2_seeker_camp_pillartree:
+                from: "82645,36,-36"
+                to: "82604,198,9"
+                inherit: template_protected
           l2s2_floor_center:
             from: "81377,107,558"
             to: "82478,-23,-543"

@@ -19,9 +19,10 @@ regions:
                 inherit: template_nest
                 settings:
                   spawnOverride: true
-              poi_l5_quicktravel_3_lower:
-                from: "194984,-156,479"
-                to: "194938,-126,530"
+          poi_l5_quicktravel_3_lower:
+            from: "194984,-156,479"
+            to: "194938,-126,530"
+            inherit: template_protected
       l5s2:
         from: "210304, -256, -2432"
         to: "215935, 256, 2815"
