@@ -50,7 +50,7 @@ generic_saddle_mob:
     - state{s=saddle_off;remove=true;li=0;lo=0} @self
     - variableadd{var=caster.saddled;amount=1} @self
 
-generic_saddle_mob:
+generic_unsaddle_mob:
   Cooldown: 5
   Skills:
     - state{s=saddle_off;remove=false;li=0;lo=0} @self

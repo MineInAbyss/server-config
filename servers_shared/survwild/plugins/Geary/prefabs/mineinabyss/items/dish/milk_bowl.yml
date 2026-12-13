@@ -5,15 +5,19 @@ set.item:
   lore:
   - '<emojy:layer_1><emojy:layer_2><emojy:layer_5>'
   - <#B5B5B5><i>Wooden bowl with milk.
+  maxStackSize: 1
   food:
-    saturation: 1
-    nutrition: 2
+    saturation: 0
+    nutrition: 1
   consumable:
     animation: DRINK
-    consume_seconds: 1
+    duration: 1s
+    sound: entity.wandering_trader.drink_milk
   customModelData:
     flags: true
     strings: shred
+itemModel:
+  texture: mineinabyss:dish/milk_bowl
 creative_tab:
   category: Food
   vanilla_tab: minecraft:food_and_drinks

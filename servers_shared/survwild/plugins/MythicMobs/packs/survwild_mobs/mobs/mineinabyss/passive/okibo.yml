@@ -25,6 +25,8 @@ okibo:
     saddled: int/0
   Model:
     Id: okibo
+    Drive: true
+    Ride: true
     ViewRadius: 48
     DamageTint: true
     Scale: 1.6
@@ -48,8 +50,8 @@ okibo:
     ####### Saddle interactions
     - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
-    - mountmodel{mid=okibo;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching
-    - mountmodel{mid=okibo;driver=false;seat=p_seat1,p_seat2,p_seat3,p_seat4} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching
+    - mountmodel{mid=okibo;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl}
+    - mountmodel{mid=okibo;driver=false;seat=p_seat1,p_seat2,p_seat3,p_seat4} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl}
 
     ####### Variable mob drops
     - dropitem{i=light_gray_wool 8-10;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
