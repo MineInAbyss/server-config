@@ -25,8 +25,7 @@ kakatsumuri:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - exp 3-8
-    - geary mineinabyss:kakatsumuri_shell 1 0.8
-    - geary mineinabyss:kakatsumuri_glowing_tip 1 0.9
+    - geary mineinabyss:kakatsumuri_shell 1-1 1
+    - geary mineinabyss:kakatsumuri_glowing_tip 1-1 1
   Geary:
     mineinabyss:show_health_bar: default

@@ -30,9 +30,8 @@ cyatoria:
     DamageTint: true
     Scale: 0.8
   Drops:
-    - exp 25-45
-    - geary mineinabyss:cyatoria_drumstick_raw 1-2
-    - geary mineinabyss:cyatoria_feather 1-4 0.7
+    - geary mineinabyss:cyatoria_drumstick_raw 1-2 1
+    - geary mineinabyss:cyatoria_feather 1-4 1
 
   Geary:
     mineinabyss:show_health_bar: default

@@ -37,9 +37,8 @@ inbyo:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - exp 25-35
-    - geary mineinabyss:inbyo_meat_raw 1-2 0.6
-    - geary mineinabyss:inbyo_fur 1-3 0.6
+    - geary mineinabyss:inbyo_meat_raw 1-2 1
+    - geary mineinabyss:inbyo_fur 3-6 1
 
   Geary:
     mineinabyss:show_health_bar: default

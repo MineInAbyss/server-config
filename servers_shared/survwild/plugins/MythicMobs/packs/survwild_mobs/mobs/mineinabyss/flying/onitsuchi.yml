@@ -29,11 +29,10 @@ onitsuchi:
     Drive: false
     DamageTint: true
   Drops:
-    - exp 60-80
-    - geary mineinabyss:onitsuchi_wing_raw 1-3
-    - geary mineinabyss:onitsuchi_skull 1 0.6
-    - geary mineinabyss:onitsuchi_feather 1-3
-    - geary mineinabyss:onitsuchi_egg 1-2 0.5
+    - geary mineinabyss:onitsuchi_wing_raw 1-2 1
+    - geary mineinabyss:onitsuchi_skull 1-1 1
+    - geary mineinabyss:onitsuchi_feather 2-4 1
+    - geary mineinabyss:onitsuchi_egg 1-2 0.1
 
   Geary:
     mineinabyss:show_health_bar: default

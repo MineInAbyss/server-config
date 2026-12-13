@@ -38,10 +38,9 @@ tachikatana:
     - PROJECTILE 0.50
     - SUFFOCATION 0
   Drops:
-    - exp 100-250
-    - geary mineinabyss:tachikatana_leg 1-2 0.8
-    - geary mineinabyss:tachikatana_claw 1-1 0.8
-    - geary mineinabyss:tachikatana_scale 1-4 0.8
+    - geary mineinabyss:tachikatana_leg 1-4 1
+    - geary mineinabyss:tachikatana_claw 1-2 1
+    - geary mineinabyss:tachikatana_scale 2-5 1
 
   Geary:
     mineinabyss:show_health_bar: default

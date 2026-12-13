@@ -33,10 +33,9 @@ hammerbeak:
   DamageModifiers:
     - FALL 0.01
   Drops:
-    - exp 25-45
-    - geary mineinabyss:hammerbeak_wing_raw 1-2
-    - geary mineinabyss:hammerbeak_beak 1 0.6
-    - geary mineinabyss:hammerbeak_feather 1-2 0.5
+    - geary mineinabyss:hammerbeak_wing_raw 1-2 1
+    - geary mineinabyss:hammerbeak_beak 1-1 1
+    - geary mineinabyss:hammerbeak_feather 2-3 1
   Geary:
     mineinabyss:show_health_bar: default
   Skills:

@@ -26,8 +26,7 @@ swarmshocker:
     PreventOtherDrops: true
     PreventJockeyMounts: true
   Drops:
-    - exp 5-15
-    - geary mineinabyss:swarmshocker_charged_powder 1-2 0.3
+    - geary mineinabyss:swarmshocker_charged_powder 1-2 1
 
   Model:
     Id: swarmshocker
@@ -72,9 +71,8 @@ swarmhoarder:
     PreventOtherDrops: true
     PreventJockeyMounts: true
   Drops:
-    - exp 20-35
-    - geary mineinabyss:swarmshocker_charged_powder 1-2 0.6
-    - geary mineinabyss:swarmshocker_jelly 1-2 0.6
+    - geary mineinabyss:swarmshocker_charged_powder 1-2 1
+    - geary mineinabyss:swarmshocker_jelly 1-2 1
     - SOUL_SAND 1 1
 
   Model:

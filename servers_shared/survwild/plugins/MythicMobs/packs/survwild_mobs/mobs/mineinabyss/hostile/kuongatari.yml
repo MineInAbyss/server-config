@@ -35,10 +35,9 @@ kuongatari:
     - FIRE 15
     - FIRE_TICK 3
   Drops:
-    - exp 15-25
-    - geary mineinabyss:kuongatari_juice 1 0.3
-    - geary mineinabyss:kuongatari_silk 1 0.3
-    - geary mineinabyss:kuongatari_abdomen_raw 1-2 0.35
+    - geary mineinabyss:kuongatari_juice 1-1 1
+    - geary mineinabyss:kuongatari_silk 1-3 1
+    - geary mineinabyss:kuongatari_abdomen_raw 1-1 1
 
   Geary:
     mineinabyss:show_health_bar: default
@@ -75,10 +74,9 @@ kuongatari_summon:
   Equipment:
     - TORCH HAND
   Drops:
-    - exp 5-15
-    - geary mineinabyss:kuongatari_juice 1 0.04
-    - geary mineinabyss:kuongatari_silk 1 0.1
-    - geary mineinabyss:kuongatari_abdomen_raw 1 0.3
+    - geary mineinabyss:kuongatari_juice 1-1 1
+    - geary mineinabyss:kuongatari_silk 1-3 1
+    - geary mineinabyss:kuongatari_abdomen_raw 1-1 1
   Model:
     Id: kuongatari
     ViewRadius: 48

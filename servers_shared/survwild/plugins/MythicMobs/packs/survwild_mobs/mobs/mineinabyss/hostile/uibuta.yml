@@ -35,9 +35,8 @@ uibuta:
     - FALL 0.01
     - DROWNING 0.01
   Drops:
-    - exp 65-95
-    - geary mineinabyss:uibuta_meat_raw 2-5
-    - geary mineinabyss:uibuta_tooth 1-3 0.75
+    - geary mineinabyss:uibuta_meat_raw 2-5 1
+    - geary mineinabyss:uibuta_tooth 1-3 1
 
   Geary:
     mineinabyss:show_health_bar: default

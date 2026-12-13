@@ -21,9 +21,8 @@ daikonchu:
     Drive: false
     DamageTint: true
   Drops:
-    - exp 15-25
-    - geary mineinabyss:daikonchu_carapace 1 0.4
-    - geary mineinabyss:daikonchu_wing 1-2 0.3
+    - geary mineinabyss:daikonchu_carapace 1 1
+    - geary mineinabyss:daikonchu_wing 1-2 1
     
   Geary:
     mineinabyss:show_health_bar: default

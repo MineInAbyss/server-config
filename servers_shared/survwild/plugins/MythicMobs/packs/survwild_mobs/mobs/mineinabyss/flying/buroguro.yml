@@ -5,9 +5,8 @@ buroguro:
   Damage: 6
   Health: 32
   Drops:
-    - exp 50-90
-    - geary mineinabyss:buroguro_lantern 1 0.3
-    - geary mineinabyss:buroguro_stinger 1-2 0.6
+    - geary mineinabyss:buroguro_lantern 1 1
+    - geary mineinabyss:buroguro_stinger 1-2 1
   Faction: buroguro
   Options:
     Silent: true

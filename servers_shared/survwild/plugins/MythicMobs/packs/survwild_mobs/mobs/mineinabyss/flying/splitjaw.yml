@@ -36,9 +36,8 @@ splitjaw:
   DamageModifiers:
     - PROJECTILE 0.3
   Drops:
-    - exp 70-115
-    - geary mineinabyss:splitjaw_scales 1-3 0.7
-    - geary mineinabyss:splitjaw_gunk 2 0.7
+    - geary mineinabyss:splitjaw_scales 1-3 1
+    - geary mineinabyss:splitjaw_gunk 2-3 1
     - DIAMOND 1 0.1
     - GOLD_INGOT 1 0.15
     - EMERALD 1 0.1

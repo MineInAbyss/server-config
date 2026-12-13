@@ -86,7 +86,7 @@ woodcrier_attack_damage:
 
 #hc_backup:
 #  Skills: []
-  # - rally{types=hisoishi,baby_hisoishi;radius=30;ot=false} @Trigger
+  # - rally{types=hisoishi;radius=30;ot=false} @Trigger
 
 horncrier_ambient:
   Cooldown: 0.3

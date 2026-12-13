@@ -39,10 +39,9 @@ makihige:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - exp 15-30
-    - geary mineinabyss:makihige_ink_sac 1-2 0.6
-    - geary mineinabyss:makihige_shell 1-2 0.3
-    - geary mineinabyss:makihige_tentacle 1-2 0.4
+    - geary mineinabyss:makihige_ink_sac 1-2 1
+    - geary mineinabyss:makihige_shell 1-1 1
+    - geary mineinabyss:makihige_tentacle 1-8 1
 
   Skills:
     - skill{s=generic_shell_damaged;stacks=1;mob=makihige} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}

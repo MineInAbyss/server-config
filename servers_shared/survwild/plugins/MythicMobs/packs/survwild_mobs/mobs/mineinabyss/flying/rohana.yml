@@ -27,9 +27,8 @@ rohana:
     Drive: false
     DamageTint: true
   Drops:
-    - exp 12-18
-    - geary mineinabyss:rohana_powder 2 0.8
-    - geary mineinabyss:rohana_tail 2 0.4
+    - geary mineinabyss:rohana_powder 3-6 1
+    - geary mineinabyss:rohana_tail 1-1 1
 
   Geary:
     mineinabyss:show_health_bar: default

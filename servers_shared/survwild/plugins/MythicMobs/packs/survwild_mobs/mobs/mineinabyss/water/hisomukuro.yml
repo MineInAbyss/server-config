@@ -30,9 +30,8 @@ hisomukuro:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - exp 20-30
-    - BONE 0-5 1 1
-    - geary mineinabyss:hisomukuro_rib 2-6 0.7
+    - BONE 2-6 1
+    - geary mineinabyss:hisomukuro_rib 2-6 1
 
   Skills:
     - skill{s=HS_ball} @target ~onTimer:10

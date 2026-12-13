@@ -29,8 +29,7 @@ squidfly:
     Drive: false
     DamageTint: true
   Drops:
-    - exp 12-18
-    - geary mineinabyss:squidfly_brain_raw 1 0.8
+    - geary mineinabyss:squidfly_brain_raw 1-1 1
 
   Geary:
     mineinabyss:show_health_bar: default
