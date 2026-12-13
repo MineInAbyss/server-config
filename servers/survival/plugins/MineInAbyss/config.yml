@@ -27,6 +27,17 @@ descent:
   enabled: false
 dialogs:
   enabled: true
+guilds:
+  enabled: true
+hubstorage:
+  enabled: true
+keepInventory:
+  enabled: true
+  keepInvInVoid: true
+layers:
+  enabled: true
+locationPoints:
+  enabled: true
 locks:
   enabled: true
   lockItem: "mineinabyss:lock"
@@ -89,15 +100,12 @@ locks:
     - "glow_item_frame"
     "BREAK_ONLY":
     - "painting"
-  redstone:
-    selectLimit: 128
-    # How many connected locked parts share one padlock
-    groupSize: 8
-    pathFill: true
+  selectLimit: 128
+  # How many connected locked redstone wires share one padlock
+  wireGroupSize: 8
   display:
     padlock:
       scale: 0.5
-      shadowRadius: 0.0
     hitbox:
       range: 6.0
       sizePerScale: 0.7
@@ -106,23 +114,6 @@ locks:
       max: 256
     info:
       range: 5.0
-      backgroundColor: "#00000000"
-      shadow: false
-      seeThrough: false
-      lineWidth: 200
-      alignment: "CENTER"
-      scale: 1.0
-guilds:
-  enabled: true
-hubstorage:
-  enabled: true
-keepInventory:
-  enabled: true
-  keepInvInVoid: true
-layers:
-  enabled: true
-locationPoints:
-  enabled: true
 menuButtons:
   enabled: true
 lootCrates:

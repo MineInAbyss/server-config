@@ -11,7 +11,7 @@
 # Returns the name of each WorldGuard region the player is currently in.
 #
 # e.g. worldguard:in-region=true and worldguard:region=spawn
-worldguard-region: true
+worldguard-region: false
 
 # Provides the 'worldguard:flag-xxx' contexts.
 # Returns the value of each flag set by WorldGuard in the region the player is currently in.

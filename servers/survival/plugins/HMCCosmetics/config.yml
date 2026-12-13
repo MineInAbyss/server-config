@@ -137,7 +137,7 @@ hook-settings:
   worldguard:
     # Checks worldguard regions for HMCC flags. If set to false, flags will not work properly.
     # Requires restart to apply changes.
-    player-move-check: true
+    player-move-check: false
   betterhud:
     wardrobe-hide: true
   hmccolor:
