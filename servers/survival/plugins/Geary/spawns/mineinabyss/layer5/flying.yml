@@ -2,7 +2,7 @@
 
 l5_flying:
   position: AIR
-  regions: [ layerfive ]
+  regions: [ layer5 ]
   conditions:
     - gap: 8..600
     - gapBelow: 12..600

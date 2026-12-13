@@ -2,7 +2,7 @@
 
 l3_flying:
   position: AIR
-  regions: [ layerthree ]
+  regions: [ layer3 ]
   conditions:
     - gap: 6..600
     - gapBelow: 8..600

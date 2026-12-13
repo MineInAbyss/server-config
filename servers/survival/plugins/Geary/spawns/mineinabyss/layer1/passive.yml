@@ -2,7 +2,7 @@
 
 l1_passive:
   position: GROUND
-  regions: [ layerone ]
+  regions: [ layer1 ]
   amount: 1-2
   spread: 5
   ySpread: 1
@@ -26,7 +26,7 @@ l1_okibo:
   amount: 1-2
   chance: 0.2
   priority: 0.3
-  regions: [ orth, layerone ]
+  regions: [ layer0, layer1 ]
   conditions:
     - blockBelow:
         allow: [ "#dirt" ]

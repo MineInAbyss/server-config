@@ -2,7 +2,7 @@
 
 l4_docile:
   position: GROUND
-  regions: [ layerfour ]
+  regions: [ layer4 ]
   amount: 1-3
   spread: 5
   ySpread: 1
@@ -18,7 +18,7 @@ l4_stinger:
   inherit: l4_docile
   type: mm:stinger
   amount: 3-4
-  regions: [ layerfour ]
+  regions: [ layer4 ]
   conditions:
     - $inherit
     - $remove maxNearby
@@ -31,7 +31,7 @@ l4_spittleshrub:
   inherit: l4_docile
   type: mm:spittleshrub
   amount: 1
-  regions: [ layerfour ]
+  regions: [ layer4 ]
   conditions:
     - $inherit
     - $remove maxNearby

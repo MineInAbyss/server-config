@@ -2,7 +2,7 @@
 
 l2_vineflowers:
   position: GROUND
-  regions: [ layertwo ]
+  regions: [ layer2 ]
   chance: 0.7
   conditions:
     - blockBelow:

@@ -2,7 +2,7 @@
 
 l2_hostile:
   position: GROUND
-  regions: [ layertwo ]
+  regions: [ layer2 ]
   spread: 15
   conditions:
     - blockBelow:

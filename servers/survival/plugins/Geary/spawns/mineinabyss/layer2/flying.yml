@@ -2,7 +2,7 @@
 
 l2_flying:
   position: AIR
-  regions: [ layertwo ]
+  regions: [ layer2 ]
   conditions:
     - gap: 15..600
     - maxNearby:

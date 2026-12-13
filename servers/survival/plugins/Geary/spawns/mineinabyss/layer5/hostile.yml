@@ -2,7 +2,7 @@
 
 l5_hostile:
   position: GROUND
-  regions: [ layerfive ]
+  regions: [ layer5 ]
   spread: 5
   conditions:
     - blockBelow:
@@ -21,6 +21,7 @@ l5_hostile_snow:
 
 l5_hostile_sand:
   inherit: l5_hostile
+  regions: [ layer5, l5s1_reddesert, l5s3_idodesert ]
   conditions:
     - $inherit
     - $remove blockBelow
@@ -39,6 +40,7 @@ l5_hostile_sand:
 
 l5_hostile_sea_of_glass:
   inherit: l5_hostile
+  regions: [ layer5, l5s2_sea_of_glass ]
   conditions:
     - $inherit
     - $remove blockBelow

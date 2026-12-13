@@ -2,7 +2,7 @@
 
 l2s2_trees:
   position: GROUND
-  regions: [ l2s2 ]
+  regions: [ l2s2, l2s2_ceiling ]
   amount: 1-6
   spread: 3
   conditions:

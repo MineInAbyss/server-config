@@ -2,7 +2,7 @@
 
 l4_hostile:
   position: GROUND
-  regions: [ layerfour ]
+  regions: [ layer4 ]
   spread: 5
   conditions:
     - maxNearby:

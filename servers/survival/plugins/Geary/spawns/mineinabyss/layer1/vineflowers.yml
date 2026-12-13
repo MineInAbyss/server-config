@@ -3,7 +3,7 @@
 l1_vineflowers:
   position: GROUND
   chance: 0.4
-  regions: [ layerone ]
+  regions: [ layer1 ]
   conditions:
     - blockBelow:
         allow: [ "#dirt", "moss_carpet", "#leaves" ]

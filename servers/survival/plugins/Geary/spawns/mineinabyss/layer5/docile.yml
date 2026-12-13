@@ -2,7 +2,7 @@
 
 l5_docile:
   position: GROUND
-  regions: [ layerfive ]
+  regions: [ layer5 ]
   spread: 5
   conditions:
     - blockBelow:

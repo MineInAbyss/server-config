@@ -3,7 +3,7 @@
 l3_docile:
   position: GROUND
   spread: 20
-  regions: [ layerthree ]
+  regions: [ layer3 ]
   conditions:
     - blockBelow:
         allow: [ "#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "obsidian", "coal_block", "black_concrete" ]

@@ -3,7 +3,7 @@
 namespaces: [ geary ]
 l4_flying:
   position: AIR
-  regions: [ layerfour ]
+  regions: [ layer4 ]
   conditions:
     - gap: 10..600
     - maxNearby:

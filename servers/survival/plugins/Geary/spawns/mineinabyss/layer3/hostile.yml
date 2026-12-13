@@ -2,7 +2,7 @@
 
 l3_hostile:
   position: GROUND
-  regions: [ layerthree ]
+  regions: [ layer3 ]
   spread: 20
   conditions:
     - maxNearby:
