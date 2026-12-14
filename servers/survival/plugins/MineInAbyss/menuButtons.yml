@@ -1,0 +1,30 @@
+# Slots are RESULT, TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT and BOTTOM_RIGHT
+buttons:
+  TOP_LEFT:
+    item:
+      type: paper
+      itemModel: mineinabyss:ui/menu_buttons/crafting
+      itemName: <white>Crafting
+    actions:
+      - mineinabyss:open_menu: CRAFTING
+  TOP_RIGHT:
+    item:
+      type: paper
+      itemModel: mineinabyss:ui/menu_buttons/smithing
+      itemName: <white>Upgrading & Repairing
+    actions:
+      - mineinabyss:open_menu: SMITHING
+  BOTTOM_LEFT:
+    item:
+      type: paper
+      itemModel: mineinabyss:ui/menu_buttons/guidebook
+      itemName: <white>Guide Book
+    actions:
+      - mineinabyss:message: <gray>The guide book is not available yet
+  BOTTOM_RIGHT:
+    item:
+      type: paper
+      itemModel: mineinabyss:ui/menu_buttons/advancements
+      itemName: <white>Advancements
+    actions:
+      - mineinabyss:message: <gray>Advancements are not available yet
