@@ -37,12 +37,8 @@
 			"to": [8, 12, 10.5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [6, 7, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 0, 5], "texture": "#0"},
 				"east": {"uv": [0, 0, 4, 5], "texture": "#0"},
-				"south": {"uv": [0, 0, 0, 5], "texture": "#0"},
-				"west": {"uv": [4, 0, 8, 5], "texture": "#0"},
-				"up": {"uv": [0, 4, 0, 0], "texture": "#0"},
-				"down": {"uv": [0, 0, 0, 4], "texture": "#0"}
+				"west": {"uv": [4, 0, 8, 5], "texture": "#0"}
 			}
 		},
 		{
@@ -63,36 +59,53 @@
 			"to": [8.5, 5, 11],
 			"rotation": {"angle": 45, "axis": "y", "origin": [8.5, 2, 9]},
 			"faces": {
-				"north": {"uv": [0, 0, 0, 6], "texture": "#0"},
 				"east": {"uv": [0, 5, 2, 11], "texture": "#0"},
-				"south": {"uv": [0, 0, 0, 6], "texture": "#0"},
-				"west": {"uv": [2, 5, 4, 11], "texture": "#0"},
-				"up": {"uv": [0, 2, 0, 0], "texture": "#0"},
-				"down": {"uv": [0, 0, 0, 2], "texture": "#0"}
+				"west": {"uv": [2, 5, 4, 11], "texture": "#0"}
 			}
 		}
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"translation": [0, 0, 9]
+			"rotation": [0, 90, 0],
+			"translation": [-0.5, 3.5, 1]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 90, 0],
+			"translation": [-0.5, 3.5, 1]
 		},
 		"firstperson_righthand": {
-			"translation": [0, 6, 0]
+			"rotation": [-13, 60, -23],
+			"translation": [2, 2.75, 0],
+			"scale": [0.7, 0.7, 0.7]
 		},
 		"firstperson_lefthand": {
-			"translation": [0, 6, 0]
+			"rotation": [-13, 60, -23],
+			"translation": [2, 2.75, 0],
+			"scale": [0.7, 0.7, 0.7]
 		},
 		"ground": {
-			"rotation": [15, 0, 0],
-			"translation": [0, 5, 0]
+			"rotation": [75, 74, 3],
+			"translation": [-0.25, -0.25, 1.75],
+			"scale": [0.75, 0.75, 0.75]
 		},
 		"gui": {
-			"rotation": [0, -80, 0],
-			"translation": [1.25, 2.5, 0]
+			"rotation": [-85, -45, -86],
+			"translation": [-1.5, -2, 0]
+		},
+		"head": {
+			"rotation": [124, 1, 0],
+			"translation": [0, 6.25, -5.5],
+			"scale": [1.5, 1.5, 1.5]
 		},
 		"fixed": {
 			"rotation": [0, 90, 0],
-			"translation": [-0.75, 2, 0]
+			"translation": [1.25, 3.25, -0.75],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"on_shelf": {
+			"rotation": [0, 90, 0],
+			"translation": [0, 10.25, -1.5],
+			"scale": [1.5, 1.5, 1.5]
 		}
 	},
 	"groups": [
