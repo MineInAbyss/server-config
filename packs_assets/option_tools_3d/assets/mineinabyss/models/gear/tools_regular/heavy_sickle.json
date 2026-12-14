@@ -25,12 +25,8 @@
 			"to": [8, 2, 10],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, -8, 7]},
 			"faces": {
-				"north": {"uv": [0, 0, 0, 1], "texture": "#0"},
 				"east": {"uv": [7, 9, 9, 10], "texture": "#0"},
-				"south": {"uv": [0, 0, 0, 1], "texture": "#0"},
-				"west": {"uv": [9, 9, 11, 10], "texture": "#0"},
-				"up": {"uv": [0, 2, 0, 0], "texture": "#0"},
-				"down": {"uv": [0, 0, 0, 2], "texture": "#0"}
+				"west": {"uv": [9, 9, 11, 10], "texture": "#0"}
 			}
 		},
 		{
@@ -38,12 +34,8 @@
 			"to": [8, 22, 11],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 16, 7]},
 			"faces": {
-				"north": {"uv": [0, 0, 0, 5], "texture": "#0"},
 				"east": {"uv": [0, 0, 5, 5], "texture": "#0"},
-				"south": {"uv": [0, 0, 0, 5], "texture": "#0"},
-				"west": {"uv": [0, 5, 5, 10], "texture": "#0"},
-				"up": {"uv": [0, 5, 0, 0], "texture": "#0"},
-				"down": {"uv": [0, 0, 0, 5], "texture": "#0"}
+				"west": {"uv": [0, 5, 5, 10], "texture": "#0"}
 			}
 		},
 		{
@@ -88,27 +80,46 @@
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"rotation": [0, 90, 0],
-			"translation": [0, 0, 1.75]
+			"rotation": [0, 70, 0],
+			"translation": [0.25, -2.5, 1.75]
 		},
 		"thirdperson_lefthand": {
-			"rotation": [0, 90, 0],
-			"translation": [0, 0, 1.75]
+			"rotation": [0, 70, 0],
+			"translation": [0.25, -2.5, 1.75]
+		},
+		"firstperson_righthand": {
+			"rotation": [-13, 47, -26],
+			"translation": [0.5, -0.5, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-13, 47, -26],
+			"translation": [0.5, -0.5, 0],
+			"scale": [0.6, 0.6, 0.6]
 		},
 		"ground": {
-			"rotation": [15, 0, 0],
-			"translation": [0, 3, 0],
+			"rotation": [75, 74, 3],
+			"translation": [0, -0.25, -0.75],
 			"scale": [0.75, 0.75, 0.75]
 		},
 		"gui": {
-			"rotation": [0, -80, 0],
-			"translation": [0, -2.25, 0],
-			"scale": [0.7, 0.7, 0.7]
+			"rotation": [-85, -47, -86],
+			"translation": [-3.25, -3, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"head": {
+			"rotation": [-21, 9, 7],
+			"translation": [1, -7.75, 0],
+			"scale": [1.5, 1.5, 1.5]
 		},
 		"fixed": {
 			"rotation": [0, 90, 0],
-			"translation": [0, -2, 0],
-			"scale": [0.75, 0.75, 0.75]
+			"translation": [0.25, -9.75, -2.25],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"on_shelf": {
+			"rotation": [0, 90, 0],
+			"translation": [0.25, 6.25, -2.75]
 		}
 	},
 	"groups": [
