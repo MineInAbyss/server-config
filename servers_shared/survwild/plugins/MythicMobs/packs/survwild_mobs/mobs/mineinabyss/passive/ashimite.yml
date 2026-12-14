@@ -1,5 +1,5 @@
 ashimite:
-  Type: PIG #change this :tuh:
+  Type: HORSE #change this :tuh:
   SpawnCategory: passive
   Health: 60
   Display: "<#2597D9>Ashimite"
@@ -25,12 +25,15 @@ ashimite:
   Variables:
     shearable: int/1
     milkable: int/3
+    saddled: int/0
   Drops:
     - geary mineinabyss:ashimite_meat_raw 1-1 1
     - geary mineinabyss:ashimite_hoof 1-2 0.3
     - geary mineinabyss:ashimite_antlers 1 0.3
   Model:
     Id: ashimite
+    Drive: true
+    Ride: true
     ViewRadius: 48
     #Drive: true
     DamageTint: true
@@ -40,6 +43,9 @@ ashimite:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    #######  Misc
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
+
     ####### Shear interactions
     - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
@@ -47,6 +53,11 @@ ashimite:
     - skill{s=generic_milk_mob_bucket} ~onInteract ?variableInRange{var=caster.milkable;value=>2} ?~holding{m=bucket}
     - skill{s=generic_milk_mob_bowl} ~onInteract ?variableInRange{var=caster.milkable;value=>0} ?~holding{m=bowl}
     - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<2}
+
+    ####### Saddle interactions
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
+    - mountmodel{mid=ashimite;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
 
     ####### Variable mob drops
     - dropitem{i=light_blue_wool 4-6;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
