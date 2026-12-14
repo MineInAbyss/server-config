@@ -1,11 +1,11 @@
 ashimite:
-  Type: HORSE #change this :tuh:
+  Type: HORSE
   SpawnCategory: passive
   Health: 60
   Display: "<#2597D9>Ashimite"
   AIGoalSelectors:
     - clear
-    - fleeplayers{distance=5;speed=1.6;safespeed=1.3;conditions=[ - inlineofsight true ]}
+    - fleeplayers{distance=7;speed=1.15;safespeed=1.0;conditions=[ - inlineofsight true ]}
     - panicWhenOnFire
     - randomstroll
     - lookatplayers
@@ -19,9 +19,9 @@ ashimite:
     Silent: true
     FollowRange: 48
     MaxCombatDistance: 30
-    Interactable: true
+    Interactable: false
     PreventOtherDrops: true
-    MovementSpeed: 0.55
+    MovementSpeed: 0.38
   Variables:
     shearable: int/1
     milkable: int/3
@@ -35,8 +35,8 @@ ashimite:
     Drive: true
     Ride: true
     ViewRadius: 48
-    #Drive: true
     DamageTint: true
+    Step: 2.1
   DamageModifiers:
     - PROJECTILE 5.0
     - SUFFOCATION 0.05
