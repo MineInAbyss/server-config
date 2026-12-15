@@ -10,9 +10,22 @@ deadDelver_moonwhistle_common:
   Skills:
     ####### Model
     - randomskill{skills=
-     [- model{modelid=dead_delvers_moonwhistle01;radius=100;damagetint=false;drive=false}] 0.4,
-     [- model{modelid=dead_delvers_moonwhistle02;radius=100;damagetint=false;drive=false}] 0.3,
-     [- model{modelid=dead_delvers_moonwhistle03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+     [- model{modelid=dead_delvers_moonwhistle01_generic;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delvers_moonwhistle02_generic;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delvers_moonwhistle03_generic;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+    
+    ####### Pose
+    - randomskill{skills=
+     [- defaultstate{t=idle;s=corpse_pose1}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose2}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose3}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose4}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose5}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose6}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose7}] 0.15 } @self ~onSpawnOrLoad
+     
+    ####### Add-ons
+    - state{s=whistle_gone;remove=false} @self ~onSpawnOrLoad 0.5
     
     ####### Variable drops
     - randomskill{skills=
