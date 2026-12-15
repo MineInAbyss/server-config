@@ -1,0 +1,36 @@
+# Ordered like the map strips from the top, reaching a layer uncovers every layer above it.
+# Places inside layers come from locations.yml
+layers:
+  - id: orth
+    name: Orth
+    color: "#FFA812"
+    whistle: bell
+  - id: layerone
+    label: Layer 1
+    name: Edge of the Abyss
+    color: "#DB4040"
+    whistle: redw
+  - id: layertwo
+    label: Layer 2
+    name: Forest of Temptation
+    color: "#175ABF"
+    whistle: bluew
+  - id: layerthree
+    label: Layer 3
+    name: Great Fault
+    color: "#D428B1"
+    whistle: moonw
+  - id: layerfour
+    label: Layer 4
+    name: The Goblets of Giants
+    color: "#555555"
+    whistle: moonw
+  - id: layerfive
+    label: Layer 5
+    name: Sea of Corpses
+    color: "#3B3B3B"
+    whistle: blackw
+  - id: layersix
+    name: "???"
+    color: "#B8A888"
+    secret: true

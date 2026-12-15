@@ -1,0 +1,140 @@
+# Lines and labels take MiniMessage, Emojy emotes (:id:), PlaceholderAPI placeholders and these built ins:
+# {name} {rank} {rank_icons} {patreon} {whistle} {coins} {tokens} {deaths} {hours} {guild} {guild_name} {pvp} {keepinv}
+# Action types: play_sound {sound, volume, pitch}, run_command {command, closeBook}, console_command {command}, send_message {message}, open_page {page}, go_back, close_book, open_menu {menu: cosmetics|guild}, toggle_setting {setting: pvp|keepinv|climb|welcome}
+# Buttons take a label, an optional hint shown while aimed at and actions
+# A label that is only an emote draws as an icon at the emote's own height
+identity:
+  header: "{name}"
+  # align: left keeps the lines left aligned to each other, centred as a group
+  blocks:
+    - lines:
+        - "{rank} {patreon}"
+    - lines:
+        - ":cosmetic_orth_coin: <#d4a017>{coins}"
+        - ":cosmetic_mitty_token: <#f96854>{tokens}"
+      align: left
+    - lines:
+        - "{guild_name}"
+  buttons:
+    - label: ":guidebook_button_guild:"
+      hint: Open guild menu
+      actions:
+        - type: open_menu
+          menu: guild
+appearance:
+  title: Appearance
+  buttons:
+    - label: ":guidebook_button_cosmetics:"
+      hint: Open cosmetics menu
+      actions:
+        - type: open_menu
+          menu: cosmetics
+    - label: ":guidebook_button_packy:"
+      hint: Open resource pack menu
+      actions:
+        - type: run_command
+          command: packy menu
+settings:
+  title: Settings
+  # State comes from setting (pvp, keepinv, climb or welcome), else from a placeholder that is on when it resolves to one of onValues
+  # Without either the toggle shows as unknown, and a row with neither actions nor setting cannot be clicked
+  # Commands need closeBook false so the book stays open and redraws the toggle
+  # permission hides the row from players without it
+  rows:
+    - label: Welcome message
+      setting: welcome
+    - label: Ore spawns
+      permission: orey.toggle
+      placeholder: "%orey_enabled%"
+      actions:
+        - type: run_command
+          command: orey toggle
+          closeBook: false
+    - label: PvP
+      setting: pvp
+    - label: Climbing
+      permission: staminaclimb.climb
+      setting: climb
+    - label: Cosmetic whistle
+    - label: Keep inventory
+      setting: keepinv
+  links:
+    - label: ":guidebook_button_discord:"
+      hint: Discord
+      actions:
+        - type: send_message
+          message: "<gold>Link your discord with <aqua><click:open_url:'https://mineinabyss.com/discord'>mineinabyss.com/discord</click>"
+    - label: ":guidebook_button_wiki:"
+      hint: Wiki
+      actions:
+        - type: send_message
+          message: "<gold>Wiki: <aqua><click:open_url:'https://wiki.mineinabyss.com'>wiki.mineinabyss.com</click>"
+        - type: play_sound
+          sound: minecraft:entity.experience_orb.pickup
+    - label: ":guidebook_button_patreon:"
+      hint: Patreon
+      actions:
+        - type: send_message
+          message: "<gold>Support us on <#f96854><click:open_url:'https://www.patreon.com/mineinabyss'>Patreon</click>" # TODO confirm url
+    - label: ":guidebook_button_rules:"
+      hint: Rules
+      actions:
+        - type: send_message
+          message: "<gold>Rules: <aqua><click:open_url:'https://mineinabyss.com/rules'>mineinabyss.com/rules</click>"
+    - label: ":guidebook_button_ost:"
+      hint: Soundtrack
+      actions:
+        - type: send_message
+          message: "<gold>Soundtrack: <aqua><click:open_url:'https://mineinabyss.com/ost'>mineinabyss.com/ost</click>" # TODO confirm url
+    - label: ":guidebook_button_kofi:"
+      hint: Ko-fi
+      actions:
+        - type: send_message
+          message: "<gold>Ko-fi: <aqua><click:open_url:'https://ko-fi.com/mineinabyss'>ko-fi.com/mineinabyss</click>" # TODO confirm url
+# Sent on join while the welcome setting is on
+welcomeMessage: |-
+  <gold>Chat tips:</gold>
+  <yellow>/g</yellow> <gray>switch to global chat, everyone on the server sees it
+  <yellow>/l</yellow> <gray>switch to local chat, only players near you see it
+  <yellow>/g [message]</yellow> <gray>or</gray> <yellow>/l [message]</yellow> <gray>send one message without switching
+  <yellow>/msg [player] [message]</yellow> <gray>whisper, <yellow>/r</yellow> to reply
+  <dark_gray>Turn this message off in the guidebook settings
+commands:
+  title: Commands
+  # The box fits about 8 rows counting the title, a row is about 100 px so a longer line wraps onto two
+  # Rows past the box are cut off
+  # A bare < starts a MiniMessage tag, so write arguments as [name]
+  categories:
+    - id: chat
+      button: Chat
+      title: Chat commands
+      lines:
+        - "<gold>/g</gold> global chat"
+        - "<gold>/l</gold> local chat"
+        - "<gold>/msg [player]</gold> whisper"
+        - "<gold>/r</gold> reply"
+    - id: guild
+      button: Guild
+      title: Guild commands
+      lines:
+        - "<gold>/mia guild</gold> then:"
+        - "<gold>menu</gold> your guild"
+        - "<gold>chat</gold> guild chat"
+        - "<gold>balance view"
+        - "<gold>balance deposit"
+        - "<gold>balance withdraw"
+    - id: patreon
+      button: ":guidebook_small_patreon:"
+      title: Patreon commands
+      lines:
+        - "<gray>TODO list patreon perks"
+    - id: misc
+      button: Misc
+      title: Other commands
+      lines:
+        - "<gold>/mia guidebook"
+        - "<gold>/mia pvp</gold> PvP"
+        - "<gold>/mia keepinv"
+        - "<gold>/climb</gold> climbing"
+        - "<gold>/orey toggle</gold> ores"
+        - "<gold>/packy menu</gold> packs"

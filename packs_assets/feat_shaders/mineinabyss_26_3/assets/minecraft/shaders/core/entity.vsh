@@ -7,6 +7,7 @@
 #include <minecraft:fog.glsl>
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:projection.glsl>
+#include <mineinabyss:fov.glsl>
 #include <mineinabyss:headlamp.glsl>
 #include <minecraft:sample_lightmap.glsl>
 
@@ -54,7 +55,7 @@ layout(location = 9) flat out float headlampState;
 
 void main() {
     vec4 viewPos = ModelViewMat * vec4(Position, 1.0);
-    gl_Position = ProjMat * viewPos;
+    gl_Position = mia_fov_fix(ProjMat * viewPos, Position);
 
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);

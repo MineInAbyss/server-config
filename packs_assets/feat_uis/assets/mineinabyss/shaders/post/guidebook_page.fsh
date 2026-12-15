@@ -1,0 +1,96 @@
+#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+#include <minecraft:globals.glsl>
+
+uniform sampler2D InSampler;
+uniform sampler2D DepthSampler;
+uniform sampler2D BlurSampler;
+uniform sampler2D ScrollSampler;
+uniform sampler2D PageSampler;
+uniform sampler2D ImageSampler;
+
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+    vec2 DepthSize;
+    vec2 BlurSize;
+    vec2 ScrollSize;
+    vec2 PageSize;
+    vec2 ImageSize;
+};
+
+layout(std140) uniform OverlayConfig {
+    float Scale;
+    float Near;
+    float Cutoff;
+    float NearCutoff;
+    vec2 Clip;
+    float MarkerWidth;
+    float MarkerRate;
+    vec4 Rect;
+    vec2 Grid;
+    float Frames;
+    float Fps;
+    float MarkerDistance;
+    float ScanSpan;
+    float ContentNear;
+    float FogDepthSpan;
+    float BehindPage;
+    float CoverWidth;
+};
+
+layout(location = 0) in vec2 texCoord;
+
+layout(location = 0) out vec4 fragColor;
+
+bool isMarker(vec3 c) {
+    return c.r > 0.8 && c.g < 0.2 && c.b > 0.8;
+}
+
+void main() {
+    vec3 raw = texture(InSampler, texCoord).rgb;
+    // Depth is reversed and cleared to 0
+    float depth = texture(DepthSampler, texCoord).r;
+    float dist = depth > 0.0 ? Near / depth : 1.0e9;
+    vec4 fitInfo = texture(ScrollSampler, vec2(0.75, 0.5));
+    bool known = fitInfo.b > 0.5;
+    float k = known ? (fitInfo.r * 255.0 + fitInfo.g) / 255.0 : 1.0;
+    // Without a measured k the floor could land behind content the server pulled in
+    float floorDist = known ? ContentNear * k : 0.0;
+    float screenAspect = OutSize.x / OutSize.y;
+    float pageAspect = PageSize.x / PageSize.y;
+    vec2 fit = vec2(Scale * pageAspect / screenAspect, Scale);
+    vec2 uv = (texCoord - 0.5) / fit + 0.5;
+    vec2 page = vec2(uv.x, 1.0 - uv.y);
+    bool marker = dist > (MarkerDistance - FogDepthSpan - 0.03) * k && dist < (MarkerDistance + 0.03) * k && isMarker(raw);
+    bool content = !marker && dist >= floorDist;
+    bool element = content && dist < Cutoff * k;
+    if (content && dist < NearCutoff * k) {
+        fragColor = vec4(raw, 1.0);
+        return;
+    }
+    vec4 scroll = texture(ScrollSampler, vec2(0.25, 0.5));
+    float gap = max(0.0, (scroll.r * 255.0 + scroll.g) / 255.0 * ScanSpan - MarkerWidth);
+    float offset = scroll.b > 0.5 ? -gap / MarkerRate : 0.0;
+    vec4 base = texture(BlurSampler, texCoord);
+    vec4 parchment = (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) ? vec4(0.0) : texture(PageSampler, page);
+    vec3 color = mix(base.rgb, parchment.rgb, parchment.a);
+    if (Rect.z > 0.0) {
+        vec2 local = (page - vec2(Rect.x, Rect.y + offset)) / Rect.zw;
+        if (local.x >= 0.0 && local.x <= 1.0 && local.y >= 0.0 && local.y <= 1.0 && page.y >= Clip.x && page.y <= Clip.y) {
+            float ticks = GameTime * 24000.0;
+            float frame = Frames > 1.0 ? mod(floor(ticks * Fps / 20.0), Frames) : 0.0;
+            vec2 cell = vec2(mod(frame, Grid.x), floor(frame / Grid.x));
+            vec4 image = texture(ImageSampler, (cell + local) / Grid);
+            color = mix(color, image.rgb, image.a);
+            element = false;
+        }
+    }
+    bool behindPage = dist > BehindPage * k && page.x > CoverWidth && page.x < 1.0 - CoverWidth;
+    if (element && !behindPage && page.y >= Clip.x && page.y <= Clip.y) {
+        fragColor = vec4(raw, 1.0);
+        return;
+    }
+    fragColor = vec4(color, 1.0);
+}

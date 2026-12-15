@@ -740,3 +740,134 @@ emotes:
     texture: mineinabyss:ui/screen_fade.png
     height: 600
     ascent: 297
+# gui: mineinabyss guidebook feature
+  - id: guidebook_tab_profile
+    template: mia_guidebook_tab
+    texture: mineinabyss:ui/mia_guidebook/guidebook_tab_profile.png
+  - id: guidebook_tab_locations
+    template: mia_guidebook_tab
+    texture: mineinabyss:ui/mia_guidebook/guidebook_tab_locations.png
+  - id: guidebook_tab_bestiary
+    template: mia_guidebook_tab
+    texture: mineinabyss:ui/mia_guidebook/guidebook_tab_bestiary.png
+  - id: guidebook_tab_gameplay
+    template: mia_guidebook_tab
+    texture: mineinabyss:ui/mia_guidebook/guidebook_tab_gameplay.png
+  - id: guidebook_tag_back
+    template: mia_guidebook_tab
+    texture: mineinabyss:ui/mia_guidebook/guidebook_tag_back.png
+    height: 80
+    ascent: 76
+  - id: guidebook_image_mob
+    template: mia_guidebook_image
+    texture: mineinabyss:ui/mia_guidebook/guidebook_image_mob.png
+  - id: guidebook_image_layer
+    template: mia_guidebook_image
+    texture: mineinabyss:ui/mia_guidebook/guidebook_image_layer.png
+    height: 58
+    ascent: 52
+  - id: guidebook_marker
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_marker.png
+    height: 8
+    ascent: 7
+  - id: guidebook_button_guild
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_icon_guild.png
+  - id: guidebook_button_cosmetics
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/hmccosmetics/buttons/cosmetic_hat_button.png
+    height: 12
+    ascent: 10
+  - id: guidebook_button_packy
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_packy.png
+  - id: guidebook_button_discord
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_discord.png
+  - id: guidebook_button_wiki
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_wiki.png
+  - id: guidebook_button_patreon
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_patreon.png
+  - id: guidebook_button_rules
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_rules.png
+  - id: guidebook_button_ost
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_ost.png
+  - id: guidebook_button_kofi
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_kofi.png
+  - id: guidebook_small_patreon
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_patreon.png
+    height: 8
+    ascent: 7
+  - id: guidebook_item_bundle_of_silkfang_silk
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_bundle_of_silkfang_silk.png
+  - id: guidebook_item_corpse_weeper_eye
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_corpse_weeper_eye.png
+  - id: guidebook_item_corpse_weeper_feather
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_corpse_weeper_feather.png
+  - id: guidebook_item_corpse_weeper_meat_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_corpse_weeper_meat_raw.png
+  - id: guidebook_item_hammerbeak_beak
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_hammerbeak_beak.png
+  - id: guidebook_item_hammerbeak_feather
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_hammerbeak_feather.png
+  - id: guidebook_item_hammerbeak_wing_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_hammerbeak_wing_raw.png
+  - id: guidebook_item_neritantan_meat_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_neritantan_meat_raw.png
+  - id: guidebook_item_okibo_fur
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_okibo_fur.png
+  - id: guidebook_item_okibo_meat_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_okibo_meat_raw.png
+  - id: guidebook_item_onitsuchi_egg
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_onitsuchi_egg.png
+  - id: guidebook_item_onitsuchi_feather
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_onitsuchi_feather.png
+  - id: guidebook_item_onitsuchi_skull
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_onitsuchi_skull.png
+  - id: guidebook_item_onitsuchi_wing_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_onitsuchi_wing_raw.png
+  - id: guidebook_item_orb_piercer_face_fragments
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_orb_piercer_face_fragments.png
+  - id: guidebook_item_orb_piercer_spike
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_orb_piercer_spike.png
+  - id: guidebook_item_silkfang_eye
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_silkfang_eye.png
+  - id: guidebook_item_silkfang_silk
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_silkfang_silk.png
+  - id: guidebook_item_spiralsquid_raw
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_spiralsquid_raw.png
+  - id: guidebook_item_stinger_horn
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_stinger_horn.png
+  - id: guidebook_item_stinger_wing
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_stinger_wing.png
+  - id: guidebook_item_woodcrier_horn
+    template: mia_guidebook_item
+    texture: mineinabyss:ui/mia_guidebook/guidebook_item_woodcrier_horn.png

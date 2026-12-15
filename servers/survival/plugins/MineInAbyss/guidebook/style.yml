@@ -1,0 +1,134 @@
+# Positions and sizes are page units over the spread, 0 to 1 across and down
+# The plugin builds the guidebook resource pack from this file and the textures folder, so nothing here has to be repeated in a pack
+# Scales are text display scales relative to the page
+# Colours are #rrggbb
+scales:
+  heading: 0.55
+  subheading: 0.5
+  body: 0.4
+  small: 0.35
+  image: 0.32
+  tab: 0.2
+  backTag: 0.2
+  cursor: 0.25
+  whistleHover: 1.6
+  compact: 0.3
+  button: 0.45
+colors:
+  ink: "#2a2a2a"
+  title: "#4a2a10"
+  link: "#1a3a8a"
+  muted: "#6a6a6a"
+  danger: "#8b1a1a"
+  starEmpty: "#c9b99a"
+  dimmed: "#a8a8a8"
+  marked: "#2a7a2a"
+  summary: "#3a3a3a"
+layout:
+  # Share of the screen height the book covers, text and images follow it
+  bookHeight: 0.68
+  # Where the content of both pages starts
+  top: 0.13
+  leftX: 0.075
+  leftW: 0.38
+  rightX: 0.535
+  rightW: 0.38
+  # Scrolled content is hidden above clipTop and below clipBottom
+  clipTop: 0.09
+  clipBottom: 0.94
+  # Width of the book cover at the side edges of page.png
+  coverWidth: 0.02
+  # Gaps between blocks are in lines of the block's scale
+  blockGap: 0.5
+  compactGap: 0.4
+  headingGap: 0.13
+  imageGap: 0.04
+  layerColumnW: 0.18
+  columnGap: 0.02
+  tabSpacing: 0.03
+  tabOverlap: 0.03
+  columnHeaderTop: 0.225
+  profileTop: 0.3
+  profileBottom: 0.78
+  # Height, the width follows the spread's aspect, as does whistleSize
+  slotSize: 0.08
+  slotGap: 0.01
+  whistleSize: 0.1
+  # Space above the figure for hats and other headwear
+  figureHeadroom: 0.04
+  settingRowH: 0.046
+  linkColumns: 3
+  mobsPerPage: 6
+  placesTop: 0.1
+  scrollMargin: 0.01
+  # Share of its slot an equipment item covers
+  itemFill: 0.9
+  # Where a card image sits, its height follows the texture
+  card:
+    x: 0.515
+    y: 0.1
+    w: 0.43
+  mapIcons:
+    gap: 0.008
+    width: 0.03
+    hereWidth: 0.027
+  # Offsets from the right edge of the right page and from the bottom of the book
+  pager:
+    previousX: 0.1
+    nextX: 0.05
+    y: 0.12
+  # Offsets from the bottom right corner of the book
+  backTag:
+    x: 0.03
+    y: 0.026
+input:
+  # Degrees of head turn that span the page height
+  pitchRange: 120.0
+  scrollStep: 0.08
+  # Figure degrees per degree of head turn while grabbed, and per scroll notch
+  figureDrag: 2.0
+  figureSpin: 15.0
+  # Yaw the figure starts at
+  figureTurn: -20.0
+sounds:
+  open: "minecraft:item.book.page_turn"
+  close: "minecraft:item.book.put"
+  page: "minecraft:item.book.page_turn"
+  click: "minecraft:ui.button.click"
+  volume: 0.6
+reveal:
+  duration: "2.5s"
+  # Delay before the first newly uncovered layer starts clearing, then between each following layer
+  hold: "1s"
+  stagger: "1.5s"
+text:
+  back: "Back"
+  close: "Close"
+  previous: "Previous"
+  next: "Next"
+  previousGlyph: "▲"
+  nextGlyph: "▼"
+  checked: "☑"
+  unchecked: "☐"
+  unknown: "☐"
+  # Empty to hide, object glyphs like heads are tinted by the text colour
+  hereMarker: "<white><head:{player}>"
+# Where textures/map.png sits on the left page
+map:
+  x: 0.0789
+  y: 0.13
+  w: 0.3721
+  h: 0.8
+  # Where each of the 7 bands starts and the last one ends, from 0 at the top of the texture to 1 at its bottom
+  edges: [0.0, 0.0735, 0.1645, 0.252, 0.546, 0.8694, 0.9328, 1.0]
+# Every png in textures other than page and map is an image a page can show by its file name
+# Sprite sheets are listed here, frames run left to right from the top
+animations:
+  gif_catjam:
+    frames: 16
+    columns: 4
+    fps: 10.0
+  vid_abyss:
+    frames: 57
+    columns: 6
+    fps: 12.0

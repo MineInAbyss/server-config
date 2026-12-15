@@ -1,0 +1,109 @@
+# drops show the Emojy emote guidebook_item_<prefab name> when there is one.
+# image and card are post effect layers, card covering the whole right page
+# defaultLayer is shown to players outside every layer
+defaultLayer: layerone
+hostilities:
+  hostile: Hostile
+  passive: Passive
+  neutral: Neutral
+  flying: Flying
+  water: Water
+mobs:
+  - id: okibo
+    name: Okibo
+    color: "#10DEA7"
+    layers: [orth, layerone]
+    hostility: passive
+    danger: 1
+    health: 40
+    drops: [mineinabyss:okibo_meat_raw, mineinabyss:okibo_fur]
+    behaviour: Wanders the cliffs of Orth in small herds. Flees when hurt, never fights back.
+  - id: hammerbeak
+    name: Hammerbeak
+    color: "#613F0C"
+    layers: [layerone, layertwo]
+    hostility: flying
+    danger: 2
+    health: 18
+    drops: [mineinabyss:hammerbeak_wing_raw, mineinabyss:hammerbeak_beak, mineinabyss:hammerbeak_feather]
+    behaviour: Circles above the first layer and dives at delvers carrying meat. The giant variant defends its nest.
+  - id: silkfang
+    name: Silkfang
+    color: "#696112"
+    layers: [layerone, layertwo, layerthree]
+    hostility: hostile
+    danger: 2
+    health: 22
+    drops: [mineinabyss:silkfang_eye, mineinabyss:silkfang_silk, mineinabyss:bundle_of_silkfang_silk]
+    behaviour: Hides in webs along the cliff walls and bites anything that touches its silk.
+  - id: woodcrier
+    name: Woodcrier
+    color: "#9A1CAD"
+    layers: [layerone, layertwo]
+    hostility: hostile
+    danger: 3
+    health: 30
+    drops: mineinabyss:woodcrier_horn
+    behaviour: Screams to call others of its kind before charging. Fight it alone or not at all.
+  - id: spiralsquid
+    name: Spiralsquid
+    color: "#1B91B5"
+    layers: [layerone, layerfour]
+    hostility: water
+    danger: 1
+    health: 8
+    drops: mineinabyss:spiralsquid_raw
+    behaviour: Drifts in still pools. Harmless and easy to catch.
+  - id: corpse_weeper
+    name: Corpse-Weeper
+    color: "#D12B26"
+    layers: layertwo
+    hostility: flying
+    danger: 3
+    health: 35
+    drops: [mineinabyss:corpse_weeper_meat_raw, mineinabyss:corpse_weeper_eye, mineinabyss:corpse_weeper_feather]
+    behaviour: Mimics cries for help to lure prey into the canopy, then carries it off.
+  - id: neritantan
+    name: Neritantan
+    color: "#BDBDBD"
+    layers: [layertwo, layerthree]
+    hostility: passive
+    danger: 1
+    health: 7
+    drops: mineinabyss:neritantan_meat_raw
+    behaviour: Small rodent found around the inverted forest. Good eating, if you can catch one.
+  - id: stinger
+    name: Stinger
+    color: "#03AC13"
+    layers: [layertwo, layerfour, layerfive]
+    hostility: neutral
+    danger: 2
+    health: 16
+    drops: [mineinabyss:stinger_wing, mineinabyss:stinger_horn]
+    behaviour: Ignores delvers unless its hive is disturbed. Its horn carries a mild venom.
+  - id: orbpiercer
+    name: Orb Piercer
+    color: "#C74040"
+    layers: layerfour
+    hostility: hostile
+    danger: 5
+    health: 180
+    drops: [mineinabyss:orb_piercer_face_fragments, mineinabyss:orb_piercer_spike]
+    behaviour: Ambush predator of the goblets. Its spikes inject a paralysing toxin. Do not engage without a plan.
+    image: img_orb_piercer
+    buttons:
+      - label: "Play its cry"
+        actions:
+          - type: play_sound
+            sound: minecraft:entity.ravager.roar
+            pitch: 0.7
+  - id: onitsuchi
+    name: Onitsuchi
+    color: "#5C471D"
+    layers: [layerfour, layerfive]
+    hostility: flying
+    danger: 4
+    health: 50
+    drops: [mineinabyss:onitsuchi_wing_raw, mineinabyss:onitsuchi_skull, mineinabyss:onitsuchi_feather, mineinabyss:onitsuchi_egg]
+    behaviour: Flies toward delver to inflict damage upon contact. No additional moves.
+    card: card_onitsuchi
