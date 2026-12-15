@@ -1,0 +1,32 @@
+deadDelver_base:
+  Type: PIG
+  AIGoalSelectors:
+    - clear
+  AITargetSelectors:
+    - clear
+  Health: 5
+  Damage: 0
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    Collidable: false
+    KnockbackResistance: 1
+  DamageModifiers:
+    - FALL 0.001
+    - DROWNING 0.001
+    - ENTITY_SWEEP_ATTACK 0.001
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Pose
+    - randomskill{skills=
+     [- defaultstate{t=idle;s=corpse_pose1}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose2}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose3}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose4}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose5}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose6}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose7}] 0.15 } @self ~onSpawnOrLoad
+
+    ####### Add-ons
+    - state{s=whistle_gone;remove=false} @self ~onSpawnOrLoad 0.5

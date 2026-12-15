@@ -1,0 +1,27 @@
+deadDelver_moonwhistle_common:
+  Template: deadDelver_base
+  Display: "<red>???"
+  Drops:
+    - bone 1-1 0.5
+    - L3PSHeadDrops
+    - L3PSOreDrops
+    - L3MiscPSDrops
+    - L3PSSherdDrops
+  Skills:
+    ####### Model
+    - randomskill{skills=
+     [- model{modelid=dead_delvers_moonwhistle01;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delvers_moonwhistle02;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delvers_moonwhistle03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+    
+    ####### Variable drops
+    - randomskill{skills=
+     [- skill{s=relicDrop;item=LureSphereDrop;grade=4}] 0.3,
+     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=ShirbiriMakuDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=MermaidBurpDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=TrebleWindsDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=FrayedMurmurDrop;grade=2}] 0.025,
+     [- skill{s=relicDrop;item=GustShotDrop;grade=2}] 0.025 } ~onDeath 1

@@ -1,0 +1,34 @@
+prayingSkeleton_l2:
+  Template: prayingSkeleton_base
+  Drops:
+    - bone 1-1 0.5
+    - L2PSHeadDrops
+    - L2PSOreDrops
+    - L2MiscPSDrops
+    - L2PSSherdDrops
+  Skills:
+    ####### Variable drops
+    - randomskill{skills=
+     [- skill{s=relicDrop;item=SpreadSphereDrop;grade=4}] 0.3,
+     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=CradleOfFertilityDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=WanabushiDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=PrincessBosomDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=TactileRootsDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=RayHealingPlateDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;delay=15;item=PetrifyingStoneDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;delay=15;item=AfterImageArrowDrop;grade=2}] 0.025,
+     [- skill{s=relicDrop;delay=25;item=GoldMendingWedgeDrop;grade=2}] 0.025 } ~onDeath 1
+
+    # - skill{s=relicDrop;delay=45;item=AnimalTotemDrop;grade=4} ~onDeath 0.03
+    # - skill{s=relicDrop;delay=40;item=CradleOfFertilityDrop;grade=4} ~onDeath 0.03
+    # - skill{s=relicDrop;delay=35;item=VineCharmDrop;grade=3} ~onDeath 0.02
+    # - skill{s=relicDrop;delay=30;item=PrincessBosomDrop;grade=3} ~onDeath 0.02
+    # - skill{s=relicDrop;delay=25;item=TactileRootsDrop;grade=3} ~onDeath 0.02
+    # - skill{s=relicDrop;delay=20;item=AfterImageArrowDrop;grade=2} ~onDeath 0.01
+    # - skill{s=relicDrop;delay=15;item=VerdauEffaxDrop;grade=2} ~onDeath 0.01
+    # - skill{s=relicDrop;delay=10;item=RelicBowDrop;grade=1} ~onDeath 0.0018
+    # - skill{s=relicDrop;delay=5;item=BoundingLanceDrop;grade=1} ~onDeath 0.0005
+    # - skill{s=relicDrop;item=NecrometallicBladeDrop;grade=1} ~onDeath 0.0018

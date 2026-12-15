@@ -1,0 +1,30 @@
+deadDelver_blackwhistle_common:
+  Template: deadDelver_base
+  Display: "<red>???"
+  Drops:
+    - bone 1-1 0.5
+    - L4PSHeadDrops
+    - L4PSOreDrops
+    - L4MiscPSDrops
+    - L4PSSherdDrops
+  Skills:
+    ####### Model
+    - randomskill{skills=
+     [- model{modelid=dead_delvers_blackwhistle01;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delvers_blackwhistle02;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delvers_blackhistle03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+    
+    ####### Variable drops
+    - randomskill{skills=
+     [- skill{s=relicDrop;item=AoeSphereDrop;grade=4}] 0.3,
+     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=MorinautShellDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=WanabushiDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=PrincessBosomDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=TactileRootsDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=RayHealingPlateDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=PetrifyingStoneDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=WeightOfTheWorldDrop;grade=2}] 0.025,
+     [- skill{s=relicDrop;item=GoldMendingWedgeDrop;grade=2}] 0.025 } ~onDeath 1

@@ -81,25 +81,25 @@ lure_impact:
 
 d_end:
   Skills:
-    - dropitem{i=DamageDrops}
+    - dropitem{i=DamageSphereDrop}
 a_end:
   Skills:
-    - dropitem{i=AoeDrops}
+    - dropitem{i=AoeSphereDrop}
     - effect:particles{particle=Electric_Spark;amount=50;hS=3;vS=3;y=.5}
     - damage{a=15} @EntitiesNearOrigin{r=6}
 s_end:
   Skills:
-    - dropitem{i=SpreadDrops}
+    - dropitem{i=SpreadSphereDrop}
 l_end:
   Skills:
     - effect:particles{particle=Wax_Off;amount=100;hS=4;vS=4;y=.5}
-    - dropitem{i=LureDrops}
+    - dropitem{i=LureSphereDrop}
     - throw{v=0;vy=5} @EntitiesNearOrigin{r=4}
     - delay 2
     - pull{velocity=1} @EntitiesNearOrigin{r=4}
 sun_end:
   Skills:
-    - dropitem{i=SunDrops}
+    - dropitem{i=SunSphereDrop}
     - particleorbital{r=0.8;points=16;t=50;i=1;particle=Electric_Spark;oy=2.3}
     - potion{t=BLINDNESS;d=40;l=1} @EntitiesNearOrigin{r=2}
     - potion{t=DARKNESS;d=40;l=1} @EntitiesNearOrigin{r=2}
