@@ -1,0 +1,34 @@
+mosswasp:
+  Type: ALLAY
+  Prefabs: [ mineinabyss:custom_allay ]
+  SpawnCategory: flying
+  Display: "<#85512E>Moss Wasp"
+  Health: 50
+  Damage: 5
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - float
+    - randomFly
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+    - attacker
+    - players
+  Options:
+    Collidable: true
+    DigOutOfGround: true
+    FollowRange: 32
+    MaxCombatDistance: 128
+    PreventOtherDrops: true
+    Silent: true
+    MovementSpeed: 0.65
+  Model:
+    Id: moss_wasp
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default

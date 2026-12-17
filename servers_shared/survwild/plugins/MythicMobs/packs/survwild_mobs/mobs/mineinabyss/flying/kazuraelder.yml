@@ -1,0 +1,32 @@
+kazuraelder:
+  Type: ALLAY
+  Prefabs: [ mineinabyss:custom_allay ]
+  SpawnCategory: flying
+  Display: "<#3DDFFF>Kazura Squid"
+  Health: 25
+  Damage: 4
+  AIGoalSelectors:
+    - clear
+    - float
+    - randomFly
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+  Options:
+    Collidable: true
+    DigOutOfGround: true
+    FollowRange: 28
+    MaxCombatDistance: 40
+    PreventOtherDrops: true
+    Silent: true
+    MovementSpeed: 0.38
+  Model:
+    Id: kazura_elder
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+    Scale: 1
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default

@@ -1,0 +1,36 @@
+tenkoume:
+  Type: COD
+  SpawnCategory: water
+  Display: "<#9ff3f3>Tenkoume"
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+    - clear
+    - fleeplayers
+  AITargetSelectors:
+    - clear
+  Health: 15 # change this
+  Damage: 0 # keep this 0
+  Options:
+    Silent: false
+    FollowRange: 25
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.0
+    Interactable: true
+    PreventOtherDrops: true
+  Geary:
+    mineinabyss:show_health_bar: default
+    pathfinders:
+      - type: RandomSwimmingGoal
+        priority: 8
+        speed: 1.0
+        chance: 1
+  Drops: # put stuff here
+    - GRASS_BLOCK 1-1 1
+  Model:
+    Id: tenkoume
+    ViewRadius: 48
+    DamageTint: true
+  Skills:
+    ####### Misc
+    - effect:particles{particle=bubble;a=1;hs=0.1;vs=0.05;s=0;y=0} @self ~onTimer:2 ?inBlock{b=WATER} ?inCombat{} ?isMoving{}

@@ -1,0 +1,104 @@
+croaker_yellow:
+  Type: RAVAGER
+  SpawnCategory: hostile
+  Display: "<#D8D8D8>Croaker"
+  Health: 90
+  Damage: 10
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - players
+  Options:
+    KnockbackResistance: 0.3
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    DigOutOfGround: true
+    Interactable: true
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+  Model:
+    Id: croaker_yellow
+    ViewRadius: 48
+    DamageTint: true
+    Scale: 1
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+
+croaker_blue:
+  Type: RAVAGER
+  SpawnCategory: hostile
+  Display: "<#D8D8D8>Croaker"
+  Health: 90
+  Damage: 10
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - players
+  Options:
+    KnockbackResistance: 0.3
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    DigOutOfGround: true
+    Interactable: true
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+  Model:
+    Id: croaker_blue
+    ViewRadius: 48
+    DamageTint: true
+    Scale: 1
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+
+croaker_green:
+  Type: RAVAGER
+  SpawnCategory: hostile
+  Display: "<#D8D8D8>Croaker"
+  Health: 90
+  Damage: 10
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - players
+  Options:
+    KnockbackResistance: 0.3
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    DigOutOfGround: true
+    Interactable: true
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+  Model:
+    Id: croaker_green
+    ViewRadius: 48
+    DamageTint: true
+    Scale: 1
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default

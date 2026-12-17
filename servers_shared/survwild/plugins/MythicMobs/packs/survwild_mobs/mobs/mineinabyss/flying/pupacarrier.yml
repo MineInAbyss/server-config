@@ -1,0 +1,167 @@
+pupacarrier_base:
+  Type: BEE
+  SpawnCategory: swarm
+  Display: '<#03AC13>Pupa Carrier'  # change this
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+    - clear
+    - randomlookaround
+    - randomfly
+    - float
+  AITargetSelectors:
+    - clear
+  Faction: pupacarrier
+  Health: 50 # change this
+  Damage: 0 # keep this 0
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    FollowRange: 25
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.0
+  Model:
+    Id: pupa_carrier_base
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    # ####### Misc
+    # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
+    # - potion{t=LEVITATION;l=4;force=true;p=true;d=5} @self ~onTimer:1 ?onground{}
+    # - potion{t=SLOW_FALLING;l=0;force=true;p=true;d=22} @self ~onTimer:20
+    # - CancelEvent{sync=true} @self ~onAttack # this is replaced with the swoop skill
+    # ########### FX
+    # - sound{s=entity.bee.pollinate;sc=master;p=<random.float.1.5to1.6>;v=0.25} @self ~onTimer:1
+    # - skill{s=stingerHurt} @self ~onHurt
+    # - skill{s=stingerDeath} @self ~onDeath
+
+pupacarrier_glow:
+  Type: BEE
+  SpawnCategory: swarm
+  Display: '<#03AC13>Pupa Carrier'  # change this
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+    - clear
+    - randomlookaround
+    - randomfly
+    - float
+  AITargetSelectors:
+    - clear
+  Faction: pupacarrier
+  Health: 50 # change this
+  Damage: 0 # keep this 0
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    FollowRange: 25
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.0
+  Model:
+    Id: pupa_carrier_glow
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    # ####### Misc
+    # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
+    # - potion{t=LEVITATION;l=4;force=true;p=true;d=5} @self ~onTimer:1 ?onground{}
+    # - potion{t=SLOW_FALLING;l=0;force=true;p=true;d=22} @self ~onTimer:20
+    # - CancelEvent{sync=true} @self ~onAttack # this is replaced with the swoop skill
+    # ########### FX
+    # - sound{s=entity.bee.pollinate;sc=master;p=<random.float.1.5to1.6>;v=0.25} @self ~onTimer:1
+    # - skill{s=stingerHurt} @self ~onHurt
+    # - skill{s=stingerDeath} @self ~onDeath
+
+pupacarrier_snow:
+  Type: BEE
+  SpawnCategory: swarm
+  Display: '<#03AC13>Pupa Carrier'  # change this
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+    - clear
+    - randomlookaround
+    - randomfly
+    - float
+  AITargetSelectors:
+    - clear
+  Faction: pupacarrier
+  Health: 50 # change this
+  Damage: 0 # keep this 0
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    FollowRange: 25
+    MovementSpeed: 0.3
+    KnockbackResistance: 0.0
+  Model:
+    Id: pupa_carrier_snow
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    # ####### Misc
+    # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
+    # - potion{t=LEVITATION;l=4;force=true;p=true;d=5} @self ~onTimer:1 ?onground{}
+    # - potion{t=SLOW_FALLING;l=0;force=true;p=true;d=22} @self ~onTimer:20
+    # - CancelEvent{sync=true} @self ~onAttack # this is replaced with the swoop skill
+    # ########### FX
+    # - sound{s=entity.bee.pollinate;sc=master;p=<random.float.1.5to1.6>;v=0.25} @self ~onTimer:1
+    # - skill{s=stingerHurt} @self ~onHurt
+    # - skill{s=stingerDeath} @self ~onDeath
+
+pupacarrier_poison:
+  Type: BEE
+  SpawnCategory: swarm
+  Display: '<#03AC13>Pupa Carrier'  # change this
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+    - clear
+    - randomlookaround
+    - randomfly
+    - float
+  AITargetSelectors:
+    - clear
+  Faction: pupacarrier
+  Health: 50 # change this
+  Damage: 0 # keep this 0
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    FollowRange: 25
+    MovementSpeed: 0.0   # replaced with skills
+    KnockbackResistance: 0.0
+  Model:
+    Id: pupa_carrier_poison
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    # ####### Misc
+    # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
+    # - potion{t=LEVITATION;l=4;force=true;p=true;d=5} @self ~onTimer:1 ?onground{}
+    # - potion{t=SLOW_FALLING;l=0;force=true;p=true;d=22} @self ~onTimer:20
+    # - CancelEvent{sync=true} @self ~onAttack # this is replaced with the swoop skill
+    # ########### FX
+    # - sound{s=entity.bee.pollinate;sc=master;p=<random.float.1.5to1.6>;v=0.25} @self ~onTimer:1
+    # - skill{s=stingerHurt} @self ~onHurt
+    # - skill{s=stingerDeath} @self ~onDeath

@@ -1,0 +1,45 @@
+shardboar:
+  Type: VINDICATOR
+  SpawnCategory: passive
+  Display: "<#303e77>Shard Boar"
+  Modules:
+    ThreatTable: true
+  Health: 50 
+  Damage: 0 #damage defined through skills
+  Options:
+    PreventSunburn: true
+    KnockbackResistance: 0.8
+    Collidable: true
+    Silent: true
+    FollowRange: 20
+    MaxCombatDistance: 30
+    DigOutOfGround: true
+    PreventOtherDrops: true
+    MovementSpeed: 0.25
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - randomlookaround
+    - float
+  AITargetSelectors:
+    - clear
+    - attacker
+  Model:
+    Id: shard_boar
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+  Drops:
+    - geary:pebble 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - skill{s=hisoishi_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+
+    ####### Sounds
+    - skill{s=hisoishi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=hisoishi_hurt} @self ~onDamaged
+    - skill{s=hisoishi_death} @self ~onDeath

@@ -1,0 +1,46 @@
+lunatsuno:
+  Type: VINDICATOR
+  SpawnCategory: passive
+  Modules:
+    ThreatTable: true
+  Health: 100 # change this
+  Damage: 0 #damage specified in skills
+  Display: "<#3C3B4A>Lunatsuno"
+  Options:
+    PreventSunburn: true
+    PreventOtherDrops: true
+    KnockbackResistance: 0.6
+    DigOutOfGround: true
+    Collidable: true
+    Silent: true
+    FollowRange: 48
+    MaxCombatDistance: 30
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+    - attacker
+  Model:
+    Id: lunatsuno
+    ViewRadius: 48
+    Drive: false
+    DamageTint: true
+    Scale: 1.2
+  Drops:
+    - GRASS_BLOCK 1-1 1
+  Geary:
+    mineinabyss:show_health_bar: default
+  Skills:
+    # ####### Combat
+    # - cancelevent{sync=true} @self ~onAttack
+    # - skill{s=titanjaw_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+    # - skill{s=titanjaw_backup} @self ~onDamaged ?incombat
+
+    # ####### Sounds
+    # - skill{s=titanjaw_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    # - skill{s=titanjaw_hurt} @self ~onHurt
+    # - skill{s=titanjaw_death} @self ~onDeath
