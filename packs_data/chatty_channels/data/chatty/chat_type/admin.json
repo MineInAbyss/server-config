@@ -1,0 +1,11 @@
+{
+  "chat": {
+    "translation_key": "%s%s",
+    "parameters": ["sender", "content"],
+    "style": { "color": "#F5A5C0" }
+  },
+  "narration": {
+    "translation_key": "chat.type.text.narrate",
+    "parameters": ["sender", "content"]
+  }
+}

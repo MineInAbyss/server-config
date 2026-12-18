@@ -36,6 +36,11 @@ feat/common-chat:
   copyPaths:
     - source: servers_shared/common/plugins/Chatty
       dest:   plugins/Chatty
+    - source: packs_data/chatty_channels
+      dest:   worlds/world/datapacks/chatty_channels
+  files:
+    worlds/world/datapacks/chatty_channels:
+      deleteUntracked: true
 
 feat/common-emotes:
   copyPaths:

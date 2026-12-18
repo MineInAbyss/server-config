@@ -91,6 +91,7 @@ channels:
     format: "{{ chatty.serverPrefix }}%luckperms_prefix%{{ chatty.patreonEmote | default('') }}:space_2:{{ hoverableNickname }}<chatty_nickname>: "
     messageColor: "#fafafa"
     channelAliases: [ "g" ]
+    chatType: "chatty:global"
 
   local:
     channelType: RADIUS
@@ -106,6 +107,7 @@ channels:
     messageColor: "#FFECB3"
     channelRadius: "{{ chatty.localChatRadius | default(500) }}"
     channelAliases: [ "l" ]
+    chatType: "chatty:local"
 
   admin:
     channelType: PERMISSION
@@ -118,6 +120,7 @@ channels:
     format: "{{ chatty.serverPrefix }}:admin::space_2:{{ hoverableNickname }}<#E51E61><chatty_nickname>: "
     messageColor: "#F5A5C0"
     channelAliases: [ "a" ]
+    chatType: "chatty:admin"
 
   builder:
     channelType: PERMISSION
