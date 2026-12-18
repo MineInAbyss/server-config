@@ -1,0 +1,59 @@
+global:
+  fireSpread: deny
+  lavaFire: deny
+  lightning: deny
+  iceForm: deny
+  iceMelt: deny
+  frostedIceForm: deny
+  frostedIceMelt: deny
+  snowFall: deny
+  snowMelt: deny
+  leafDecay: deny
+  myceliumSpread: deny
+  mushroomGrowth: deny
+  sculkGrowth: deny
+  coralFade: deny
+  copperFade: deny
+  cropGrowth: deny
+  farmlandDecay: deny
+  vineGrowth: deny
+  lavaFlow: deny
+  tnt: deny
+  creeperExplosion: deny
+  ghastFireball: deny
+  breezeChargeExplosion: deny
+  witherDamage: deny
+  otherExplosion: deny
+  enderdragonBlockDamage: deny
+  endermanGrief: deny
+  ravagerGrief: deny
+  snowmanTrails: deny
+  expDrops: deny
+  mobSpawning: deny
+  sleep: deny
+  respawnAnchors: deny
+  pvp: allow
+  mobDamage: deny
+  denySpawn: [phantom, ghast, ender_dragon, shulker]
+regions:
+  template_staff:
+    bypassPermission: group.juniorbuilder
+    bypassFlags: [build, interact, damageAnimals, potionSplash]
+    flags:
+      build: deny
+      sleep: deny
+      respawnAnchors: deny
+    children:
+      template_staff_designers:
+        bypassPermission: group.juniordesigner
+        children:
+          creative_spawn:
+            priority: 1
+            from: "81, 3, -978"
+            to: "112, 103, -947"
+          freebuild_guildhq:
+            priority: 1
+            from: "-1769, 22, 1108"
+            to: "-1512, 255, 1288"
+            flags:
+              waterFlow: deny

@@ -1,0 +1,57 @@
+global:
+  build: deny
+  interact: deny
+  chestAccess: deny
+  sleep: deny
+  respawnAnchors: deny
+  pvp: deny
+  damageAnimals: deny
+  playerDamage: deny
+  potionSplash: deny
+  fireSpread: deny
+  lavaFire: deny
+  lightning: deny
+  iceForm: deny
+  iceMelt: deny
+  frostedIceForm: deny
+  frostedIceMelt: deny
+  snowFall: deny
+  snowMelt: deny
+  leafDecay: deny
+  myceliumSpread: deny
+  mushroomGrowth: deny
+  sculkGrowth: deny
+  coralFade: deny
+  copperFade: deny
+  cropGrowth: deny
+  farmlandDecay: deny
+  vineGrowth: deny
+  lavaFlow: deny
+  tnt: deny
+  creeperExplosion: deny
+  ghastFireball: deny
+  breezeChargeExplosion: deny
+  witherDamage: deny
+  otherExplosion: deny
+  enderdragonBlockDamage: deny
+  endermanGrief: deny
+  ravagerGrief: deny
+  snowmanTrails: deny
+  expDrops: deny
+  mobSpawning: deny
+  entry: deny
+  waterFlow: deny
+  grassGrowth: deny
+  rockGrowth: deny
+  denySpawn: [phantom, ghast]
+regions:
+  members:
+    from: "-30000000, -2048, -30000000"
+    to: "30000000, 2047, 30000000"
+    priority: 0
+    bypassPermission: cartridge.world.l6_assets_private
+    bypassFlags: [build, interact, damageAnimals, potionSplash, entry]
+    flags:
+      sleep: deny
+      respawnAnchors: deny
+      blockTrampling: deny

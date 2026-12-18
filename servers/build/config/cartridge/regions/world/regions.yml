@@ -1,0 +1,162 @@
+regions:
+  # Stands in for the WorldGuard __global__ members, global itself cannot hold a bypassPermission
+  build_members:
+    from: "-30000000, -2048, -30000000"
+    to: "30000000, 2047, 30000000"
+    priority: 0
+    bypassPermission: group.juniorbuilder
+    bypassFlags: [build, interact, damageAnimals, potionSplash]
+    flags:
+      chestAccess: deny
+      sleep: deny
+      respawnAnchors: deny
+
+  template_layer4:
+    flags:
+      waterFlow: deny
+
+  template_layer5:
+    flags:
+      waterFlow: deny
+    settings:
+      weatherLock: clear
+
+  template_builders:
+    bypassPermission: group.juniorbuilder
+    bypassFlags: [build, interact, damageAnimals, potionSplash]
+    flags:
+      build: deny
+      chestAccess: deny
+      sleep: deny
+      respawnAnchors: deny
+    children:
+      orth:
+        priority: 1
+        from: "-1536, 10, -1536"
+        to: "1534, 255, 1534"
+        bypassFlags: [build]
+        flags:
+          interact: deny
+          use: deny
+          chestAccess: deny
+          enderpearl: deny
+          entityPaintingDestroy: deny
+          entityItemFrameDestroy: deny
+          enderdragonBlockDamage: deny
+          ravagerGrief: deny
+          waterFlow: deny
+          snowFall: deny
+          mushroomGrowth: deny
+          copperFade: deny
+          denySpawn: [phantom, ghast]
+        settings:
+          weatherLock: clear
+        children:
+          orth_low_n:
+            from: "-1536, -10, -1536"
+            to: "1534, 9, -769"
+          orth_low_s:
+            from: "-1536, -10, 768"
+            to: "1534, 9, 1534"
+          orth_low_e:
+            from: "768, -10, -768"
+            to: "1534, 9, 767"
+          orth_low_w:
+            from: "-1536, -10, -768"
+            to: "-769, 9, 767"
+
+      l2s0:
+        priority: 1
+        from: "48385, -256, -767"
+        to: "49918, 72, 766"
+      l2s1:
+        priority: 1
+        from: "64769, -256, -767"
+        to: "66302, 255, 766"
+      l2s2:
+        priority: 1
+        from: "80513, -23, -1407"
+        to: "83326, 255, 1405"
+
+      l3s0:
+        priority: 1
+        from: "81537, -256, -383"
+        to: "82301, -22, 382"
+      l3s1:
+        priority: 1
+        from: "97920, -256, -384"
+        to: "98687, 256, 383"
+      l3s2:
+        priority: 1
+        from: "114304, -256, -384"
+        to: "115071, 255, 383"
+      l3s3:
+        priority: 1
+        from: "130688, 7, -384"
+        to: "131454, 255, 383"
+
+      l4s1:
+        inherit: template_layer4
+        priority: 1
+        from: "130177, -256, -895"
+        to: "131966, 6, 894"
+      l4s2:
+        inherit: template_layer4
+        priority: 1
+        from: "146560, -256, -896"
+        to: "148350, 256, 895"
+      l4s3:
+        inherit: template_layer4
+        priority: 1
+        from: "162944, -256, -896"
+        to: "164735, 256, 895"
+        children:
+          exodor:
+            from: "164180, -184, -336"
+            to: "164444, 146, -49"
+            flags:
+              vineGrowth: deny
+              waterFlow: allow
+              leafDecay: allow
+              grassGrowth: allow
+      l4s4:
+        inherit: template_layer4
+        priority: 1
+        from: "178688, -256, -1536"
+        to: "181759, 256, 1535"
+
+      template_builders_designers:
+        bypassPermission: group.juniordesigner
+        children:
+          l1s0:
+            priority: 1
+            from: "-768, -256, -768"
+            to: "767, 9, 767"
+          l1s1:
+            priority: 1
+            from: "15617, -256, -767"
+            to: "17150, 255, 766"
+          l1s2:
+            priority: 1
+            from: "32001, -256, -767"
+            to: "33534, 255, 766"
+          l1s3:
+            priority: 1
+            from: "48385, 73, -767"
+            to: "49918, 255, 766"
+
+          l5s1:
+            inherit: template_layer5
+            priority: 1
+            from: "193919, -256, -2688"
+            to: "199423, 256, 2815"
+          l5s2:
+            inherit: template_layer5
+            priority: 1
+            from: "210304, -256, -2432"
+            to: "215935, 256, 2815"
+          l5s3:
+            inherit: template_layer5
+            priority: 1
+            from: "227328, -256, -2176"
+            to: "232319, 256, 2559"
