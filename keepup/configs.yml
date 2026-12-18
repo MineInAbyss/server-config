@@ -32,6 +32,11 @@ datapack/common-paintings:
     - source: packs_data/custom_paintings
       dest:   worlds/world/datapacks/custom_paintings
 
+datapack/common-headlamp:
+  copyPaths:
+    - source: packs_data/headlamp
+      dest:   worlds/world/datapacks/headlamp
+
 feat/common-chat:
   copyPaths:
     - source: servers_shared/common/plugins/Chatty
@@ -239,6 +244,7 @@ minecraft-common:
     - datapack/common-deeperworld
     - datapack/common-armortrims
     - datapack/common-paintings
+    - datapack/common-headlamp
     - feat/common-emotes
     - feat/common-resourcepack
 

@@ -1,0 +1,22 @@
+{
+  "pack": {
+    "min_format": 97,
+    "max_format": 97,
+    "description": "MineInAbyss shaders"
+  },
+  "overlays": {
+    "entries": [
+      {
+        "min_format": 97,
+        "max_format": 97,
+        "directory": "mineinabyss_26_3"
+      }
+    ]
+  },
+  "sodium": {
+    "ignored_shaders": [
+      "terrain.vsh",
+      "terrain.fsh"
+    ]
+  }
+}

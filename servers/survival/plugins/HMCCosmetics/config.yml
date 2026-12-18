@@ -42,17 +42,19 @@ cosmetic-settings:
 
   # This is a list of worlds that cosmetics are hidden in. When a player enters one of these worlds, their cosmetics will be hidden.
   disabled-worlds:
-    - disabledworld
+  - disabledworld
   disabled-gamemode:
     enabled: true
     # Which gamemodes should cosmetics be disabled for. This is useful for servers that have a creative world. All options are here, https://hub.spigotmc.org/javadocs/spigot/org/bukkit/GameMode.html
     gamemodes:
-      - SPECTATOR
+    - SPECTATOR
 
   # This make it so it always sends the riding packets for the backpack. This sends more packets but is more reliable for servers which modify player passengers.
   backpack-force-riding-packet: false
   # This prevents the backpack from being dark when the player is below a block at the expense of making the backpack bright
   backpack-prevent-darkness: true
+  # Intercepts packets to attempt to reorder them to properly handle the backpack
+  backpack-intercept-passenger-packets: true
   # This forces the offhand to always show the cosmetic. False means it will only show when the slot is empty.
 
   slot-options:
@@ -61,20 +63,25 @@ cosmetic-settings:
       add-enchantments: false
       # Should the player slot be empty for the cosmetic to be applied? A cosmetic will be "hidden" if a player has an item equipped in the slot
       require-empty: false
+      passthrough-damage: false
     chestplate:
       add-enchantments: false
       require-empty: false
       add-elytra-componnt: true
+      passthrough-damage: false
     leggings:
       add-enchantments: false
       require-empty: false
+      passthrough-damage: false
     boots:
       add-enchantments: false
       require-empty: false
+      passthrough-damage: false
     offhand:
       add-enchantments: false
       # There is a small visual blip for a tick when you put a new item in the offhand slot, hence why its enabled by default.
       require-empty: true
+      passthrough-damage: false
 
   # This attempts to destroy cosmetics that get loose in the wild, such as through a player entering creative mode.
   # Most servers who don't use creative mode and have properly set up the plugin should have no need for this and can leave it disabled.
@@ -87,6 +94,8 @@ cosmetic-settings:
   # If the plugin should set the pitch of balloons to always be 0, to prevent players looking up affecting the balloon.
   # This only applies to models that have a "head" section to them. THIS DOES NOT IMPACT THE REST OF THE ENTITY.
   balloon-head-unmoving: false
+  # Should, by default, the lead be spawned for the balloon
+  balloon-lead-default: true
   # how the balloon should be positioned relative to the player
   balloon-offset:
     x: 0.5
@@ -102,12 +111,13 @@ menu-settings:
     # Below is the shading mechanism behind cosmetic items. This is a bit complicated, but it allows for a lot of customization.
     # The shading is done through the title and by shifting textures around. This is done by offsets.
     # Only Nexo is support by default. Vanilla can't properly handle it without a lot of unicodes and ItemsAdder adds weird offsets and decolors it. (This is why it is disabled by default)
-    enabled: true
-    first-row-shift: ":space_-169:"
-    sequent-row-shift: ":space_-165:"
-    individual-column-shift: ":space_-3:"
-    background: ":shade_row_<row>|c: "
-    clear-background: ":clear_row_<row>|c: "
+    # Enable by using MODERN or TEXT
+    type: MODERN
+    first-row-shift: <shift:-153>
+    sequent-row-shift: ' <shift:-153>'
+    individual-column-shift: <shift:-3>
+    background: '<glyph:hmcc_shade_row_<row>:colorable> '
+    clear-background: '<glyph:hmcc_clear_row_<row>:colorable> '
     #These use MiniMessage for color! https://docs.advntr.dev/minimessage/format.html#color
     equipped-cosmetic-color: <yellow>
     equipable-cosmetic-color: <green>
@@ -143,6 +153,9 @@ hook-settings:
   hmccolor:
     # If HMCColor is available, prefer hmccolor dye menu rather than the internal menu. Requires a restart.
     prefer-hmccolor-menu: true
+  vulcan:
+    # Will ignore any violations in Vulcan if a player is within a wardrobe
+    exempt-checks-in-wardrobe: false
 wardrobe:
   # how much yaw should change per tick, set to 0 for none
   rotation-speed: 3
@@ -165,68 +178,18 @@ wardrobe:
   # Bossbar that shows when a player is in a wardrobe.
   bossbar:
     enabled: true
-    text: <font:mineinabyss:cosmetics><b>Left-Click</b> to open the menu! <b>Sneak</b> to exit wardrobe!
+    text: <font:mineinabyss:cosmetics><b>Left-Click</b> to open the menu! <b>Sneak</b>
+      to exit wardrobe!
     progress: 1.0
     overlay: PROGRESS
     color: WHITE
   transition:
     enabled: true
-    # If you use ItemsAdder, set this to "<black>%img_title%
+    # If you use ItemsAdder, set this to "<black>%img_hmcc_title%
     # If you use Oraxen, set this to "<black><glyph:title>"
-    # If you use Nexo, set this to "<black>%nexo_title%" and use PlaceholderAPI
-    text: "<black>:wardrobe_transition|c:"
+    # If you use Nexo, set this to "<black><glyph:hmcc_title:colorable>" (alternatively, you can use PlaceholderAPI and put: "<black>%nexo_hmcc_title%" )
+    text: '<black>:wardrobe_transition|c:'
     delay: 20
     title-fade-in: 1000
     title-stay: 500
     title-fade-out: 1000
-  wardrobes:
-    guildhq1:
-      default-menu: wardrobe_main_menu
-      distance: -1
-      permission: hmccosmetics.wardrobe.default
-      npc-location:
-        world: world
-        x: 2.0
-        y: 141.0
-        z: -512.5
-        yaw: -180.0
-        pitch: 0.0
-      viewer-location:
-        world: world
-        x: -2.0
-        y: 142.5
-        z: -512.5
-        yaw: -90.0
-        pitch: 0.0
-      leave-location:
-        world: world
-        x: -4.0
-        y: 139.0
-        z: -512.5
-        yaw: 90.0
-        pitch: 0.0
-    guildhq2:
-      default-menu: wardrobe_main_menu
-      distance: -1
-      permission: hmccosmetics.wardrobe.default
-      npc-location:
-        world: world
-        x: 2.0
-        y: 141.0
-        z: -524.5
-        yaw: -180.0
-        pitch: 0.0
-      viewer-location:
-        world: world
-        x: -2.0
-        y: 142.5
-        z: -524.5
-        yaw: -90.0
-        pitch: 0.0
-      leave-location:
-        world: world
-        x: -4.0
-        y: 139.0
-        z: -524.5
-        yaw: 90.0
-        pitch: 0.0

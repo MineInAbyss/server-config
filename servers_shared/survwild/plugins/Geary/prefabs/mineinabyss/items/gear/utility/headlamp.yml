@@ -7,11 +7,8 @@ set.item:
   - <#D2D489>A caver's lamp strapped to a battered helmet.
   - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Lights the way ahead of you.
 passiveItem: {}
-lightSource:
-  level: 11
-  forwardOffset: 2.5
-postEffects:
-- mineinabyss:headlamp
+headlamp:
+  level: 3
 itemModel:
   texture: mineinabyss:gear/utility/headlamp
 creative_tab:

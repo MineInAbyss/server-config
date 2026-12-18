@@ -1,0 +1,653 @@
+{
+  "clock": "mineinabyss:headlamp",
+  "tracks": {
+    "minecraft:visual/night_vision_color": {
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#999999"
+        },
+        {
+          "ticks": 1,
+          "value": "#000000"
+        },
+        {
+          "ticks": 5,
+          "value": "#0000ff"
+        },
+        {
+          "ticks": 33,
+          "value": "#0000ff"
+        },
+        {
+          "ticks": 41,
+          "value": "#000000"
+        },
+        {
+          "ticks": 64,
+          "value": "#000000"
+        },
+        {
+          "ticks": 65,
+          "value": "#010000"
+        },
+        {
+          "ticks": 69,
+          "value": "#0100ff"
+        },
+        {
+          "ticks": 97,
+          "value": "#0100ff"
+        },
+        {
+          "ticks": 105,
+          "value": "#010000"
+        },
+        {
+          "ticks": 128,
+          "value": "#010000"
+        },
+        {
+          "ticks": 129,
+          "value": "#020000"
+        },
+        {
+          "ticks": 133,
+          "value": "#0200ff"
+        },
+        {
+          "ticks": 161,
+          "value": "#0200ff"
+        },
+        {
+          "ticks": 169,
+          "value": "#020000"
+        },
+        {
+          "ticks": 192,
+          "value": "#020000"
+        },
+        {
+          "ticks": 193,
+          "value": "#030000"
+        },
+        {
+          "ticks": 197,
+          "value": "#0300ff"
+        },
+        {
+          "ticks": 225,
+          "value": "#0300ff"
+        },
+        {
+          "ticks": 233,
+          "value": "#030000"
+        },
+        {
+          "ticks": 256,
+          "value": "#030000"
+        },
+        {
+          "ticks": 257,
+          "value": "#040000"
+        },
+        {
+          "ticks": 261,
+          "value": "#0400ff"
+        },
+        {
+          "ticks": 289,
+          "value": "#0400ff"
+        },
+        {
+          "ticks": 297,
+          "value": "#040000"
+        },
+        {
+          "ticks": 320,
+          "value": "#040000"
+        },
+        {
+          "ticks": 321,
+          "value": "#050000"
+        },
+        {
+          "ticks": 325,
+          "value": "#0500ff"
+        },
+        {
+          "ticks": 353,
+          "value": "#0500ff"
+        },
+        {
+          "ticks": 361,
+          "value": "#050000"
+        },
+        {
+          "ticks": 384,
+          "value": "#050000"
+        },
+        {
+          "ticks": 385,
+          "value": "#060000"
+        },
+        {
+          "ticks": 389,
+          "value": "#0600ff"
+        },
+        {
+          "ticks": 417,
+          "value": "#0600ff"
+        },
+        {
+          "ticks": 425,
+          "value": "#060000"
+        },
+        {
+          "ticks": 448,
+          "value": "#060000"
+        },
+        {
+          "ticks": 449,
+          "value": "#070000"
+        },
+        {
+          "ticks": 453,
+          "value": "#0700ff"
+        },
+        {
+          "ticks": 481,
+          "value": "#0700ff"
+        },
+        {
+          "ticks": 489,
+          "value": "#070000"
+        },
+        {
+          "ticks": 512,
+          "value": "#070000"
+        },
+        {
+          "ticks": 513,
+          "value": "#080000"
+        },
+        {
+          "ticks": 517,
+          "value": "#0800ff"
+        },
+        {
+          "ticks": 545,
+          "value": "#0800ff"
+        },
+        {
+          "ticks": 553,
+          "value": "#080000"
+        },
+        {
+          "ticks": 576,
+          "value": "#080000"
+        },
+        {
+          "ticks": 577,
+          "value": "#090000"
+        },
+        {
+          "ticks": 581,
+          "value": "#0900ff"
+        },
+        {
+          "ticks": 609,
+          "value": "#0900ff"
+        },
+        {
+          "ticks": 617,
+          "value": "#090000"
+        },
+        {
+          "ticks": 640,
+          "value": "#090000"
+        },
+        {
+          "ticks": 641,
+          "value": "#0a0000"
+        },
+        {
+          "ticks": 645,
+          "value": "#0a00ff"
+        },
+        {
+          "ticks": 673,
+          "value": "#0a00ff"
+        },
+        {
+          "ticks": 681,
+          "value": "#0a0000"
+        },
+        {
+          "ticks": 704,
+          "value": "#0a0000"
+        },
+        {
+          "ticks": 705,
+          "value": "#0b0000"
+        },
+        {
+          "ticks": 709,
+          "value": "#0b00ff"
+        },
+        {
+          "ticks": 737,
+          "value": "#0b00ff"
+        },
+        {
+          "ticks": 745,
+          "value": "#0b0000"
+        },
+        {
+          "ticks": 768,
+          "value": "#0b0000"
+        },
+        {
+          "ticks": 769,
+          "value": "#0c0000"
+        },
+        {
+          "ticks": 773,
+          "value": "#0c00ff"
+        },
+        {
+          "ticks": 801,
+          "value": "#0c00ff"
+        },
+        {
+          "ticks": 809,
+          "value": "#0c0000"
+        },
+        {
+          "ticks": 832,
+          "value": "#0c0000"
+        },
+        {
+          "ticks": 833,
+          "value": "#0d0000"
+        },
+        {
+          "ticks": 837,
+          "value": "#0d00ff"
+        },
+        {
+          "ticks": 865,
+          "value": "#0d00ff"
+        },
+        {
+          "ticks": 873,
+          "value": "#0d0000"
+        },
+        {
+          "ticks": 896,
+          "value": "#0d0000"
+        },
+        {
+          "ticks": 897,
+          "value": "#0e0000"
+        },
+        {
+          "ticks": 901,
+          "value": "#0e00ff"
+        },
+        {
+          "ticks": 929,
+          "value": "#0e00ff"
+        },
+        {
+          "ticks": 937,
+          "value": "#0e0000"
+        },
+        {
+          "ticks": 960,
+          "value": "#0e0000"
+        },
+        {
+          "ticks": 961,
+          "value": "#0f0000"
+        },
+        {
+          "ticks": 965,
+          "value": "#0f00ff"
+        },
+        {
+          "ticks": 993,
+          "value": "#0f00ff"
+        },
+        {
+          "ticks": 1001,
+          "value": "#0f0000"
+        },
+        {
+          "ticks": 1024,
+          "value": "#0f0000"
+        },
+        {
+          "ticks": 1025,
+          "value": "#100000"
+        },
+        {
+          "ticks": 1029,
+          "value": "#1000ff"
+        },
+        {
+          "ticks": 1057,
+          "value": "#1000ff"
+        },
+        {
+          "ticks": 1065,
+          "value": "#100000"
+        },
+        {
+          "ticks": 1088,
+          "value": "#100000"
+        },
+        {
+          "ticks": 1089,
+          "value": "#110000"
+        },
+        {
+          "ticks": 1093,
+          "value": "#1100ff"
+        },
+        {
+          "ticks": 1121,
+          "value": "#1100ff"
+        },
+        {
+          "ticks": 1129,
+          "value": "#110000"
+        },
+        {
+          "ticks": 1152,
+          "value": "#110000"
+        },
+        {
+          "ticks": 1153,
+          "value": "#120000"
+        },
+        {
+          "ticks": 1157,
+          "value": "#1200ff"
+        },
+        {
+          "ticks": 1185,
+          "value": "#1200ff"
+        },
+        {
+          "ticks": 1193,
+          "value": "#120000"
+        },
+        {
+          "ticks": 1216,
+          "value": "#120000"
+        },
+        {
+          "ticks": 1217,
+          "value": "#130000"
+        },
+        {
+          "ticks": 1221,
+          "value": "#1300ff"
+        },
+        {
+          "ticks": 1249,
+          "value": "#1300ff"
+        },
+        {
+          "ticks": 1257,
+          "value": "#130000"
+        },
+        {
+          "ticks": 1280,
+          "value": "#130000"
+        },
+        {
+          "ticks": 1281,
+          "value": "#140000"
+        },
+        {
+          "ticks": 1285,
+          "value": "#1400ff"
+        },
+        {
+          "ticks": 1313,
+          "value": "#1400ff"
+        },
+        {
+          "ticks": 1321,
+          "value": "#140000"
+        },
+        {
+          "ticks": 1344,
+          "value": "#140000"
+        },
+        {
+          "ticks": 1345,
+          "value": "#150000"
+        },
+        {
+          "ticks": 1349,
+          "value": "#1500ff"
+        },
+        {
+          "ticks": 1377,
+          "value": "#1500ff"
+        },
+        {
+          "ticks": 1385,
+          "value": "#150000"
+        },
+        {
+          "ticks": 1408,
+          "value": "#150000"
+        },
+        {
+          "ticks": 1409,
+          "value": "#160000"
+        },
+        {
+          "ticks": 1413,
+          "value": "#1600ff"
+        },
+        {
+          "ticks": 1441,
+          "value": "#1600ff"
+        },
+        {
+          "ticks": 1449,
+          "value": "#160000"
+        },
+        {
+          "ticks": 1472,
+          "value": "#160000"
+        },
+        {
+          "ticks": 1473,
+          "value": "#170000"
+        },
+        {
+          "ticks": 1477,
+          "value": "#1700ff"
+        },
+        {
+          "ticks": 1505,
+          "value": "#1700ff"
+        },
+        {
+          "ticks": 1513,
+          "value": "#170000"
+        },
+        {
+          "ticks": 1536,
+          "value": "#170000"
+        },
+        {
+          "ticks": 1537,
+          "value": "#180000"
+        },
+        {
+          "ticks": 1541,
+          "value": "#1800ff"
+        },
+        {
+          "ticks": 1569,
+          "value": "#1800ff"
+        },
+        {
+          "ticks": 1577,
+          "value": "#180000"
+        },
+        {
+          "ticks": 1600,
+          "value": "#180000"
+        },
+        {
+          "ticks": 1601,
+          "value": "#190000"
+        },
+        {
+          "ticks": 1605,
+          "value": "#1900ff"
+        },
+        {
+          "ticks": 1633,
+          "value": "#1900ff"
+        },
+        {
+          "ticks": 1641,
+          "value": "#190000"
+        },
+        {
+          "ticks": 1664,
+          "value": "#190000"
+        },
+        {
+          "ticks": 1665,
+          "value": "#1a0000"
+        },
+        {
+          "ticks": 1669,
+          "value": "#1a00ff"
+        },
+        {
+          "ticks": 1697,
+          "value": "#1a00ff"
+        },
+        {
+          "ticks": 1705,
+          "value": "#1a0000"
+        },
+        {
+          "ticks": 1728,
+          "value": "#1a0000"
+        },
+        {
+          "ticks": 1729,
+          "value": "#1b0000"
+        },
+        {
+          "ticks": 1733,
+          "value": "#1b00ff"
+        },
+        {
+          "ticks": 1761,
+          "value": "#1b00ff"
+        },
+        {
+          "ticks": 1769,
+          "value": "#1b0000"
+        },
+        {
+          "ticks": 1792,
+          "value": "#1b0000"
+        },
+        {
+          "ticks": 1793,
+          "value": "#1c0000"
+        },
+        {
+          "ticks": 1797,
+          "value": "#1c00ff"
+        },
+        {
+          "ticks": 1825,
+          "value": "#1c00ff"
+        },
+        {
+          "ticks": 1833,
+          "value": "#1c0000"
+        },
+        {
+          "ticks": 1856,
+          "value": "#1c0000"
+        },
+        {
+          "ticks": 1857,
+          "value": "#1d0000"
+        },
+        {
+          "ticks": 1861,
+          "value": "#1d00ff"
+        },
+        {
+          "ticks": 1889,
+          "value": "#1d00ff"
+        },
+        {
+          "ticks": 1897,
+          "value": "#1d0000"
+        },
+        {
+          "ticks": 1920,
+          "value": "#1d0000"
+        },
+        {
+          "ticks": 1921,
+          "value": "#1e0000"
+        },
+        {
+          "ticks": 1925,
+          "value": "#1e00ff"
+        },
+        {
+          "ticks": 1953,
+          "value": "#1e00ff"
+        },
+        {
+          "ticks": 1961,
+          "value": "#1e0000"
+        },
+        {
+          "ticks": 1984,
+          "value": "#1e0000"
+        },
+        {
+          "ticks": 1985,
+          "value": "#1f0000"
+        },
+        {
+          "ticks": 1989,
+          "value": "#1f00ff"
+        },
+        {
+          "ticks": 2017,
+          "value": "#1f00ff"
+        },
+        {
+          "ticks": 2025,
+          "value": "#1f0000"
+        },
+        {
+          "ticks": 2048,
+          "value": "#1f0000"
+        }
+      ]
+    }
+  }
+}

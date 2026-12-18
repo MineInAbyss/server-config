@@ -1,0 +1,8 @@
+{
+  "textures": {"marker": "mineinabyss:item/headlamp_carrier", "particle": "mineinabyss:item/headlamp_carrier"},
+  "elements": [
+    {"from": [8, 8, 8], "to": [8.01, 8.01, 8], "faces": {"north": {"uv": [1, 4, 3, 12], "texture": "#marker"}, "south": {"uv": [1, 4, 3, 12], "texture": "#marker"}}},
+    {"from": [8, 8, -8], "to": [8.01, 8.01, -8], "faces": {"north": {"uv": [5, 4, 7, 12], "texture": "#marker"}, "south": {"uv": [5, 4, 7, 12], "texture": "#marker"}}},
+    {"from": [8, 8, 8], "to": [8.01, 8.01, 8], "faces": {"north": {"uv": [9, 4, 11, 12], "texture": "#marker"}, "south": {"uv": [9, 4, 11, 12], "texture": "#marker"}}}
+  ]
+}
