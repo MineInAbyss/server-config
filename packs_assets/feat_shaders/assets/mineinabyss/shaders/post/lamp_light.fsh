@@ -2,11 +2,10 @@
 #extension GL_ARB_separate_shader_objects : require
 
 #include <mineinabyss:lamp_common.glsl>
-#include <mineinabyss:headlamp_preset.glsl>
+#include <mineinabyss:headlamp.glsl>
 
 /**
  * FallbackAlbedo: luma of the albedo assumed where the scene is too dark to hold one and none is stored in alpha
- * Haze: strength of the in-air beam, 0 turns the march off
  */
 uniform sampler2D OutlineSampler;
 uniform sampler2D MainSampler;
@@ -52,8 +51,8 @@ const vec3 VIEWER_LEGS_MIN = vec3(-0.24, -1.62, -0.13);
 const vec3 VIEWER_LEGS_MAX = vec3(0.24, -0.92, 0.13);
 const int HAZE_STEPS = 10;
 const float HAZE_SCALE = 0.025;
-// Cosine of three sigma of the beam, which holds its visible light
-const float HAZE_CONE_COS = 0.81;
+// The beam still has 2% at 90 degrees to the side, so only the half space in front bounds its visible light
+const float HAZE_CONE_COS = 0.0;
 // Average albedo of Minecraft textures, used to split a lit pixel into albedo and light
 const float ALBEDO_GUESS = 0.4;
 // Share of the pixel's hue kept in the albedo guess, the rest is the tint of the light already on it, like blue moonlight

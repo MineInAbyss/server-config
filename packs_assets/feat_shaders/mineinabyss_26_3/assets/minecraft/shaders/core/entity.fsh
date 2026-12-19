@@ -7,7 +7,7 @@
 #include <minecraft:fog.glsl>
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:oit.glsl>
-#include <mineinabyss:headlamp_fragment.glsl>
+#include <mineinabyss:headlamp.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -43,7 +43,7 @@ layout(location = 7) in vec2 texCoordGlint;
 #if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
 layout(location = 8) in vec3 headlampViewPos;
 layout(location = 9) flat in float headlampState;
-vec3 headlampNormal;
+vec3 headlampLamp;
 #endif
 
 #ifndef OIT_ALPHA_ONLY
@@ -58,7 +58,7 @@ vec4 calculateFinalColor(vec4 color) {
     #ifndef EMISSIVE
     vec4 litColor = lightMapColor;
     #ifndef OIT_ALPHA_ONLY
-    litColor.rgb = headlamp_add(litColor.rgb, headlamp_light(headlampViewPos, headlampNormal, headlampState));
+    litColor.rgb = headlamp_add(litColor.rgb, headlampLamp);
     #endif
     color *= litColor;
     #endif
@@ -81,7 +81,7 @@ vec4 calculateFinalColor(vec4 color) {
 
 void main() {
     #if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
-    headlampNormal = headlamp_face_normal(headlampViewPos);
+    headlampLamp = headlamp_fragment_light(headlampViewPos, headlampState);
     #endif
 
     vec4 color = texture(Sampler0, texCoord0);

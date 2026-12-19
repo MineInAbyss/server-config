@@ -4,7 +4,7 @@
 #include <minecraft:fog.glsl>
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:oit.glsl>
-#include <mineinabyss:headlamp_fragment.glsl>
+#include <mineinabyss:headlamp.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -35,13 +35,13 @@ vec4 calculateFinalColor(vec4 color) {
 
 void main() {
     #ifndef OIT_ALPHA_ONLY
-    vec3 headlampNormal = headlamp_face_normal(headlampViewPos);
+    vec3 headlampLamp = headlamp_fragment_light(headlampViewPos, headlampState);
     #endif
 
     vec4 albedo = texture(Sampler0, texCoord0);
     vec4 color = albedo * vertexColor;
     #ifndef OIT_ALPHA_ONLY
-    color.rgb += albedo.rgb * headlampTint * headlamp_light(headlampViewPos, headlampNormal, headlampState);
+    color.rgb += albedo.rgb * headlampTint * headlampLamp;
     #endif
     color *= ColorModulator;
     #ifdef ALPHA_CUTOUT

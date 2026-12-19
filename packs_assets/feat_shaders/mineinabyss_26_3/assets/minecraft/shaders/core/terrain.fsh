@@ -9,7 +9,7 @@
 #ifndef MULTIDRAW_TERRAIN
     #include <minecraft:chunksection.glsl>
 #endif
-#include <mineinabyss:headlamp_fragment.glsl>
+#include <mineinabyss:headlamp.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -40,14 +40,13 @@ vec4 calculateFinalColor(vec4 color) {
 
 void main() {
     #ifndef OIT_ALPHA_ONLY
-    vec3 headlampNormal = headlamp_face_normal(headlampViewPos);
+    vec3 headlampLamp = headlamp_fragment_light(headlampViewPos, headlampState);
     #endif
 
     vec4 albedo = UseRgss == 1 ? sampleRGSS(Sampler0, texCoord0, 1.0f / TextureSize) : sampleNearest(Sampler0, texCoord0, 1.0f / TextureSize);
     vec4 color = albedo * vertexColor;
     #ifndef OIT_ALPHA_ONLY
-    vec3 lamp = headlamp_light(headlampViewPos, headlampNormal, headlampState);
-    color.rgb += albedo.rgb * headlampTint * lamp;
+    color.rgb += albedo.rgb * headlampTint * headlampLamp;
     color = mix(FogColor * vec4(1, 1, 1, color.a), color, chunkVisibility);
     #endif
     #ifdef ALPHA_CUTOUT

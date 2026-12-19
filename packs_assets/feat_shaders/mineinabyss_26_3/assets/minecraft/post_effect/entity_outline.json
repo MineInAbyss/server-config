@@ -1,11 +1,7 @@
 {
   "targets": {
     "swap": {},
-    "mineinabyss:lamp_swap": {},
-    "mineinabyss:lamp_flags": {
-      "width": 1,
-      "height": 1
-    }
+    "mineinabyss:lamp_swap": {}
   },
   "passes": [
     {
@@ -72,25 +68,8 @@
       "output": "minecraft:main"
     },
     {
-      "vertex_shader": "minecraft:core/screenquad",
-      "fragment_shader": "mineinabyss:post/lamp_flags",
-      "inputs": [
-        {
-          "sampler_name": "Outline",
-          "target": "minecraft:entity_outline"
-        }
-      ],
-      "output": "mineinabyss:lamp_flags"
-    },
-    {
       "vertex_shader": "mineinabyss:post/lamp_strip",
       "fragment_shader": "mineinabyss:post/lamp_strip",
-      "inputs": [
-        {
-          "sampler_name": "LampFlags",
-          "target": "mineinabyss:lamp_flags"
-        }
-      ],
       "output": "minecraft:entity_outline"
     },
     {

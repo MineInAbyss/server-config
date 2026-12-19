@@ -34,11 +34,11 @@ void main() {
     sphericalVertexDistance = fog_spherical_distance(pos);
     cylindricalVertexDistance = fog_cylindrical_distance(pos);
     #ifndef OIT_ALPHA_ONLY
-    vec4 lightMapColor = vec4(sample_lightmap(Sampler2, UV2).rgb, 1.0);
+    vec4 lightMapColor = sample_lightmap(Sampler2, UV2);
     vertexColor = Color * lightMapColor;
     headlampTint = Color.rgb * (vec3(1.0) - lightMapColor.rgb);
     headlampViewPos = viewPos.xyz;
-    headlampState = headlamp_perspective(ProjMat) ? headlamp_read_state(Sampler2) : 0.0;
+    headlampState = headlamp_vertex_state(ProjMat, Sampler2);
     #else
     vertexColor = Color;
     #endif

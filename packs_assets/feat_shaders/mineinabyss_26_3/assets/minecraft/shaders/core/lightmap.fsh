@@ -41,31 +41,24 @@ void main() {
     // The mineinabyss:headlamp timeline holds night vision at its #999999 default until the server moves the clock,
     // after which red is code / 255, green is 0 and blue is the lamp's fade
     bool headlampCoded = lightmapInfo.NightVisionColor.g < 0.3;
-    // Calculate block and sky brightness levels based on texture coordinates
     float block_level = floor(texCoord.x * 16) / 15;
     float sky_level = floor(texCoord.y * 16) / 15;
 
     float block_brightness = get_brightness(block_level) * lightmapInfo.BlockFactor;
     float sky_brightness = get_brightness(sky_level) * lightmapInfo.SkyFactor;
 
-    // Calculate ambient color with or without night vision
     vec3 nightVisionColor = (headlampCoded ? HEADLAMP_NIGHT_VISION_COLOR : lightmapInfo.NightVisionColor) * lightmapInfo.NightVisionFactor;
     vec3 color = max(lightmapInfo.AmbientColor, nightVisionColor);
 
-    // Add sky light
     color += lightmapInfo.SkyLightColor * sky_brightness;
 
-    // Add block light
     vec3 BlockLightColor = mix(lightmapInfo.BlockLightTint, vec3(1.0), 0.9 * parabolicMixFactor(block_level));
     color += BlockLightColor * block_brightness;
 
-    // Apply boss overlay darkening effect
     color = mix(color, color * vec3(0.7, 0.6, 0.6), lightmapInfo.BossOverlayWorldDarkeningFactor);
 
-    // Apply darkness effect scale
     color = color - vec3(lightmapInfo.DarknessScale);
 
-    // Apply brightness
     color = clamp(color, 0.0, 1.0);
     vec3 notGamma = notGamma(color);
     color = mix(color, notGamma, lightmapInfo.BrightnessFactor);

@@ -50,9 +50,9 @@ void main() {
     #endif
     vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
     #ifndef OIT_ALPHA_ONLY
-    lightMapColor = vec4(sample_lightmap(Sampler2, UV2).rgb, 1.0);
+    lightMapColor = sample_lightmap(Sampler2, UV2);
     headlampViewPos = viewPos.xyz;
-    headlampState = headlamp_perspective(ProjMat) ? headlamp_read_state(Sampler2) : 0.0;
+    headlampState = headlamp_vertex_state(ProjMat, Sampler2);
     overlayColor = texelFetch(Sampler1, UV1, 0);
     #endif
 

@@ -7,7 +7,7 @@ const int LAMP_MAX = 8;
 
 // Blue channel of every carrier texel, red is the marker id and green the corner
 const int LAMP_TAG = 0xA7;
-// Alpha of every carrier texel. Almost transparent, so the carrier blends away in the main pass while its outline still carries data
+// Almost transparent, so the carrier blends away in the main pass while its outline still carries data
 const int LAMP_TAG_ALPHA = 1;
 const int LAMP_MARKER_ORIGIN = 0;
 const int LAMP_MARKER_FORWARD = 1;
@@ -30,12 +30,11 @@ const int LAMP_REGION_HEIGHT = LAMP_MAX + 1;
 const int LAMP_MATRIX_ROW = LAMP_MAX;
 
 // Written only by the client addon: the viewer's own body seen from each lamp, which first person never draws.
-// Per slot row the tile's view projection, the distance to the front of the body and a magic, the flag sits in the matrix row.
+// Per slot row the tile's view projection, the distance to the front of the body and a magic.
 // Tiles are 64 px squares in a 4 x 2 grid below the lamp region, alpha above one half is covered by the body
 const int LAMP_PX_TILE = 9;
 const int LAMP_PX_TILE_NEAR = 25;
 const int LAMP_PX_TILE_MAGIC = 26;
-const int LAMP_PX_TILES_FLAG = 33;
 const float LAMP_TILE_MAGIC = 5.5;
 const int LAMP_TILE_SIZE = 64;
 const int LAMP_TILE_COLUMNS = 4;
@@ -76,16 +75,17 @@ bool lampSlotValid(sampler2D outline, int slot) {
     return lampData(outline, LAMP_PX_ORIGIN + 3, slot) == LAMP_MAGIC && lampData(outline, LAMP_PX_FORWARD + 3, slot) == LAMP_MAGIC;
 }
 
-bool lampTilesPresent(sampler2D outline) {
-    return lampData(outline, LAMP_PX_TILES_FLAG, LAMP_MATRIX_ROW) == LAMP_TILE_MAGIC;
-}
-
 bool lampTileValid(sampler2D outline, int slot) {
     return lampData(outline, LAMP_PX_TILE_MAGIC, slot) == LAMP_TILE_MAGIC;
 }
 
+// Lower left corner of the lamp region and the addon's tiles below it
+ivec2 lampReservedLow(ivec2 size) {
+    return LAMP_ORIGIN(size) - ivec2(0, 2 * LAMP_TILE_SIZE);
+}
+
 ivec2 lampTileOrigin(ivec2 size, int slot) {
-    return LAMP_ORIGIN(size) - ivec2(0, 2 * LAMP_TILE_SIZE) + LAMP_TILE_SIZE * ivec2(slot % LAMP_TILE_COLUMNS, slot / LAMP_TILE_COLUMNS);
+    return lampReservedLow(size) + LAMP_TILE_SIZE * ivec2(slot % LAMP_TILE_COLUMNS, slot / LAMP_TILE_COLUMNS);
 }
 
 // Column-major, as rendertype_outline.fsh and the addon write it

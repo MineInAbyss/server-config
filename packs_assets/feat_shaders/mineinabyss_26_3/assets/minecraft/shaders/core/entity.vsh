@@ -70,9 +70,9 @@ void main() {
 #endif
 
 #if !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
-    lightMapColor = vec4(sample_lightmap(Sampler2, UV2).rgb, 1.0);
+    lightMapColor = sample_lightmap(Sampler2, UV2);
     headlampViewPos = viewPos.xyz;
-    headlampState = headlamp_perspective(ProjMat) ? headlamp_read_state(Sampler2) : 0.0;
+    headlampState = headlamp_vertex_state(ProjMat, Sampler2);
 #endif
 
 #if !defined(NO_OVERLAY) && !defined(OIT_ALPHA_ONLY)

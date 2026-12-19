@@ -7,7 +7,7 @@
 #include <minecraft:fog.glsl>
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:oit.glsl>
-#include <mineinabyss:headlamp_fragment.glsl>
+#include <mineinabyss:headlamp.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -31,7 +31,7 @@ layout(location = 6) in vec2 texCoordGlint;
 #ifndef OIT_ALPHA_ONLY
 layout(location = 7) in vec3 headlampViewPos;
 layout(location = 8) flat in float headlampState;
-vec3 headlampNormal;
+vec3 headlampLamp;
 #endif
 
 #ifndef OIT_ALPHA_ONLY
@@ -42,11 +42,11 @@ layout(location = 0) out vec4 fragColor;
 vec4 calculateFinalColor(vec4 color) {
     color.rgb = mix(overlayColor.rgb, color.rgb, overlayColor.a);
     vec4 litColor = lightMapColor;
-    litColor.rgb = headlamp_add(litColor.rgb, headlamp_light(headlampViewPos, headlampNormal, headlampState));
+    litColor.rgb = headlamp_add(litColor.rgb, headlampLamp);
     color *= litColor;
 
     #ifdef GLINT
-    vec4 glintColor = GlintAlpha * texture(GlintSampler, texCoordGlint);// Glint color modulator?
+    vec4 glintColor = GlintAlpha * texture(GlintSampler, texCoordGlint);
     // Matches BlendFuntion.GLINT
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
@@ -64,7 +64,7 @@ vec4 calculateFinalColor(vec4 color) {
 
 void main() {
     #ifndef OIT_ALPHA_ONLY
-    headlampNormal = headlamp_face_normal(headlampViewPos);
+    headlampLamp = headlamp_fragment_light(headlampViewPos, headlampState);
     #endif
 
     vec4 color = texture(Sampler0, texCoord0);
