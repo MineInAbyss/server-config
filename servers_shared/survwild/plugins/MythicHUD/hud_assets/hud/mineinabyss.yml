@@ -1,6 +1,7 @@
 ## OrthBanking
 mineinabyss-orthcoins:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%player_item_in_offhand%;v=AIR} true hide
     - gamemode{gm=survival,adventure} true hide
   layers:
@@ -13,6 +14,7 @@ mineinabyss-orthcoins:
         y: 9
 mineinabyss-orthcoins-offhand:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%player_item_in_offhand%;v=AIR} false hide
     - gamemode{gm=survival,adventure} true hide
   layers:
@@ -25,6 +27,7 @@ mineinabyss-orthcoins-offhand:
         y: 9
 mineinabyss-tokens:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%player_item_in_offhand%;v=AIR} true hide
     - gamemode{gm=survival,adventure} true hide
   layers:
@@ -37,6 +40,7 @@ mineinabyss-tokens:
         y: 22
 mineinabyss-tokens-offhand:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%player_item_in_offhand%;v=AIR} false hide
     - gamemode{gm=survival,adventure} true hide
   layers:
@@ -51,6 +55,7 @@ mineinabyss-tokens-offhand:
 # Abyss-Layers
 mineinabyss-orth:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=orth} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -70,6 +75,7 @@ mineinabyss-orth:
         y: 6
 mineinabyss-edge_of_the_abyss:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=edge_of_the_abyss} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -89,6 +95,7 @@ mineinabyss-edge_of_the_abyss:
         y: 6
 mineinabyss-forest_of_temptation:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=forest_of_temptation} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -105,6 +112,7 @@ mineinabyss-forest_of_temptation:
         y: 6
 mineinabyss-great_fault:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=great_fault} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -121,6 +129,7 @@ mineinabyss-great_fault:
         y: 6
 mineinabyss-goblets_of_giants:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=goblets_of_giants} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -137,6 +146,7 @@ mineinabyss-goblets_of_giants:
         y: 6
 mineinabyss-sea_of_corpses:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_layer_simple%;v=sea_of_corpses} true hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
@@ -157,6 +167,7 @@ mineinabyss-sea_of_corpses:
 
 top_background:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
     icon:
@@ -168,6 +179,7 @@ top_background:
 # Relics & Tools
 mineinabyss-depth:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     - placeholder{ph=%mineinabyss_hud_depthmeter%;v=false} false hide
   layers:
     text:
@@ -182,6 +194,7 @@ mineinabyss-depth:
 
 mineinabyss-starcompass:
   conditions:
+    - placeholder{ph=%hmccosmetics_wardrobe-enabled%} false hide
     #- placeholder{ph=%player_item_in_offhand%;v=AIR} false hide
     - placeholder{ph=%mineinabyss_hud_starcompass%} false hide
     - placeholder{ph=%mineinabyss_starcompass_angle%;v=null} false hide
