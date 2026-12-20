@@ -1,8 +1,34 @@
 set.item:
   itemName: Orphan Delving Axe
-  type: minecraft:diamond_axe
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/orphan_axe
-  maxDamage: 3000
+  maxDamage: 60
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: true
+        speed: 4
+        blockTypes:
+          - mineable/axe
+  weapon:
+    damagePerAttack: 1
+    disableBlockingDuration: 2s
+  attributeModifiers:
+    - attribute: minecraft:attack_damage
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: 8.0
+        slotGroup: mainhand
+      display:
+        type: DEFAULT
+    - attribute: minecraft:attack_speed
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: -2.4
+        slotGroup: mainhand
+      display:
+        type: HIDDEN
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/orphan_axe
@@ -12,7 +38,7 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      M: minecraft:planks
       S: minecraft:stick
     shape:
       - "MM"

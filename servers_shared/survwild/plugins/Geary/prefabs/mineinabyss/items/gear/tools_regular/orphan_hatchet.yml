@@ -1,8 +1,26 @@
 set.item:
   itemName: Orphan Delving Hatchet
-  type: minecraft:diamond_sword
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/orphan_hatchet
-  maxDamage: 3000
+  maxDamage: 60
+  weapon:
+    damagePerAttack: 6
+    disableBlockingDuration: 1s
+  attributeModifiers:
+    - attribute: minecraft:attack_damage
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: 6.0
+        slotGroup: mainhand
+      display:
+        type: DEFAULT
+    - attribute: minecraft:attack_speed
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: -2.4
+        slotGroup: mainhand
+      display:
+        type: HIDDEN
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/orphan_hatchet
@@ -12,7 +30,7 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      M: minecraft:planks
       S: minecraft:stick
     shape:
       - "M"

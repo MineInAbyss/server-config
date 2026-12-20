@@ -1,8 +1,16 @@
 set.item:
   itemName: Orphan Delving Pickaxe
-  type: minecraft:diamond_pickaxe
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/orphan_pickaxe
-  maxDamage: 3000
+  maxDamage: 60
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: true
+        speed: 4
+        blockTypes:
+          - mineable/pickaxe
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/orphan_pickaxe
@@ -12,7 +20,7 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      M: minecraft:planks
       S: minecraft:stick
     shape:
       - "MMM"

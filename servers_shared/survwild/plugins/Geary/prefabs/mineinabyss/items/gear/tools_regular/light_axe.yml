@@ -2,7 +2,15 @@ set.item:
   itemName: Light Delving Axe
   type: minecraft:diamond_axe
   itemModel: mineinabyss:gear/tools_regular/light_axe
-  maxDamage: 3000
+  maxDamage: 190
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: true
+        speed: 5
+        blockTypes:
+          - mineable/axe
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/light_axe

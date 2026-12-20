@@ -2,7 +2,15 @@ set.item:
   itemName: Light Delving Pickaxe
   type: minecraft:diamond_pickaxe
   itemModel: mineinabyss:gear/tools_regular/light_pickaxe
-  maxDamage: 3000
+  maxDamage: 190
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: true
+        speed: 5
+        blockTypes:
+          - mineable/pickaxe
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/light_pickaxe
