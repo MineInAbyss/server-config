@@ -5,12 +5,22 @@ set.item:
   equippable:
     slot: CHEST
     model: mineinabyss:armor_charcoal_sand
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:charcoal_sand_chestplate
+        amount: 4.0
+        operation: ADD_NUMBER
+        slotGroup: CHEST
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 528
   enchantable: 0
   enchantmentGlintOverride: false
   lore:
-  - 'Erm, dis do be armor.'
+  - 'Delving equipment for Moon Whistles'
+  - 'issued by the Guild in Orth.'
 itemModel:
   model:
     type: composite

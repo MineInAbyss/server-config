@@ -5,8 +5,17 @@ set.item:
   equippable:
     slot: CHEST
     model: mineinabyss:armor_stingerhead
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:stingerhead_chestplate
+        amount: 10.0
+        operation: ADD_NUMBER
+        slotGroup: CHEST
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 946
   enchantable: 0
   enchantmentGlintOverride: false
   lore:

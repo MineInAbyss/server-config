@@ -5,8 +5,17 @@ set.item:
   equippable:
     slot: FEET
     model: mineinabyss:armor_stingerhead
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:stingerhead_boots
+        amount: 10.0
+        operation: ADD_NUMBER
+        slotGroup: FEET
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 787
   enchantable: 0
   enchantmentGlintOverride: false
   lore:

@@ -5,8 +5,17 @@ set.item:
   equippable:
     slot: HEAD
     model: mineinabyss:armor_stingerhead
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:stingerhead_helmet
+        amount: 10.0
+        operation: ADD_NUMBER
+        slotGroup: HEAD
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 682
   enchantable: 0
   enchantmentGlintOverride: false
   lore:

@@ -5,12 +5,22 @@ set.item:
   equippable:
     slot: LEGS
     model: mineinabyss:armor_heavy
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:heavy_leggings
+        amount: 2.0
+        operation: ADD_NUMBER
+        slotGroup: LEGS
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 322
   enchantable: 0
   enchantmentGlintOverride: false
   lore:
-  - 'Erm, dis do be armor.'
+  - 'Delving equipment for Blue Whistles'
+  - 'issued by the Guild in Orth.'
 itemModel:
   model:
     type: composite

@@ -5,12 +5,22 @@ set.item:
   equippable:
     slot: CHEST
     model: mineinabyss:armor_light
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:light_chestplate
+        amount: 1.0
+        operation: ADD_NUMBER
+        slotGroup: CHEST
+      display:
+        type: DEFAULT
   maxStackSize: 1
-  maxDamage: 50
+  maxDamage: 240
   enchantable: 0
   enchantmentGlintOverride: false
   lore:
-  - 'Erm, dis do be armor.'
+  - 'Delving equipment for Red Whistles'
+  - 'issued by the Guild in Orth.'
 itemModel:
   model:
     type: composite
