@@ -1,6 +1,6 @@
 kuongatari:
   Type: CAVE_SPIDER
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#1FB53D>Kuongatari"
@@ -54,6 +54,7 @@ kuongatari:
     #add onAttack poison effect and Kuon egg effect
     - aura{auraName=kuongatariflower;duration=100000;onStart=kuongatari_flower_start;onTick=kuongatari_player_detect;c=1;maxStacks=1;cotd=false;rd=true} @self ~onTimer:10 ?!incombat
     - skill{s=kuongatari_aggro_engage} ~onTimer:10 ?hasaura{n=kuongatariaggro}
+    
 kuongatari_summon:
   Type: SPIDER
   Modules:

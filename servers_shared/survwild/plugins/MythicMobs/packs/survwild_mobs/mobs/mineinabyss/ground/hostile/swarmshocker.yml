@@ -1,6 +1,6 @@
 swarmshocker:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#257BEB>Swarmshocker"
@@ -51,9 +51,10 @@ swarmshocker:
 
 swarmhoarder:
   Type: VINDICATOR
-  Display: "<#257BEB>Swarmhoarder"
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
+  Display: "<#257BEB>Swarmhoarder"
   AIGoalSelectors:
     - clear
     - meleeattack

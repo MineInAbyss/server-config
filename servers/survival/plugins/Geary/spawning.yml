@@ -2,15 +2,15 @@
 defaultCap: 10
 # The maximum number of mobs around each palyer per spawn category.
 playerCaps:
-  flying: 4
-  passive: 7
-  water: 8
-  hostile: 4
-  event: 6
-  swarm: 7
-  uncommon: 3
-  miniboss: 2
-  skeleton: 1
+  air_hostile: 4
+  air_passive: 4
+  air_swarm: 7
+  air_miniboss: 2
+  water_hostile: 4
+  water_passive: 5
+  ground_hostile: 4
+  ground_passive: 8
+  ground_miniboss: 2
 # Options about the spawn range of mobs around each player
 range:
   maxDistance: 58

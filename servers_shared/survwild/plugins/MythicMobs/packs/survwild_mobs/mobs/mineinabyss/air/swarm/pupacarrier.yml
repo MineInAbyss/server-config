@@ -1,6 +1,6 @@
 pupacarrier_base:
   Type: BEE
-  SpawnCategory: swarm
+  SpawnCategory: air_swarm
   Display: '<#03AC13>Pupa Carrier'  # change this
   Modules:
     ThreatTable: true
@@ -42,7 +42,7 @@ pupacarrier_base:
 
 pupacarrier_glow:
   Type: BEE
-  SpawnCategory: swarm
+  SpawnCategory: air_swarm
   Display: '<#03AC13>Pupa Carrier'  # change this
   Modules:
     ThreatTable: true
@@ -84,7 +84,7 @@ pupacarrier_glow:
 
 pupacarrier_snow:
   Type: BEE
-  SpawnCategory: swarm
+  SpawnCategory: air_swarm
   Display: '<#03AC13>Pupa Carrier'  # change this
   Modules:
     ThreatTable: true
@@ -126,7 +126,7 @@ pupacarrier_snow:
 
 pupacarrier_poison:
   Type: BEE
-  SpawnCategory: swarm
+  SpawnCategory: air_swarm
   Display: '<#03AC13>Pupa Carrier'  # change this
   Modules:
     ThreatTable: true

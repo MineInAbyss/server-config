@@ -1,6 +1,6 @@
 croaker_yellow:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#D8D8D8>Croaker"
@@ -44,7 +44,7 @@ croaker_yellow:
 
 croaker_blue:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#D8D8D8>Croaker"
@@ -86,7 +86,7 @@ croaker_blue:
 
 croaker_green:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#D8D8D8>Croaker"

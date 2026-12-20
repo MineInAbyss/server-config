@@ -1,6 +1,6 @@
 vinebinder:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Display: "<green>Vinebinder"
   Modules:
     ThreatTable: true
@@ -43,7 +43,7 @@ vinebinder:
 
 vineblaster:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<green>Vineblaster"
@@ -122,7 +122,7 @@ wanabushi:
 
 vinepoofer:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Display: "<green>Vinepoofer"
   Modules:
     ThreatTable: true

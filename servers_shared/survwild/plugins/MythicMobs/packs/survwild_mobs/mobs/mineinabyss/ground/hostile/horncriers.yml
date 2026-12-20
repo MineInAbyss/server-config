@@ -1,6 +1,6 @@
 woodcrier:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#9A1CAD>Woodcrier"
@@ -68,7 +68,7 @@ woodcrier:
 
 horncrier:
   Type: VINDICATOR
-  SpawnCategory: hostile
+  SpawnCategory: ground_hostile
   Modules:
     ThreatTable: true
   Display: "<#9A1CAD>Horncrier"
