@@ -36,7 +36,9 @@ madokajack:
     - geary mineinabyss:madokajack_poop 1-1 0.1
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # - CancelEvent{sync=true} ~onAttack
     # - skill{s=Damage_5} @self ~onAttack

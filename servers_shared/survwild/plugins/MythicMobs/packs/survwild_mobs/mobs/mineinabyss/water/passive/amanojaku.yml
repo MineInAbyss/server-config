@@ -19,7 +19,9 @@ amanojaku:
     Interactable: true
     PreventOtherDrops: true
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
     pathfinders:
       - type: RandomSwimmingGoal
         priority: 8

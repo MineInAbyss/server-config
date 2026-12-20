@@ -26,7 +26,9 @@ kazura:
 
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - skill{s=kazura_squirt} ~onDamaged
     - sound{s=entity.ghast.scream;p=2} @self ~onDamaged

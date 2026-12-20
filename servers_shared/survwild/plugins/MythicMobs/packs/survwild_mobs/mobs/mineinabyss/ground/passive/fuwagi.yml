@@ -33,7 +33,9 @@ fuwagi:
     - geary mineinabyss:fuwagi_foot 1-1 0.1
     - geary mineinabyss:fuwagi_hide 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Sounds
     - effect:sound{s=mineinabyss:fuwagi;v=1;p=0.2} @self ~onAmbient

@@ -30,6 +30,8 @@ sakuranbo:
 
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - particle{p=instant_effect;color=#BEA233;power=1;delay=20} @self ~onDeath

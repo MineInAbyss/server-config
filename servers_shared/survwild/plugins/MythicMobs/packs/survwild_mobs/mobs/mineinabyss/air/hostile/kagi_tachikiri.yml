@@ -31,7 +31,9 @@ kagi_tachikiri:
   Drops:
     - geary mineinabyss:kagi_tachikiri_pincer 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # - CancelEvent{sync=true} ~onAttack
     # - skill{s=Damage_8} @self ~onAttack

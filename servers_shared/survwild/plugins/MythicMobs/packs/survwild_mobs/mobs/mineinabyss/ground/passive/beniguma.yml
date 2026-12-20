@@ -36,7 +36,9 @@ beniguma:
     - sweet_berries 1-3 0.6
     - geary mineinabyss:beniguma_fur 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - setstance{stance=incombat} @self ~onDamaged

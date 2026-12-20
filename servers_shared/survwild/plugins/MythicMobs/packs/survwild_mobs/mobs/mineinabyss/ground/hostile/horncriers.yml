@@ -42,7 +42,9 @@ woodcrier:
   Drops:
     - geary mineinabyss:woodcrier_horn 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onSpawnOrLoad
@@ -116,7 +118,9 @@ horncrier:
     - geary mineinabyss:horncrier_horn_6 1 0.001
     - geary mineinabyss:horncrier_horn_7 1 0.001
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - DefaultState{m=horncrier;t=walk;s=not_in_combat} @self ~onSpawnOrLoad

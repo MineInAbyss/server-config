@@ -27,7 +27,9 @@ hashofu:
     - geary mineinabyss:hashofu_eye 1-2 0.1
     - geary mineinabyss:hashofu_body 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - bodyclamp{m=hashofu;c=15} @self ~onSpawnOrLoad
     #- setspeed{type=flying;speed=1.2} @self ~onSpawnOrLoad

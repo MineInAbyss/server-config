@@ -32,7 +32,9 @@ spikewalker:
     Drive: false
     DamageTint: true
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - aura{auraName=spikewalkerspiky;onTick=spikewalker_damage;duration=999999;i=10;cotd=false;rd=true;ma=true} @self ~onSpawnOrLoad

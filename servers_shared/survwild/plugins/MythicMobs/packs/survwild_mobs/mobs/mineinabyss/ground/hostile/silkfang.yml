@@ -36,7 +36,9 @@ silkfang:
     - geary mineinabyss:bundle_of_silkfang_silk 1 0.2
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - skill{s=silkfang_web;delay=<random.0to20>} @self ~onDamaged 0.65

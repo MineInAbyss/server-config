@@ -28,7 +28,9 @@ pupacarrier_base:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # ####### Misc
     # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
@@ -70,7 +72,9 @@ pupacarrier_glow:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # ####### Misc
     # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
@@ -112,7 +116,9 @@ pupacarrier_snow:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # ####### Misc
     # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad
@@ -154,7 +160,9 @@ pupacarrier_poison:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # ####### Misc
     # - defaultstate{t=walk;s=walk;sp=1.0} @self ~onSpawnOrLoad

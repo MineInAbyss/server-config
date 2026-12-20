@@ -33,7 +33,9 @@ rinsipede:
   Drops:
     - geary mineinabyss:rinsipede_segments 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Sounds
     - sound{s=entity.spider.step;sc=neutral;p=<random.float.0.95to1.05>;v=<random.float.0.9to1.2>} @self ~onTimer:25 ?moving

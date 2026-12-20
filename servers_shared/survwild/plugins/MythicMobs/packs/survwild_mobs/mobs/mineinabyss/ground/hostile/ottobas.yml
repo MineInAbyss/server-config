@@ -35,7 +35,9 @@ ottobas:
     - geary mineinabyss:ottobas_meat_raw 4-8 1
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack

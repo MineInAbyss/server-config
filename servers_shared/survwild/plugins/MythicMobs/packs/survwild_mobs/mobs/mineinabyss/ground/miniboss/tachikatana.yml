@@ -43,7 +43,9 @@ tachikatana:
     - geary mineinabyss:tachikatana_claw 1-2 1
     - geary mineinabyss:tachikatana_scale 2-5 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - dismount ~onDamaged

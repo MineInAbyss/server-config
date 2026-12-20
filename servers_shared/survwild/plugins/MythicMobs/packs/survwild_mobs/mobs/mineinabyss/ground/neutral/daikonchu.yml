@@ -25,7 +25,9 @@ daikonchu:
     - geary mineinabyss:daikonchu_wing 1-2 1
     
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - cancelevent{sync=true} @Self ~onAttack
     - skill{s=Changetarget} ~onTimer:160 <99%

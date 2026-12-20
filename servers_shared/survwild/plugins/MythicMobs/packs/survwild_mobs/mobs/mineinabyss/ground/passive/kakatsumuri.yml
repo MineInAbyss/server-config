@@ -28,4 +28,6 @@ kakatsumuri:
     - geary mineinabyss:kakatsumuri_shell 1-1 1
     - geary mineinabyss:kakatsumuri_glowing_tip 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1

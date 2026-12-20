@@ -37,7 +37,9 @@ hammerbeak:
     - geary mineinabyss:hammerbeak_beak 1-1 1
     - geary mineinabyss:hammerbeak_feather 2-3 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # Misc
     - potion{t=SLOW_FALLING;l=250;force=true;p=true;d=12} @self ~onTimer:10
@@ -107,7 +109,9 @@ hammerbeakLarge:
     Id: hammerbeak
     Scale: 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # Misc
     - potion{t=SLOW_FALLING;l=250;force=true;p=true;d=12} @self ~onTimer:10

@@ -38,7 +38,9 @@ yomotsubi:
     - geary mineinabyss:yomotsubi_wing 1-2 1
     - geary mineinabyss:yomotsubi_abdomen_raw 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - bodyclamp{m=yomotsubi;c=15} @self ~onSpawnOrLoad
@@ -94,7 +96,9 @@ shiratsubi:
     - geary mineinabyss:shiratsubi_wing 1-2 1
     - geary mineinabyss:yomotsubi_abdomen_raw 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - bodyclamp{m=shiratsubi;c=15} @self ~onSpawnOrLoad

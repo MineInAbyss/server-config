@@ -41,7 +41,9 @@ ashimite:
     - PROJECTILE 5.0
     - SUFFOCATION 0.05
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     #######  Misc
     - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad

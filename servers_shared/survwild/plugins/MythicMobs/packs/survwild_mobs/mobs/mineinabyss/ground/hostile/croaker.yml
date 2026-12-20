@@ -35,7 +35,9 @@ croaker_yellow:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
@@ -77,7 +79,9 @@ croaker_blue:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
@@ -119,7 +123,9 @@ croaker_green:
   Drops:
     - GRASS_BLOCK 1-1 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack

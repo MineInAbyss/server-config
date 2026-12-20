@@ -36,7 +36,9 @@ octoliar:
     - geary mineinabyss:octoliar_tentacle 1-2 1
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - defaultstate{t=walk;s=walk;sp=1.5} @self ~onSpawnOrLoad

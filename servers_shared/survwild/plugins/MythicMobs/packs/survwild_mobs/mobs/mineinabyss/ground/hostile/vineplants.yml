@@ -33,7 +33,9 @@ vinebinder:
     - geary mineinabyss:plant_matter 1-2 1
     - RareSaplingDrops
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
@@ -73,7 +75,9 @@ vineblaster:
     - geary mineinabyss:plant_matter 1-2 1
     - RareSaplingDrops
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - skill:vineblaster_attack @Self ~onTimer:40
@@ -112,7 +116,9 @@ wanabushi:
     DamageTint: true
     Scale: 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - skill{s=allyvineblasterattack} @Self ~onTimer:10
@@ -155,7 +161,9 @@ vinepoofer:
     - RareSaplingDrops
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Combat
     - skill:vinepoofer_attack @Self ~onTimer:30

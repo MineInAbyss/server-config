@@ -25,7 +25,9 @@ prayingSkeleton_base:
     - DROWNING 0.001
     - ENTITY_SWEEP_ATTACK 0.001
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     # Choose a random model for this skeleton
     - randomskill{skills=

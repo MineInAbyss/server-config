@@ -43,7 +43,9 @@ stingerhead:
     - PROJECTILE 0.10
     - SUFFOCATION 0.01
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - dismount ~onDamaged

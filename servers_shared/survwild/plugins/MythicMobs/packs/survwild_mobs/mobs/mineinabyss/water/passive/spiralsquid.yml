@@ -27,7 +27,9 @@ spiralsquid:
 
 
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - skill{s=spiral_squirt} ~onDamaged
     - sound{s=entity.squid.hurt;p=0.75} @self ~onDamaged

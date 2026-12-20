@@ -38,7 +38,9 @@ shroombear:
   Drops:
     - geary mineinabyss:shroombear_meat_raw 1-3 1.0
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - defaultstate{t=walk;s=walk;sp=2.0} @self ~onSpawnOrLoad

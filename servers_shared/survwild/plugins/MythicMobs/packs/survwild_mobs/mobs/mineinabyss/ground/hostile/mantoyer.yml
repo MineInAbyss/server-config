@@ -34,7 +34,9 @@ mantoyer:
     - geary mineinabyss:mantoyer_fur 1-2 1
     - geary mineinabyss:mantoyer_horns 1-2 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     - cancelevent{sync=true} @self ~onAttack
     - aura{auraName=basicattack;onTick=mantoyer_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat

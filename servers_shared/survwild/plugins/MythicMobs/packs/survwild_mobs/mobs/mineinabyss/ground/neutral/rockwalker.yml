@@ -31,7 +31,9 @@ rockwalker:
   Drops:
     - geary mineinabyss:rockwalker_mandible 1-4 1
   Geary:
-    mineinabyss:show_health_bar: default
+    mineinabyss:mob_health_bar:
+      style: default
+      scale: 1
   Skills:
     ####### Misc
     - goto{speed=1;sh=10;sv=5;delay=<random.1to100} @NearestPlayer{r=15} ~onTimer:500 ?!incombat ?!stance{s=playful}
