@@ -1,3 +1,4 @@
+####### Misc
 SpittleshrubSpawn:
   Skills:
     - state{s=plant}
@@ -8,17 +9,14 @@ SpittleshrubSpawn:
     - setstance{stance=hidden}
     - setspeed{speed=0}
 
-SpittleshrubMelee:
-  Skills:
-    - cancelevent
-    - skill:SpittleshrubMeleeSwing
-
-SpittleshrubMeleeSwing:
-  Cooldown: 1
+####### Combat
+spittleshrub_attack:
   Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=5} true
     - offgcd true
-    - incombat
-    - stance attacking
+    - stance{s=attacking} true
+  Cooldown: 1
   TargetConditions:
     - distance <3
   Skills:
@@ -174,6 +172,7 @@ SpittleshrubPlantedAura:
 #   Skills:
 #     - setspeed{speed=1} @self
 
+####### Shear interactions
 shear_spittleshrub:
   Conditions:
     - hasaura{auraName=uncuttable} false

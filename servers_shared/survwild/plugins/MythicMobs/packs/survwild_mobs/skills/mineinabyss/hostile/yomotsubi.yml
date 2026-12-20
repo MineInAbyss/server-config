@@ -1,3 +1,17 @@
+####### Combat
+yomotsubi_attack:
+  Cooldown: 0.6
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=3} true
+  Skills:
+    - state{mid=yomotsubi;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=2} @target
+    - delay 5
+    - damage{a=5} @LivingInCone{a=25;r=3}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=25;r=3}
+
 yomotsubi_airball:
   Cooldown: 10
   Conditions:
@@ -53,31 +67,18 @@ yomotsubi_wing_chipping:
     - aura{auraName=tsubidroppedwingcounter;duration=9999;c=1;ms=3;cotd=false;i=5;cod=true;rd=true;mergeAll=true} @Self
     - dropitem{i=YomotsubiWingDrop} @self
 
-
-yomoAmbient:
-  Cooldown: 4
+shiratsubi_attack:
+  Cooldown: 0.6
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=3} true
   Skills:
-    - sound{s=entity.iron_golem.step;sc=hostile;p=<random.float.1.2to1.4>;v=<random.float.0.3to0.5>} @self
-    - sound{s=block.anvil.place;sc=hostile;p=<random.float.0.9to1.1>;v=0.6} @self
-    - sound{s=entity.silverfish.ambient;sc=hostile;p=<random.float.1.1to1.3>;v=0.6} @self
-    - sound{s=block.metal.hit;sc=hostile;p=<random.float.1.0to1.2>;v=0.6} @self
-
-yomoHurt:
-  Cooldown: 2
-  Skills:
-    - sound{s=block.anvil.hit;sc=hostile;p=<random.float.1.0to1.2>;v=<random.float.0.6to0.6>} @self
-    - sound{s=entity.zombie.attack_iron_door;sc=hostile;p=1.0;v=0.6} @self
-    - sound{s=block.iron_door.close;sc=hostile;p=0.8;v=0.6} @self
-    - sound{s=entity.silverfish.hurt;sc=hostile;p=<random.float.0.6to0.9>;v=0.4} @self
-
-yomoDeath:
-  Cooldown: 0.3
-  Skills:
-    - sound{s=block.anvil.destroy;sc=hostile;p=<random.float.0.6to0.9>;v=1} @self
-    - sound{s=entity.zombie.attack_iron_door;sc=hostile;p=1.0;v=0.8} @self
-    - sound{s=entity.iron_golem.death;sc=hostile;p=0.9;v=0.9} @self
-    - sound{s=block.blastfurnace.fire_crackle;sc=hostile;p=<random.float.1.0to1.2>;v=0.6} @self
-    - sound{s=particle.soul_escape;sc=hostile;p=2.0;v=0.9;delay=5;repeat=5;repeatInterval=1} @self
+    - state{mid=shiratsubi;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=2} @target
+    - delay 5
+    - damage{a=6} @LivingInCone{a=25;r=3}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=25;r=3}
 
 shiratsubi_airball:
   Cooldown: 12
@@ -121,3 +122,29 @@ shiratsubi_wing_chipping:
     - gcd{ticks=100}
     - aura{auraName=tsubidroppedwingcounter;duration=9999;c=1;ms=3;cotd=false;i=5;cod=true;rd=true;mergeAll=true} @Self
     - dropitem{i=ShiratsubiWingDrop} @self
+
+####### Sounds
+yomotsubi_ambient:
+  Cooldown: 4
+  Skills:
+    - sound{s=entity.iron_golem.step;sc=hostile;p=<random.float.1.2to1.4>;v=<random.float.0.3to0.5>} @self
+    - sound{s=block.anvil.place;sc=hostile;p=<random.float.0.9to1.1>;v=0.6} @self
+    - sound{s=entity.silverfish.ambient;sc=hostile;p=<random.float.1.1to1.3>;v=0.6} @self
+    - sound{s=block.metal.hit;sc=hostile;p=<random.float.1.0to1.2>;v=0.6} @self
+
+yomotsubi_hurt:
+  Cooldown: 2
+  Skills:
+    - sound{s=block.anvil.hit;sc=hostile;p=<random.float.1.0to1.2>;v=<random.float.0.6to0.6>} @self
+    - sound{s=entity.zombie.attack_iron_door;sc=hostile;p=1.0;v=0.6} @self
+    - sound{s=block.iron_door.close;sc=hostile;p=0.8;v=0.6} @self
+    - sound{s=entity.silverfish.hurt;sc=hostile;p=<random.float.0.6to0.9>;v=0.4} @self
+
+yomotsubi_death:
+  Cooldown: 0.3
+  Skills:
+    - sound{s=block.anvil.destroy;sc=hostile;p=<random.float.0.6to0.9>;v=1} @self
+    - sound{s=entity.zombie.attack_iron_door;sc=hostile;p=1.0;v=0.8} @self
+    - sound{s=entity.iron_golem.death;sc=hostile;p=0.9;v=0.9} @self
+    - sound{s=block.blastfurnace.fire_crackle;sc=hostile;p=<random.float.1.0to1.2>;v=0.6} @self
+    - sound{s=particle.soul_escape;sc=hostile;p=2.0;v=0.9;delay=5;repeat=5;repeatInterval=1} @self

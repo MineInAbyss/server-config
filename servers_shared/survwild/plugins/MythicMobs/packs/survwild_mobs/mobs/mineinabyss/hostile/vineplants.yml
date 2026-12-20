@@ -1,5 +1,5 @@
 vinebinder:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: hostile
   Display: "<green>Vinebinder"
   Modules:
@@ -13,7 +13,7 @@ vinebinder:
     - clear
     - players
   Health: 20 # change this
-  Damage: 5 # keep this 0
+  Damage: 0 # damage defined in Variables:
   Options:
     PreventSunburn: true
     Collidable: false
@@ -29,36 +29,32 @@ vinebinder:
     Drive: false
     DamageTint: true
     Scale: 1
-
   Drops:
     - geary mineinabyss:plant_matter 1-2 1
     - RareSaplingDrops
-
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    ####### Misc
-
-
-    - skill{s=vbATTACK} @Self ~onAttack
-  #- skill{s=vinebinderwave} @target ~onTimer:20
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=vinebinder_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+   #- skill{s=vinebinderwave} @target ~onTimer:20
 
 vineblaster:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: hostile
   Modules:
     ThreatTable: true
   Display: "<green>Vineblaster"
   AIGoalSelectors:
     - clear
-    #- randomlookaround
     - lookatplayers
   AITargetSelectors:
     - clear
     - players
   Health: 16 # change this
-  Damage: 0 # keep this 0
+  Damage: 0 # damage defined in Variables:
   Options:
     PreventSunburn: true
     Silent: true
@@ -74,18 +70,14 @@ vineblaster:
     DamageTint: true
     Scale: 1
   Drops:
-    - exp 10-15
-    - geary mineinabyss:plant_matter 1-2 0.6
+    - geary mineinabyss:plant_matter 1-2 1
     - RareSaplingDrops
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    ####### Misc
-
-    - skill:vineblasterattack @Self ~onTimer:40
+    ####### Combat
+    - skill:vineblaster_attack @Self ~onTimer:40
     # - skill{s=vineblastermortar} @target ~onTimer:20
-    - cancelevent{sync=true} @Self ~onAttack
 
 wanabushi:
   Type: VINDICATOR
@@ -129,7 +121,7 @@ wanabushi:
     - remove{delay=500} @self ~onSpawn
 
 vinepoofer:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: hostile
   Display: "<green>Vinepoofer"
   Modules:
@@ -142,7 +134,7 @@ vinepoofer:
     - clear
     - players
   Health: 20 # change this
-  Damage: 0 # keep this 0
+  Damage: 0 # damage defined in Variables:
   Options:
     PreventSunburn: true
     Silent: true
@@ -165,10 +157,7 @@ vinepoofer:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    ####### Misc
-
-    - skill:vinepooferattack @Self ~onTimer:30
+    ####### Combat
+    - skill:vinepoofer_attack @Self ~onTimer:30
     # - skill{s=vinebinderwave} @target ~onTimer:20
-    - cancelevent{sync=true} @Self ~onAttack
-
 

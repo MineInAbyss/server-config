@@ -1,9 +1,11 @@
 ottobas:
-  Type: RAVAGER
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#D8D8D8>Ottobas"
   Health: 90
-  Damage: 10
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -15,10 +17,11 @@ ottobas:
     - clear
     - players
   Options:
-    KnockbackResistance: 0.3
+    KnockbackResistance: 0.7
+    MaxCombatDistance: 35
     Collidable: true
     Silent: true
-    FollowRange: 20
+    FollowRange: 25
     DigOutOfGround: true
     Interactable: true
     MovementSpeed: 0.25
@@ -34,7 +37,12 @@ ottobas:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=ottobas_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    
+    ####### Sounds
     - effect:sound{s=mineinabyss:entity.ottobas.ambient;v=1;p=0.8} @self ~onAmbient
     - effect:sound{s=mineinabyss:entity.ottobas.death;v=1;p=0.8} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.ottobas.hurt;v=1;p=0.8} @self ~onDamaged
-    - skill{s=Changetarget} ~onTimer:160 <99%

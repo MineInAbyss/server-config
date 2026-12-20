@@ -52,86 +52,80 @@ shroombear_shroom_shear:
     - dropitem{i=geary mineinabyss:parasitic_watershrooms} @self
 
 shroombear_sheared_start1:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom1;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_start2:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom2;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_start3:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom3;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_start4:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom4;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_start5:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom5;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_start6:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
     - partvisibility{m=shroombear;p=shroom6;visible=false} @self
     - effect:particles{particle=block;m=redstone_block;a=10;hs=0.4;vs=0.1;s=0} @self
 
 shroombear_sheared_endshroombearshroomshear1:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom1;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 shroombear_sheared_endshroombearshroomshear2:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom2;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 shroombear_sheared_endshroombearshroomshear3:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom3;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 shroombear_sheared_endshroombearshroomshear4:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom4;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 shroombear_sheared_endshroombearshroomshear5:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom5;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 shroombear_sheared_endshroombearshroomshear6:
-  Cooldown: 10
+  Cooldown: 1
   Skills:
-    - delay 20
     - partvisibility{m=shroombear;p=shroom6;visible=true} @self
     - variableadd{var=caster.shrooms;amount=1} @self
 
 ####### Sound
 shroombearstep:
-  Cooldown: 0
+  Cooldown: 0.5
   Conditions:
     - onground{} true
   Skills:

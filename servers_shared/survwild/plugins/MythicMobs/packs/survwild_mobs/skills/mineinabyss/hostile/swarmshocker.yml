@@ -1,4 +1,14 @@
 # Misc #
+swarmhoarder_summon:
+  Cooldown: 9999999
+  Conditions:
+    - offgcd true
+    - targetwithin{d=30} true
+    - incombat true
+  Skills:
+    - gcd{ticks=99999}
+    - summon{type=swarmshocker;amount=2;radius=3} @self
+
 swarmshockerpropel:
   Cooldown: 0
   Conditions:
@@ -9,9 +19,8 @@ swarmshockerpropel:
     - propel{v=0.05;repeat=5;repeatInterval=1} @forward{f=1.0} ?inCombat{}
     - propel{v=0.01;repeat=5;repeatInterval=1;delay=5} @forward{f=1.0} ?inCombat{}
 
-# Attacks #
-
-swarmshockerShock:
+####### Combat
+swarmshocker_shock:
   Conditions:
     - targetwithin{d=8}
   Cooldown: 3
@@ -43,7 +52,7 @@ swarmshockerShock:
     - potion{t=WEAKNESS;l=1;force=true;p=false;d=<random.80to150>} @PIR{r=2}
 
 
-swarmshockerbigShock:
+swarmhoarder_shock:
   Conditions:
     - targetwithin{d=8}
   Cooldown: 3
@@ -77,13 +86,3 @@ swarmshockerbigShock:
     - delay 20
     - shieldbreak{duration=200} @PIR{r=1.5}
     - state{s=shock_attack;r=true} @self
-
-swarm_Summon:
-  Cooldown: 9999999
-  Conditions:
-    - offgcd true
-    - targetwithin{d=30} true
-    - incombat true
-  Skills:
-    - gcd{ticks=99999}
-    - summon{type=swarmshocker;amount=2;radius=3} @self

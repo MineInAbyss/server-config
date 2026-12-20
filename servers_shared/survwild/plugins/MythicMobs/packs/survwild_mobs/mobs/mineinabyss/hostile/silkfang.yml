@@ -1,12 +1,14 @@
 silkfang:
   Type: CAVE_SPIDER
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: '<#696112>Silkfang'
   Health: 22
-  Damage: 4
+  Damage: 0 # damage defined in Variables:
   Options:
     MovementSpeed: 0.36
-    MaxCombatDistance: 30
+    MaxCombatDistance: 35
     DigOutOfGround: true
     PreventOtherDrops: true
     Silent: true
@@ -36,13 +38,16 @@ silkfang:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    - skill{s=silkfangWeb;delay=<random.0to20>} @self ~onDamaged 0.65
-
-    - skill{s=sfSpiderWebShot} @Target ~onTimer:220
-    - state{mid=silkfang;s=attack;li=3;lo=3} @self ~onAttack
+    ####### Combat
+    - skill{s=silkfang_web;delay=<random.0to20>} @self ~onDamaged 0.65
+    - skill{s=silkfang_webshot} @Target ~onTimer:220
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=silkfang_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - state{mid=silkfang;s=hurt;li=3;lo=3} @self ~onDamaged
     - dismount ~onDamaged
-    - skill{s=Changetarget} ~onTimer:160 <99%
+
+    ####### Sounds
     - skill{s=silkfangAmbient;delay=<random.0to10>} @self ~onTimer:110 0.33
     - skill{s=silkfangHurt} @self ~onHurt
     - skill{s=silkfangDeath} @self ~onDeath

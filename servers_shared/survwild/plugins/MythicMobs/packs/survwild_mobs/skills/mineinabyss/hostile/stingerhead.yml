@@ -5,28 +5,25 @@ stingerhead_unstuck:
   Skills:
     - teleport{spreadh=5;spreadv=5} @self
 
-SH_Attack:
+stingerhead_attack:
   Cooldown: 1
   Conditions:
-    - offgcd true
+    - incombat orElseCast generic_attack_aura_remove
     - targetwithin{d=5} true
+    - offgcd true
   Skills:
     - gcd{ticks=40}
     - state{s=attack} @self
     #- effect:sound{s=;volume=0.65;pitch=1} @self
     - delay 5
-    - totem{md=2;c=1;oH=SH_Attack_DAMAGE;hnp=true;hp=true;hR=3;vR=3;i=1} @forward{f=5}
+    - totem{md=2;c=1;oH=stingerhead_attack_damage;hnp=true;hp=true;hR=3;vR=3;i=1} @forward{f=5}
 #will bleed once every 5 seconds for 5 seconds
-SH_Attack_DAMAGE:
+stingerhead_attack_damage:
   TargetConditions:
     - isblocking false
   Skills:
-    - damage{a=13;pkb=true;hnp=false;hp=true} @target
+    - damage{a=26;pkb=true;hnp=false;hp=true} @target
     - skill{s=Bleeding} @target
-SH_Hit:
-  Cooldown: 1
-  Skills: []
-  # - effect:sound{s=;volume=0.65;pitch=1.2} @self
 
 ## Stingerhead skills
 stingerhead_start_spawn:
@@ -47,11 +44,6 @@ stingerhead_finish_spawn:
 stingerhead_speed:
   Skills:
     - setspeed{type=walking;speed=0} @self
-
-stingerhead_death:
-  Skills: []
-  #- skill{s=stingerhead_detach_stinger1} @self 0.2
-  #- skill{s=stingerhead_detach_stinger2} @self 0.2
 
 stingerhead_clear_players:
   Conditions:
@@ -246,27 +238,6 @@ stingerhead_spin:
     - delay 20
     - setai{ai=true} @self
     - state{s=spin_attack;remove=true}
-
-
-Bleeding:
-  Cooldown: 2
-  Skills:
-    - effect:sound{s=entity.generic.hurt;v=1;p=1;} @target
-    - effect:particles{p=dripLava;vs=0.5;hs=0.5;a=10;s=0.25;y=0.5;repeat=5;repeatInterval=20} @target
-    - damage{a=1;repeat=4;repeatInterval=20;pkb=false;ia=true} @target
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 stingerburrow:
   Conditions:

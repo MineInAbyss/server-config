@@ -1,27 +1,21 @@
-vbATTACK:
-  Skills:
-    - CancelEvent
-    - skill{s=vbATTACKskill} @self
-vbATTACKskill:
+vinebinder_attack:
   Cooldown: 4
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=5} true
   Skills:
-    - state{s=attack;li=3;lo=2} @self
+    - state{mid=vinebinder;s=attack;li=3;lo=2} @self
+    - look{immediately=true;repeat=3;repeatInterval=5} @target
     - delay 10
-    - totem{ch=3;onStart=vinebinderATTACKDamage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
-    - effect:sound{s=entity.shulker.ambient;p=1.3} @Self
-    - delay 12
-    - effect:sound{s=entity.shulker.ambient;p=1.5} @Self
-    - totem{ch=3;onStart=vinebinderATTACKDamage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
-    - sound{s=entity.iron_golem.attack;sc=hostile;p=<random.float.0.5to0.1>;v=1.1} @self
+    - skill{s=vinebinder_attack_damage;repeat=6;repeatInterval=3}
 
-
-
-vinebinderATTACKDamage:
+vinebinder_attack_damage:
   Skills:
-    - damage{amount=5} @PIR{r=4}
-
-
-
+    - effect:sound{s=entity.shulker.ambient;p=1.5} @self
+    - sound{s=entity.iron_golem.attack;sc=hostile;p=<random.float.0.5to0.1>;v=1.1} @self
+    - damage{a=5} @LivingInCone{a=90;r=4}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=90;r=4}
+    
 vinebinderwave:
   Cooldown: 15
   Conditions:
@@ -46,7 +40,7 @@ vinebinderAmbient:
     - sound{s=entity.shulker.ambient;sc=hostile;p=<random.float.0.1to0.5>;v=1.5} @self
 
 
-vineblasterattack:
+vineblaster_attack:
   Cooldown: 4
   Conditions:
     - incombat true
@@ -75,7 +69,7 @@ vineblaster_impact:
     - potion{type=POISON;duration=50;level=2} @target
     - effect:particles{particle=falling_obsidian_tear;amount=2;hS=.25;vS=.5;y=.5;repeat=30;repeatInterval=2} @target
 
-vinepooferattack:
+vinepoofer_attack:
   Cooldown: 10
   Conditions:
     - incombat true

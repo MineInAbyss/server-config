@@ -1,16 +1,15 @@
 ####### Combat
 titanjaw_attack:
-  Cooldown: 0.5
+  Cooldown: 1.1
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=4} true
   Skills:
     - state{mid=titanjaw;s=attack} @self
-    - potion{type=SLOWNESS;d=20;level=1;ow=false} @self
-    - delay 4
-    - totem{ch=1;md=2;oH=titanjaw_attack_damage;hS=1;vS=1} @forward{f=1.5}
-
-titanjaw_attack_damage:
-  Cooldown: 0.5
-  Skills:
-    - damage{a=30} @targetedtarget
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 10
+    - damage{a=30} @LivingInCone{a=30;r=4}
 
 titanjaw_backup:
   Cooldown: 10

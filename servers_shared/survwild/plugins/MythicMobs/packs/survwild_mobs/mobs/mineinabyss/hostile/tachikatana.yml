@@ -1,9 +1,11 @@
 tachikatana:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: miniboss
+  Modules:
+    ThreatTable: true
   Display: "<#00FFFF>Tachikatana"
   Health: 220
-  Damage: 0
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -27,7 +29,6 @@ tachikatana:
   Equipment:
     - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:3} FEET
     - TORCH HAND
-
   Model:
     Id: tachikatana
     ViewRadius: 48
@@ -41,25 +42,22 @@ tachikatana:
     - geary mineinabyss:tachikatana_leg 1-4 1
     - geary mineinabyss:tachikatana_claw 1-2 1
     - geary mineinabyss:tachikatana_scale 2-5 1
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    # - bodyclamp{m=tachikatana;c=15} @self ~onSpawnOrLoad
-    #- bodyclamp{m=orbpiercer;c=15} @self ~onSpawnOrLoad
-    #    - skill{s=orbpiercer_speed} @self ~onSpawnOrLoad
-    #- sound{s=mineinabyss:entity.orbpiercer.hurt;v=1;sc=HOSTILE} @self ~onDamaged
-    #- sound{s=mineinabyss:entity.orbpiercer.death;v=1;sc=HOSTILE} @self ~onDeath
-    #- sound{s=mineinabyss:entity.orbpiercer.ambient;v=1;sc=HOSTILE} @self ~onTimer:400
+    ####### Misc
+    - dismount ~onDamaged
 
-    - skill{s=tachiATTACK} @self ~onAttack
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=tachikatana_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - skill{s=tachi_PROJ} @target ~onTimer:20
     - skill{s=tachishockwave} @target ~onTimer:20
-    - skill{s=tachiAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=tachiHurt} @self ~onHurt
-    #- skill{s=Changetarget} ~onTimer:160 <99%
-    - dismount ~onDamaged
     - propel{v=1;delay=1} @trigger ~onDamaged ?~distance{d=>10}
     - heal{amount=100} @self ~onKill
-    #- state{mid=tachikatana;s=swipe_attack;li=3;lo=3} @self ~onAttack
+    
+    ####### Sounds
+    - skill{s=tachiAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=tachiHurt} @self ~onHurt
 

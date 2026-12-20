@@ -1,8 +1,10 @@
 yomotsubi:
   Type: SPIDER
   SpawnCategory: uncommon
+  Modules:
+    ThreatTable: true
   Health: 40
-  Damage: 5
+  Damage: 0 # damage defined in Variables:
   Display: "<#9C0F2C>Yomotsubi"
   AIGoalSelectors:
     - clear
@@ -19,7 +21,7 @@ yomotsubi:
     Silent: true
     FollowRange: 28
     MovementSpeed: 0.2
-    MaxCombatDistance: 24
+    MaxCombatDistance: 35
     DigOutOfGround: true
     PreventSunburn: true
     PreventOtherDrops: true
@@ -35,25 +37,30 @@ yomotsubi:
   Drops:
     - geary mineinabyss:yomotsubi_wing 1-2 1
     - geary mineinabyss:yomotsubi_abdomen_raw 1-2 1
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    # - CancelEvent{sync=true} ~onAttack
-    # - skill{s=Damage_8} @self ~onAttack
+    ####### Misc
     - bodyclamp{m=yomotsubi;c=15} @self ~onSpawnOrLoad
-    - state{mid=yomotsubi;s=attack} @self ~onAttack
-    - skill{s=Changetarget} ~onTimer:160 <99%
+    
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=yomotsubi_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - skill{s=yomotsubi_airball} @target ~onTimer:20
-    - skill{s=yomoAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=yomoHurt} @self ~onHurt
-    - skill{s=yomoDeath} @self ~onDeath
+
+    ####### Sounds
+    - skill{s=yomotsubi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=yomotsubi_hurt} @self ~onHurt
+    - skill{s=yomotsubi_death} @self ~onDeath
 
 shiratsubi:
   Type: SPIDER
   SpawnCategory: uncommon
+  Modules:
+    ThreatTable: true
   Health: 45
-  Damage: 6
+  Damage: 0 # damage defined in Variables:
   Display: "<#9C0F2C>Shiratsubi"
   AIGoalSelectors:
     - clear
@@ -70,7 +77,7 @@ shiratsubi:
     Silent: true
     FollowRange: 28
     MovementSpeed: 0.2
-    MaxCombatDistance: 24
+    MaxCombatDistance: 35
     DigOutOfGround: true
     PreventSunburn: true
     PreventOtherDrops: true
@@ -89,12 +96,16 @@ shiratsubi:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    # - CancelEvent{sync=true} ~onAttack
-    # - skill{s=Damage_8} @self ~onAttack
+    ####### Misc
     - bodyclamp{m=shiratsubi;c=15} @self ~onSpawnOrLoad
-    - state{mid=shiratsubi;s=attack} @self ~onAttack
-    - skill{s=Changetarget} ~onTimer:160 <99%
+    
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=shiratsubi_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - skill{s=shiratsubi_airball} @target ~onTimer:20
-    - skill{s=yomoAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
-    - skill{s=yomoHurt} @self ~onHurt
-    - skill{s=yomoDeath} @self ~onDeath
+
+    ####### Sounds
+    - skill{s=yomotsubi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
+    - skill{s=yomotsubi_hurt} @self ~onHurt
+    - skill{s=yomotsubi_death} @self ~onDeath

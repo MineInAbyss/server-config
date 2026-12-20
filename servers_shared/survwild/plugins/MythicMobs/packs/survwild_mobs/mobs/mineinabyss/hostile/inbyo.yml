@@ -1,11 +1,11 @@
 inbyo:
   Type: VINDICATOR #will likely have to go back to using spiders, mc doesnt allow other mobs to climb........
   SpawnCategory: hostile
-  Display: "<#c3cb6e>Inbyo"
-  Health: 30
   Modules:
     ThreatTable: true
-  Damage: 0
+  Display: "<#c3cb6e>Inbyo"
+  Health: 30
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -18,10 +18,11 @@ inbyo:
     - players
     - attacker
   Options:
-    KnockbackResistance: 0.12
+    KnockbackResistance: 0.15
     Collidable: true
     Silent: true
     FollowRange: 40
+    MaxCombatDistance: 35
     Interactable: true
     MovementSpeed: 0.25
     PreventSunburn: true
@@ -39,18 +40,21 @@ inbyo:
   Drops:
     - geary mineinabyss:inbyo_meat_raw 1-2 1
     - geary mineinabyss:inbyo_fur 3-6 1
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
+    ####### Combat
     - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=inbyo_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - skill{s=inbyo_attack} ~onAttack ?targetwithin{d=2}
-    - skill{s=inbyo_throw} ~onTimer:50 ?!targetwithin{d=4}
-    #- effect:sound{s=mineinabyss:entity.inbyo.ambient;sc=hostile;v=0.67;p=0.8} @self ~onTimer:170 0.35 #terrible ambient sound
+    - setai{ai=true} @self ~onDamaged ?lastdamagecause{c=ENTITY_ATTACK}
+    - setai{ai=true} @self ~onDropCombat
+    - aura{auraName=inbyothrow;onTick=inbyo_throw_tick;duration=999999999;i=65;c=1;maxStacks=1;cotd=false;cod=true;rd=true;mergeAll=true;delay=<random.0to8>} @self
+    - auraremove{n=inbyothrow} @self ~onDamaged ?lastdamagecause{c=ENTITY_ATTACK}
+    - auraremove{n=inbyothrow} @self ~onDropCombat
+
+    ####### Sounds
+     #- effect:sound{s=mineinabyss:entity.inbyo.ambient;sc=hostile;v=0.67;p=0.8} @self ~onTimer:170 0.35 #terrible ambient sound
     - effect:sound{s=mineinabyss:entity.inbyo.death;sc=hostile;v=3;p=0.8} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.inbyo.hurt;sc=hostile;v=3;p=0.8} @self ~onDamaged
-    - skill{s=Changetarget} ~onTimer:200 <99%
-    - auraremove{n=inbyothrow} @self ~onDropCombat
-    - setai{ai=true} @self ~onDropCombat
-    - auraremove{n=inbyothrow} @self ~onDamaged ?lastdamagecause{c=ENTITY_ATTACK}
-    - setai{ai=true} @self ~onDamaged ?lastdamagecause{c=ENTITY_ATTACK}

@@ -1,9 +1,11 @@
 stingerhead:
   Type: SPIDER
   SpawnCategory: miniboss
+  Modules:
+    ThreatTable: true
   Display: "<#9C0F2C>Stingerhead"
   Health: 260
-  Damage: 13
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - spiderattack
@@ -16,7 +18,6 @@ stingerhead:
   Options:
     KnockbackResistance: 1
     Collidable: false
-
     Silent: true
     FollowRange: 48
     MovementSpeed: 0.37
@@ -34,29 +35,24 @@ stingerhead:
     Drive: false
     DamageTint: true
     Scale: 1.2
-
   Drops:
     - geary mineinabyss:stingerhead_scale 1-2 1
     - geary mineinabyss:stingerhead_flesh 1-2 1
     - geary mineinabyss:stingerhead_eye 1-2 0.4
-
-
-
-
   DamageModifiers:
     - PROJECTILE 0.10
     - SUFFOCATION 0.01
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    # - skill{s=burrow_out} @self ~onSpawnOrLoad
-    # - skill{s=burrow_in} @self ~onDespawn
-    - skill{s=Changetarget} ~onTimer:160 <99%
-    - skill{s=SH_Attack;sync=true} @self ~onAttack
-    - heal{amount=150} @self ~onkill
-    - skill{s=SH_Hit} ~onDamaged
+    ####### Misc
     - dismount ~onDamaged
-    - skill{s=stingerhead_death} @self ~onDeath
+
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=stingerhead_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    - heal{amount=150} @self ~onkill
     - skill{s=stingerhead_venom} @target ~onTimer:45
     - propel{v=2;delay=1} @trigger ~onDamaged ?~distance{d=>20}
     - skill{s=stingerburrow} @Self ~onDamaged 0.1

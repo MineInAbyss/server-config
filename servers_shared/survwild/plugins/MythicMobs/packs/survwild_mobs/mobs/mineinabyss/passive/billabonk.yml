@@ -38,7 +38,7 @@ billabonk:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    - skill{s=breathe} @self ~onSpawnOrLoad
+    - skill{s=generic_breathe} @self ~onSpawnOrLoad
 
     ####### Sounds
     - effect:sound{s=mineinabyss:entity.billabonk.death;v=2;p=0.2} @self ~onDeath

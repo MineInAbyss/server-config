@@ -21,6 +21,7 @@ horncrier_dash:
     - state{s=charge_run;remove=true} @self
     - skill{s=horncrier_dashmiss} @self
     - setspeed{speed=1;type=walking} @self
+    - setstance{stance=normal} @self
 
 horncrier_dashhit:
   Cooldown: 3
@@ -39,6 +40,7 @@ horncrier_dashmiss:
   Conditions:
     - stance{s=dashhit} false
   Skills:
+    - setstance{stance=dashmiss;delay=2} @self
     - stun{d=100;f=true} @self
     - state{s=charge_miss;li=0;lo=0} @self
     - delay 40
@@ -46,48 +48,36 @@ horncrier_dashmiss:
     - setstance{stance=normal} @self
 
 horncrier_attack:
-  Cooldown: 2
+  Cooldown: 1.1
   Conditions:
-    - offgcd true
+    - incombat orElseCast generic_attack_aura_remove
+    - stance{s=normal} true
     - targetwithin{d=5} true
   Skills:
-    - CancelEvent
-    - gcd{ticks=20}
-    - state{s=horn_swipe} @self
-    - delay 20
-    - totem{md=2;c=1;oH=horncrier_attack_damage;hp=true;hnp=false;hR=2;vR=2;i=1} @forward{f=1.5}
-
-horncrier_attack_damage:
-  Cooldown: 1.5
-  Skills:
-    - damage{a=10;pkb=true;hp=true} @target
-    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @target
-    - throw{v=5;vy=2} @target
+    - state{mid=horncrier;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 14
+    - damage{a=30} @LivingInCone{a=30;r=4}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=2}
+    - throw{v=5.5;vy=2.5} @LivingInCone{a=30;r=4}
 
 woodcrier_attack:
-  Cooldown: 2
+  Cooldown: 1.1
   Conditions:
-    - offgcd true
+    - incombat orElseCast generic_attack_aura_remove
+    - stance{s=normal} true
     - targetwithin{d=5} true
   Skills:
-    - CancelEvent
-    - gcd{ticks=20}
-    - setAI{ai=false} @self
-    - state{s=horn_swipe} @self
-    - delay 20
-    - totem{md=2;c=1;oH=woodcrier_attack_damage;hp=true;hnp=false;hR=2;vR=2;i=1} @forward{f=1.5}
-    - setAI{ai=true} @self
-woodcrier_attack_damage:
-  Cooldown: 1.5
-  Skills:
-    - damage{a=4;pkb=true;hp=true} @target
-    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @target
-    - throw{v=4;vy=2} @target
+    - state{mid=horncrier;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 14
+    - damage{a=5} @LivingInCone{a=30;r=4}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=2}
+    - throw{v=4;vy=2} @LivingInCone{a=30;r=4}
 
-#hc_backup:
-#  Skills: []
-  # - rally{types=hisoishi;radius=30;ot=false} @Trigger
-
+####### Sounds
 horncrier_ambient:
   Cooldown: 0.3
   Skills:
@@ -100,6 +90,7 @@ horncrier_ambient:
     - effect:sound{s=entity.breeze.idle_air;volume=0.5;pitch=0.3} @self
     - effect:sound{s=entity.breeze.idle_ground;volume=0.2;pitch=0.3} @self
     - effect:sound{s=entity.horse.breathe;v=1;p=0.8} @Self @self
+
 horncrier_hurt:
   Cooldown: 0.3
   Skills:

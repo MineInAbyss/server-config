@@ -1,0 +1,13 @@
+####### Combat
+ottobas_attack:
+  Cooldown: 0.5
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=5} true
+  Skills:
+    - state{mid=ottobas;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 5
+    - damage{a=10} @LivingInCone{a=30;r=4}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=2}

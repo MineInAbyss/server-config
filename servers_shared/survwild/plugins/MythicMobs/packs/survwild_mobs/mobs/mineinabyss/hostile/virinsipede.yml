@@ -1,6 +1,8 @@
 virinsipede:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: uncommon
+  Modules:
+    ThreatTable: true
   Display: "<#C42D2D>Virinsipede"
   Health: 150
   Damage: 10
@@ -9,7 +11,7 @@ virinsipede:
     - meleeattack
     - randomstroll
     - float
-    - randomlookaround
+    - lookatplayers
   AITargetSelectors:
     - clear
     - players
@@ -18,7 +20,7 @@ virinsipede:
     Collidable: true
     DigOutOfGround: true
     FollowRange: 32
-    MaxCombatDistance: 128
+    MaxCombatDistance: 35
     LockPitch: true
     Interactable: true
     MovementSpeed: 0.3
@@ -35,14 +37,17 @@ virinsipede:
   Drops:
     - geary mineinabyss:virinsipede_segments 4-10 1
     - geary mineinabyss:virinsipede_antlers 1-2 1
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    - skill{s=virinburrow} @Self ~onTimer:60
-    - state{mid=virinsipede;s=attack} @self ~onAttack
-    - skill{s=Changetarget} ~onTimer:160 <99%
-    - skill{s=virinAmbient;delay=<random.0to8>} @self ~onTimer:95 0.33
-    - skill{s=virinHurt} @self ~onHurt
-    - skill{s=virinDeath} @self ~onDeath
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=virinsipede_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    - skill{s=virinsipede_burrow} @Self ~onTimer:60
+
+    ####### Sounds
+    - skill{s=virinsipede_ambient;delay=<random.0to8>} @self ~onTimer:95 0.33
+    - skill{s=virinsipede_hurt} @self ~onHurt
+    - skill{s=virinsipede_death} @self ~onDeath
 

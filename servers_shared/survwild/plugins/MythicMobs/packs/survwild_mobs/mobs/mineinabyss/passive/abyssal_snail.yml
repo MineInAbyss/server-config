@@ -32,7 +32,7 @@ abyssal_snail:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    - skill{s=breathe} @self ~onSpawnOrLoad
+    - skill{s=generic_breathe} @self ~onSpawnOrLoad
     #- skill{s=generic_shell_damaged;stacks=2;mob=abyssal_snail} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
 
     ####### Sounds

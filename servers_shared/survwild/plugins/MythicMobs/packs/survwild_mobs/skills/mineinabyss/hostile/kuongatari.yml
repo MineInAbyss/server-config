@@ -77,3 +77,17 @@ kuongatari_summon:
   Skills:
     - gcd{ticks=20}
     - summon{type=kuongatari_summon;amount=1;radius=3} @self
+
+kuongatari_attack:
+  Cooldown: 1.1
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=2} true
+  Skills:
+    - state{mid=kuongatari;s=attack} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 5
+    - damage{a=7} @LivingInCone{a=20;r=2}
+    - shieldbreak{duration=100} @LivingInCone{a=20;r=2} 0.35
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=20;r=2}
+    

@@ -1,0 +1,18 @@
+####### Combat
+mantoyer_attack:
+  Cooldown: 1.1
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=5} true
+  Skills:
+    - state{mid=mantoyer;s=attack} @self
+    - look{immediately=true;repeat=3;repeatInterval=1} @target
+    - delay 3
+    - damage{a=2} @LivingInCone{a=30;r=3}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=3}
+    - delay 2
+    - damage{a=2} @LivingInCone{a=30;r=3}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=3}
+    - delay 4
+    - damage{a=2} @LivingInCone{a=30;r=3}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=3}

@@ -1,9 +1,11 @@
 chikyuoebi:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#649984>Chikyuoebi"
   Health: 85
-  Damage: 9
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -17,7 +19,7 @@ chikyuoebi:
     Collidable: true
     DigOutOfGround: true
     FollowRange: 32
-    MaxCombatDistance: 128
+    MaxCombatDistance: 35
     LockPitch: true
     Interactable: true
     MovementSpeed: 0.3
@@ -25,6 +27,8 @@ chikyuoebi:
     PreventSunburn: true
     PreventOtherDrops: true
     PreventJockeyMounts: true
+  Equipment:
+    - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:3} FEET
   Model:
     Id: chikyuoebi
     ViewRadius: 48
@@ -36,21 +40,24 @@ chikyuoebi:
     - geary mineinabyss:chikyuoebi_raw 1-2 1
     - SOUL_SAND 2-4 0.6
     - DIAMOND 1 0.05
-
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    # - CancelEvent{sync=true} ~onAttack
+    ####### Misc
     - bodyclamp{m=chikyuoebi;c=15} @self ~onSpawnOrLoad
-    - DefaultState{m=chikyuoebi;t=idle;s=idle} @self ~onEnterCombat
-    - skill{s=chikdig} @self ~onDropCombat
-    - skill{s=chikredig} @self  ~onTimer:20
-    - skill{s=chikdig} @self ~onSpawnOrLoad
-    - skill{s=Changetarget} ~onTimer:160 <99%
-    - skill{s=ch_Attack} @self ~onattack
-    - skill{s=digattack} @self ~onTimer:10
-    - skill{s=digattackfail} @self ~ondamaged
+    - skill{s=chikyuoebi_dig} @self ~onDropCombat
+    - skill{s=chikyuoebi_redig} @self  ~onTimer:20
+    - skill{s=chikyuoebi_dig} @self ~onSpawnOrLoad
 
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=chikyuoebi_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    - defaultstate{m=chikyuoebi;t=idle;s=idle} @self ~onEnterCombat
+    - skill{s=chikyuoebi_dig_attack} @self ~onTimer:10
+    - skill{s=chikyuoebi_dig_attack_fail} @self ~onDamaged
+
+    ####### Sounds
     # - skill{s=hc_backup} @self ~ondamaged
     # - skill{s=hcAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
     - skill{s=hcHurt} @self ~onHurt

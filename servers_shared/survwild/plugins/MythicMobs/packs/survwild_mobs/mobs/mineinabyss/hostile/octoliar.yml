@@ -1,6 +1,8 @@
 octoliar:
   Type: SPIDER
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#ADD8E6>Octoliar"
   Modules:
     ThreatTable: true
@@ -15,7 +17,7 @@ octoliar:
     - clear
     - players
   Health: 80 # change this
-  Damage: 0 # keep this 0
+  Damage: 0 # damage defined in Variables:
   Options:
     Silent: true
     PreventOtherDrops: true
@@ -42,14 +44,15 @@ octoliar:
     - potion{t=JUMP;l=1;force=true;p=true;d=12} @self ~onTimer:10
     - look{} @target ~onTimer:20
     ####### Stances/AI/Abilities
-    - skill{s=octoliarBite} @self ~onAttack # meleeattack
-    - skill{s=octoliarWeb;delay=<random.0to20>} @self ~onTimer:120 0.65
-    - skill{s=octoliarSpit;delay=<random.0to20>} @self ~onTimer:35 0.55
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=octoliar_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    - skill{s=octoliar_web;delay=<random.0to20>} @self ~onTimer:120 0.65
+    - skill{s=octoliar_spit;delay=<random.0to20>} @self ~onTimer:35 0.55
     ########### FX
-    - skill{s=Changetarget} ~onTimer:160 <99%
-    - skill{s=octoliarAmbient;delay=<random.0to10>} @self ~onTimer:110 0.33
-    - skill{s=octoliarHurt} @self ~onHurt
-    - skill{s=octoliarDeath} @self ~onDeath
-    - skill{s=bloodEffectoctoliar} @self ~onHurt 0.65 >50%
-    - skill{s=bloodEffectoctoliar} @self ~onHurt 0.9 =50%
-    - skill{s=bloodEffectoctoliar} @self ~onHurt 0.85 <50%
+    - skill{s=octoliar_ambient;delay=<random.0to10>} @self ~onTimer:110 0.33
+    - skill{s=octoliar_hurt} @self ~onHurt
+    - skill{s=octoliar_death} @self ~onDeath
+    - skill{s=octoliar_blood_effect} @self ~onHurt 0.65 >50%
+    - skill{s=octoliar_blood_effect} @self ~onHurt 0.9 =50%
+    - skill{s=octoliar_blood_effect} @self ~onHurt 0.85 <50%

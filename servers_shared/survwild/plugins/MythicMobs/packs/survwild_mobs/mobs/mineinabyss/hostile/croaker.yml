@@ -1,9 +1,11 @@
 croaker_yellow:
-  Type: RAVAGER
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#D8D8D8>Croaker"
   Health: 90
-  Damage: 10
+  Damage: 0 # damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -23,6 +25,8 @@ croaker_yellow:
     Interactable: true
     MovementSpeed: 0.3
     PreventOtherDrops: true
+  Equipment:
+    - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:3} FEET
   Model:
     Id: croaker_yellow
     ViewRadius: 48
@@ -32,13 +36,20 @@ croaker_yellow:
     - GRASS_BLOCK 1-1 1
   Geary:
     mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=croaker_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
 
 croaker_blue:
-  Type: RAVAGER
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#D8D8D8>Croaker"
   Health: 90
-  Damage: 10
+  Damage: 0 #damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -67,13 +78,20 @@ croaker_blue:
     - GRASS_BLOCK 1-1 1
   Geary:
     mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=croaker_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
 
 croaker_green:
-  Type: RAVAGER
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#D8D8D8>Croaker"
   Health: 90
-  Damage: 10
+  Damage: 0 #damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -102,3 +120,8 @@ croaker_green:
     - GRASS_BLOCK 1-1 1
   Geary:
     mineinabyss:show_health_bar: default
+  Skills:
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=croaker_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat

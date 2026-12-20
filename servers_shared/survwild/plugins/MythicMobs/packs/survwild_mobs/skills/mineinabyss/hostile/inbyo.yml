@@ -1,7 +1,10 @@
+####### Combat
 inbyo_attack:
-  Cooldown: 1
+  Cooldown: 2
   Conditions:
-    - incombat true
+    - incombat orElseCast generic_attack_aura_remove
+    - stance{s=poopthrow} false
+    - targetwithin{d=3} true
   Skills:
     - setspeed{speed=0.05;type=walking} @self
     - state{s=walk;remove=true} @self
@@ -10,9 +13,9 @@ inbyo_attack:
     - state{s=attack;sync=true} @self
     - look{headOnly=false;immediately=false;repeat=4;repeatinterval=1} @targetlocation
     - delay 6
-    - totem{ch=1;md=2;oH=inbyo_attack_damage;hS=2;vS=1} @forward{f=1}
+    - skill{s=inbyo_attack_damage} @LivingInCone{a=35;r=1.5}
     - delay 10
-    - totem{ch=1;md=2;oH=inbyo_attack_damage;hS=2;vS=1} @forward{f=1.5}
+    - skill{s=inbyo_attack_damage} @LivingInCone{a=45;r=2}
     - delay 10
     - setspeed{speed=1;type=walking} @self
     - state{s=walk;remove=false} @self
@@ -37,6 +40,10 @@ inbyo_throw:
 
 inbyo_throw_tick:
   Cooldown: 1
+  Conditions:
+    - incombat true
+    - targetwithin{d=4} false
+    - targetwithin{d=11} true
   Skills:
     - skill{s=inbyo_throw_tick_}
 inbyo_throw_tick_:
@@ -52,12 +59,14 @@ inbyo_poop:
   Conditions:
   Skills:
     - state{s=poopthrow} @self
+    - setstance{s=poopthrow} @self
     #- stun{d=40;ai=false} @self
     - setai{ai=false} @self
     - look{headOnly=false;immediately=true;repeat=5;repeatInterval=5} @targetlocation
     - effect:sound{s=entity.piglin.jealous;sc=hostile;v=1.5;p=1.4;delay=11} @self
     - delay 20
     - projectile{bulletType=ITEM;material=brown_dye;onTick=inbyo_poop_tick;onHit=inbyo_poop_impact;v=25;g=0.65;i=1;hnp=false;a=1;syo=1.5;vO=0.639;hn=10} @forward{f=1000}
+    - setstance{s=normal} @self
 
 inbyo_poop_tick:
   Skills:

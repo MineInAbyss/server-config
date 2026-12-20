@@ -3,8 +3,8 @@ titanjaw:
   SpawnCategory: passive
   Modules:
     ThreatTable: true
-  Health: 60 # change this
-  Damage: 0 #damage specified in skills
+  Health: 60
+  Damage: 0 #damage defined in Variables:
   Display: "<#3C3B4A>Titanjaw"
   Options:
     PreventSunburn: true
@@ -38,7 +38,8 @@ titanjaw:
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
-    - skill{s=titanjaw_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+    - aura{auraName=basicattack;onTick=titanjaw_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
     - skill{s=titanjaw_backup} @self ~onDamaged ?incombat
 
     ####### Sounds

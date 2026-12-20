@@ -37,22 +37,20 @@ DtachiATTACKDamage:
     - delay 2
     # - recoil{r=15;pitch=0.1} @target
 
-
-tachiATTACK:
-  Skills:
-    - CancelEvent
-    - skill{s=tachiATTACKskill} @self
-tachiATTACKskill:
+tachikatana_attack:
   Cooldown: 3
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=5} true
   Skills:
     - state{s=swipe_attack;li=3;lo=2} @self
     - delay 20
-    - totem{ch=3;onStart=tachiATTACKDamage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
+    - totem{ch=3;onStart=tachikatana_attack_damage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
     - sound{s=entity.iron_golem.attack;sc=hostile;p=<random.float.0.5to0.1>;v=1.1} @self
     - delay 15
-    - totem{ch=3;onStart=tachiATTACKDamage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
+    - totem{ch=3;onStart=tachikatana_attack_damage;hnp=true;hp=true;hR=3;vR=4;i=1} @forward{f=4}
     - sound{s=entity.iron_golem.attack;sc=hostile;p=<random.float.0.5to0.1>;v=1.1} @self
-tachiATTACKDamage:
+tachikatana_attack_damage:
   Skills:
     - shieldbreak{duration=50} @target
     - delay 1

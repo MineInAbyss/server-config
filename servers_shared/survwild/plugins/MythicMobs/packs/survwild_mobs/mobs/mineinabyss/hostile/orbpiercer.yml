@@ -1,6 +1,8 @@
 orbpiercer:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: miniboss
+  Modules:
+    ThreatTable: true
   Display: "<#C74040>Orb Piercer"
   Health: 180
   Damage: 8
@@ -31,8 +33,6 @@ orbpiercer:
   Drops:
     - geary mineinabyss:orb_piercer_face_fragments 1-1 1
     - geary mineinabyss:orb_piercer_spike 2-6 1
-
-
   Model:
     Id: orbpiercer
     ViewRadius: 64
@@ -46,23 +46,29 @@ orbpiercer:
   Geary:
     mineinabyss:show_health_bar: default
   Skills:
-    - skill{s=Changetarget} ~onTimer:160 <99%
+    ####### Misc
     - bodyclamp{m=orbpiercer;c=15} @self ~onSpawnOrLoad
     #    - skill{s=orbpiercer_speed} @self ~onSpawnOrLoad
+    - dismount ~onDamaged
+
+    ####### Combat
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=orbpiercer_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
+    - propel{v=1;delay=1} @trigger ~onDamaged ?~distance{d=>10}
+    - state{mid=orbpiercer;s=attack;li=3;lo=3} @self ~onAttack
+    - skill{s=orbpiercer_spear_2} @target ~onTimer:20 <50%
+    - skill{s=orbpiercer_spear} @target ~onTimer:20 >50%
+    - skill{s=orbpiercer_impale} @target ~onTimer:20
+    - skill{s=orbpiercer_spike_eject} @target ~onDamaged <60%
+    - skill{s=orbpiercer_shout} @target ~oncombat
+    - skill{s=orbpiercer_shout} @target ~onDamaged 0.1
+
+    ####### Sounds
     #- sound{s=mineinabyss:entity.orbpiercer.hurt;v=1;sc=HOSTILE} @self ~onDamaged
     - sound{s=mineinabyss:entity.orbpiercer.death;v=1;sc=HOSTILE} @self ~onDeath
     - sound{s=mineinabyss:entity.orbpiercer.ambient;v=1;sc=HOSTILE} @self ~onTimer:400
-    - skill{s=orbyATTACK} @self ~onAttack
-    #- skill{s=Changetarget} ~onTimer:160 <99%
-    - dismount ~onDamaged
-    - propel{v=1;delay=1} @trigger ~onDamaged ?~distance{d=>10}
-    - state{mid=orbpiercer;s=attack;li=3;lo=3} @self ~onAttack
-    - skill{s=orbyspear2} @target ~onTimer:20 <50%
-    - skill{s=orbyspear} @target ~onTimer:20 >50%
-    - skill{s=orby_impale} @target ~onTimer:20
-    - skill{s=orby_shout} @target ~oncombat
-    - skill{s=orby_shout} @target ~onDamaged 0.1
-    - skill{s=orby_spike_eject} @target ~onDamaged <60%
+
 orbpiercer_projectile:
   Type: CAT
   Display: meteor

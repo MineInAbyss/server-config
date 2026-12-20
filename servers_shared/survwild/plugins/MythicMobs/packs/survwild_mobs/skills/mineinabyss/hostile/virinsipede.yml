@@ -1,4 +1,19 @@
-virinburrow:
+####### Combat
+virinsipede_attack:
+  Cooldown: 1.1
+  Conditions:
+    - incombat orElseCast generic_attack_aura_remove
+    - targetwithin{d=7} true
+    - stance{s=dig_attack} false
+  Skills:
+    - state{mid=virinsipede;s=attack} @self
+    - potion{type=SLOWNESS;d=20;level=5;ow=false} @self
+    - look{immediately=true;repeat=3;repeatInterval=5} @target
+    - delay 14
+    - damage{a=10} @LivingInCone{a=30;r=6}
+    - effect:particles{particle=block_crack;m=redstone_block;amount=45;hS=.25;vS=1;speed=.01} @LivingInCone{a=30;r=6}
+
+virinsipede_burrow:
   Conditions:
     - offgcd true
     - targetinlineofsight
@@ -6,6 +21,7 @@ virinburrow:
   Cooldown: 30
   Skills:
     - setai{ai=false} @self
+    - stance{s=dig_attack} @self
     - state{s=dig_in} @self
     - particles{p=blockcrack;amount=15;hS=1;vS=2;material=DIRT;repeat=10;repeati=2} @self
     - particles{p=blockcrack;amount=15;hS=1;vS=2;material=STONE;repeat=10;repeati=2} @self
@@ -68,7 +84,7 @@ virinburrow:
     - partvisibility{m=virinsipede;v=false;p=right_antenna} @self
     - partvisibility{m=virinsipede;v=false;p=face} @self
     - teleport{spreadh=0;spreadv=0} @targetlocation
-    - skill{s=viricircle;repeat=10;repeati=4} @self
+    - skill{s=virinsipede_circle;repeat=10;repeati=4} @self
     - sound{s=minecraft:entity.iron_golem.repair;p=0.1} @PIR{r=30}
     - delay 5
     - sound{s=minecraft:entity.iron_golem.repair;p=0.3} @PIR{r=30}
@@ -133,10 +149,11 @@ virinburrow:
     - partvisibility{m=virinsipede;v=true;p=left_antenna} @self
     - partvisibility{m=virinsipede;v=true;p=right_antenna} @self
     - partvisibility{m=virinsipede;v=true;p=face} @self
-    - skill{s=virishock1} @Self
+    - skill{s=virinsipede_shock} @Self
     - delay 20
     - setAI{ai=true} @self
-viricircle:
+    - stance{s=idle} @self
+virinsipede_circle:
   Skills:
     - effect:particlering{p=reddust;color=#2ce8f5;a=2;y=0.2;r=9;points=50} @self
     - particles{p=blockcrack;amount=11;hS=1.5;vS=1;material=DIRT} @self
@@ -144,7 +161,7 @@ viricircle:
     - particles{p=blockcrack;amount=11;hS=1.5;vS=1;material=SAND} @self
 
 
-virishock1:
+virinsipede_shock:
   Skills:
     - throw{velocity=20;velocityY=5} @PlayersInRadius{r=7}
     - damage{amount=30;ignoreArmor=false;pi=true} @PlayersInRadius{r=7}
@@ -159,10 +176,10 @@ virishock1:
     - particles{p=blockcrack;amount=100;hS=3;vS=3;material=DIRT} @Self
     - particles{p=explosion_emitter;amount=10;hS=2;vS=2} @Self
     - particles{p=blockdust;amount=50;material=SAND;hS=3;vS=3} @Self
-
     - sound{s=entity.warden.sonic_boom;sc=hostile;p=<random.float.0.5to1.0>;v=1.5} @PIR{r=30}
 
-virinAmbient:
+####### Sounds
+virinsipede_ambient:
   Cooldown: 1
   Skills:
     - sound{s=entity.spider.ambient;sc=hostile;p=<random.float.1.2to1.4>;v=<random.float.0.8to1.0>} @self
@@ -170,7 +187,7 @@ virinAmbient:
     - sound{s=block.gravel.step;sc=hostile;p=0.7;v=0.5} @self
     - sound{s=block.bone_block.place;sc=hostile;p=0.8;v=0.7} @self
 
-virinHurt:
+virinsipede_hurt:
   Cooldown: 1
   Skills:
     - sound{s=entity.spider.hurt;sc=hostile;p=<random.float.0.9to1.1>;v=<random.float.1.0to1.2>} @self
@@ -178,7 +195,7 @@ virinHurt:
     - sound{s=block.soul_sand.step;sc=hostile;p=0.8;v=0.8} @self
     - sound{s=block.slime.place;sc=hostile;p=0.9;v=1.0} @self
 
-virinDeath:
+virinsipede_death:
   Cooldown: 1
   Skills:
     - sound{s=entity.spider.death;sc=hostile;p=<random.float.1.1to1.3>;v=1.2} @self

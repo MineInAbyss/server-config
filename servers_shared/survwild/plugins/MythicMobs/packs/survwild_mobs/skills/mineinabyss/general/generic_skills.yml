@@ -1,3 +1,29 @@
-breathe:
+generic_breathe:
   Skills:
     - potion{type=WATER_BREATHING;duration=9999999;level=1;p=false} @self
+
+generic_attack_aura_remove:
+  Skills:
+    - auraremove{aura=basicattack} @self
+
+Bleeding:
+  Cooldown: 2
+  Skills:
+    - effect:sound{s=entity.generic.hurt;v=1;p=1;} @target
+    - effect:particles{p=dripLava;vs=0.5;hs=0.5;a=10;s=0.25;y=0.5;repeat=5;repeatInterval=20} @target
+    - damage{a=1;repeat=4;repeatInterval=20;pkb=false;ia=true} @target
+
+Changetarget:
+  Cooldown: 0
+  Skills:
+    - runaitargetselector{target=clear}
+    - runaitargetselector{target=players}
+
+Cancelattack:
+  Skills:
+    - CancelEvent
+
+meteorONSPAWN:
+  Skills:
+    - delay 1
+    - potion{type=INVISIBILITY;duration=480;level=1;p=false} @self

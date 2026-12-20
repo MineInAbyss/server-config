@@ -1,9 +1,11 @@
 woodcrier:
-  Type: ZOMBIE
+  Type: VINDICATOR
   SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#9A1CAD>Woodcrier"
   Health: 30
-  Damage: 0
+  Damage: 0 #damage defined in Variables
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -14,11 +16,11 @@ woodcrier:
     - clear
     - players
   Options:
-    KnockbackResistance: 0.1
+    KnockbackResistance: 0.2
     Collidable: true
     DigOutOfGround: true
     FollowRange: 32
-    MaxCombatDistance: 128
+    MaxCombatDistance: 35
     LockPitch: true
     Silent: true
     Interactable: true
@@ -43,15 +45,15 @@ woodcrier:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    # - CancelEvent{sync=true} ~onAttack
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onSpawnOrLoad
     - DefaultState{m=horncrier_easy;t=walk;s=walk} @self ~onEnterCombat
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onDropCombat
 
     ####### Combat
-    - skill{s=Changetarget} ~onTimer:160 <99%
     # - skill{s=hc_dash} @target ~onTimer:20
-    - skill{s=woodcrier_attack} @self ~onAttack
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=woodcrier_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
 
     ####### Shear interactions
     - skill{s=generic_shear_mob;shear_drop=brown_wool;shear_amount=<random.2to4>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
@@ -64,24 +66,14 @@ woodcrier:
     - skill{s=horncrier_hurt} @self ~onHurt
     #    - skill{s=hcDeath} @self ~onDeath
 
-
-
-
-
-
-
-
-
-
-
-
-
 horncrier:
-  Type: ZOMBIE
+  Type: VINDICATOR
+  SpawnCategory: hostile
+  Modules:
+    ThreatTable: true
   Display: "<#9A1CAD>Horncrier"
   Health: 60
-  Damage: 0
-  SpawnCategory: hostile
+  Damage: 0 #damage defined in Variables:
   AIGoalSelectors:
     - clear
     - meleeattack
@@ -92,11 +84,11 @@ horncrier:
     - clear
     - players
   Options:
-    KnockbackResistance: 1
+    KnockbackResistance: 0.5
     Collidable: true
     DigOutOfGround: true
     FollowRange: 32
-    MaxCombatDistance: 128
+    MaxCombatDistance: 35
     LockPitch: true
     Interactable: true
     MovementSpeed: 0.38
@@ -127,15 +119,15 @@ horncrier:
     mineinabyss:show_health_bar: default
   Skills:
     ####### Misc
-    # - CancelEvent{sync=true} ~onAttack
     - DefaultState{m=horncrier;t=walk;s=not_in_combat} @self ~onSpawnOrLoad
     - DefaultState{m=horncrier;t=walk;s=walk} @self ~onEnterCombat
     - DefaultState{m=horncrier;t=walk;s=not_in_combat} @self ~onDropCombat
     
     ####### Combat
-    - skill{s=Changetarget} ~onTimer:160 <99%
     - skill{s=horncrier_dash} @target ~onTimer:200
-    - skill{s=horncrier_attack} @self ~onattack
+    - cancelevent{sync=true} @self ~onAttack
+    - aura{auraName=basicattack;onTick=horncrier_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=basicattack} @self ~onDropCombat
 
     ####### Shear interactions
     - skill{s=generic_shear_mob;shear_drop=white_wool;shear_amount=<random.3to5>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
