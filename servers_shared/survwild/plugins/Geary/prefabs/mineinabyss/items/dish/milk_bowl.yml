@@ -13,6 +13,8 @@ set.item:
     animation: DRINK
     duration: 1s
     sound: entity.wandering_trader.drink_milk
+  useRemainder:
+    prefab: minecraft:bowl
   customModelData:
     flags: true
     strings: shred

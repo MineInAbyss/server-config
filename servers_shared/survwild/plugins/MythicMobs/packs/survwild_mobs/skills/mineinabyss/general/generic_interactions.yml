@@ -3,7 +3,7 @@ generic_shear_mob:
   Cooldown: 0.5
   Skills:
     - aura{auraName=genericshearedstate;onStart=generic_sheared_start;onEnd=generic_sheared_end;duration=1200;c=1;maxStacks=1;cotd=false} @self
-    - playanimation{a=0} @trigger
+    - armanimation @trigger
     - sound{s=item.shears.snip} @self
     - delay 5
     - dropitem{i=<skill.shear_drop> <skill.shear_amount>;dynamic=true} @self
@@ -27,8 +27,8 @@ generic_milk_mob_bucket:
   Cooldown: 0.1
   Skills:
     - consumeslot @trigger
-    - giveitem{i=milk_bucket;delay=1} @trigger
-    - playanimation{a=0} @trigger
+    - giveitem{i=MilkBucketDrop;delay=1} @trigger
+    - armanimation @trigger
     - sound{s=entity.goat.milk;p=0.5} @self
     - variablesubtract{var=caster.milkable;amount=3} @self
 
@@ -37,7 +37,7 @@ generic_milk_mob_bowl:
   Skills:
     - consumeslot @trigger
     - giveitem{i=MilkBowlDrop;delay=1} @trigger
-    - playanimation{a=0} @trigger
+    - armanimation @trigger
     - sound{s=entity.goat.milk;p=0.5} @self
     - variablesubtract{var=caster.milkable;amount=1} @self
 

@@ -1,0 +1,25 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#10DEA7>Bucket Of Milk
+  itemModel: minecraft:item/milk_bucket
+  lore:
+  - '<emojy:layer_1><emojy:layer_2><emojy:layer_5>'
+  - <#B5B5B5><i>Bucket with milk.
+  maxStackSize: 1
+  food:
+    saturation: 2
+    nutrition: 3
+  consumable:
+    animation: DRINK
+    duration: 3s
+    sound: entity.wandering_trader.drink_milk
+  useRemainder:
+    prefab: minecraft:bucket
+  customModelData:
+    flags: true
+    strings: shred
+itemModel:
+  texture: minecraft:item/milk_bucket
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks
