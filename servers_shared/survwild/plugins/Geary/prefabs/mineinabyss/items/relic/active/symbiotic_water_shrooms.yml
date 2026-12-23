@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#f7e7ce>Symbiotic Water-shrooms
-  itemModel: mineinabyss:relic/symbiotic_water-shrooms
+  itemModel: mineinabyss:relic/symbiotic_water_shrooms
   lore:
   - '<emojy:layer_4> Grade III Relic'
   - <#d7c9b3>Doctors have failed to reach an agreement on the safety of fungi
@@ -22,7 +22,7 @@ observe:
   - mythicSkills:
     - symbiotic_water_shrooms_heal
 itemModel:
-  texture: mineinabyss:relic/symbiotic_water-shrooms
+  texture: mineinabyss:relic/symbiotic_water_shrooms
 creative_tab:
   category: Relics
   vanilla_tab: minecraft:tools_and_utilities

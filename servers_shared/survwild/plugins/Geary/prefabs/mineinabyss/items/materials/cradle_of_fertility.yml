@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/cradle_of_fertility
   lore:
-  - '<emojy:layer_1><emojy:layer_2> Grade IV Relic'
+  - '<emojy:layer_1><emojy:layer_2> Grade IV Relic Material'
   - <#BB9672>The mysterious humming sound this orb produces is cited
   - <#BB9672>as a cause of its apparent worship in ancient societies.
   - <font:small_bottom><gray><shadow:#00000000>Active ability. Bone meals the surrounding area on right click.
@@ -25,5 +25,5 @@ observe:
   - mythicSkills:
     - wish_of_fertility
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

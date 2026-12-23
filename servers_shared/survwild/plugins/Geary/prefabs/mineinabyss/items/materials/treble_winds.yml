@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/treble_winds
   lore:
-  - '<emojy:layer_3> Grade III Relic'
+  - '<emojy:layer_3> Grade III Relic Material'
   - <#d7c9b3>Researchers speculate that this Relic’s purpose was never to send
   - <#d7c9b3>oneself flying, but that never stopped anyone from using it that way.
   - <font:small_bottom><gray><shadow:#00000000>Active ability. Propels the user upward on
@@ -26,5 +26,5 @@ observe:
 itemModel:
   texture: mineinabyss:relic/treble_winds
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

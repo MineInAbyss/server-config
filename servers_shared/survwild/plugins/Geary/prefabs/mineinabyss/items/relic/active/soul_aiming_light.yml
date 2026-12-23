@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#4c6444>Soul-aiming Light
-  itemModel: mineinabyss:relic/soul-aiming_light
+  itemModel: mineinabyss:relic/soul_aiming_light
   lore:
   - '<emojy:layer_5> Grade II Relic'
   - <#43583c>A prototype device once wielded by the Sovereign of Dawn,
@@ -44,7 +44,7 @@ observe:
           amplifier: 1
 itemModel:
   type: texture
-  texture: mineinabyss:relic/soul-aiming_light
+  texture: mineinabyss:relic/soul_aiming_light
   parentModel: item/handheld
 creative_tab:
   category: Relics

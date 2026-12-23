@@ -7,6 +7,10 @@ set.item:
     defaultMiningSpeed: 1.0
     damagePerBlock: 1
     rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_wooden_tool
       - correctForDrops: true
         speed: 4
         blockTypes:

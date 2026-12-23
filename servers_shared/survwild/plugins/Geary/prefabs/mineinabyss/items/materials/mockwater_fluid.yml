@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/mockwater_fluid
   lore:
-  - 'Grade IV Relic'
+  - '<emojy:layer_1> Grade IV Relic Material'
   - <#cdd13d>This viscous, living fluid is remarkably tedious to clean off 
   - <#cdd13d>surfaces once applied, unless the organism wills it so.
   - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Lets the slime wander outside its container.
@@ -19,5 +19,5 @@ passive:
 itemModel:
   texture: mineinabyss:relic/mockwater_fluid
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

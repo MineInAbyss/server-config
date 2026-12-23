@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/laments_thread
   lore:
-  - 'Grade III Relic'
+  - '<emojy:layer_1> Grade III Relic Material'
   - <#cdd13d>It’s unclear why Delvers carry Laments Thread with them, given 
   - <#cdd13d>its effects. Nonetheless, it finds its use with certain groups.
   - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Causes weakness and
@@ -20,5 +20,5 @@ passive:
 itemModel:
   texture: mineinabyss:relic/laments_thread
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

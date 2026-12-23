@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/rock_top
   lore:
-  - '<emojy:layer_1> Grade IV Relic'
+  - '<emojy:layer_1> Grade IV Relic Material'
   - <#BB9672>Fanatics posture that even if the world itself
   - <#BB9672>were to stop spinning, Rock Top would not. 
   - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Slowly spins the user.
@@ -19,5 +19,5 @@ passive:
 itemModel:
   texture: mineinabyss:relic/rock_top
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

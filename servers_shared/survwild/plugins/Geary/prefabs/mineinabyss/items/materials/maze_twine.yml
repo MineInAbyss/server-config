@@ -1,0 +1,14 @@
+set.item:
+  itemName: <#AC8053>Maze Twine
+  type: minecraft:clock
+  itemModel: mineinabyss:relic/maze_twine
+  lore:
+  - '<emojy:layer_1> Grade IV Relic Material'
+  - <#BB9672>...
+  - <#BB9672>... 
+  - <font:small_bottom><gray><shadow:#00000000>...
+itemModel:
+  texture: mineinabyss:relic/maze_twine
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

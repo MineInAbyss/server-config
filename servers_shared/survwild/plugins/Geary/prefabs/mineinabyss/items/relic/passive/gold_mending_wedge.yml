@@ -1,7 +1,7 @@
 set.item:
   itemName: <#4c6444>Gold-mending Wedge
   type: minecraft:clock
-  itemModel: mineinabyss:relic/gold-mending_wedge
+  itemModel: mineinabyss:relic/gold_mending_wedge
   lore:
   - '<emojy:layer_1><emojy:layer_2> Grade II Relic'
   - <#43583c>Outside of the Abyss, this Relic fetches a high
@@ -19,12 +19,12 @@ passive:
       mythicConditions:
       - health{h=1to5} true
   - itemCooldown:
-      group: mineinabyss:gold-mending_wedge
+      group: mineinabyss:gold_mending_wedge
       duration: 400s
   - mythicSkills:
     - gold-mending_wedge
 itemModel:
-  texture: mineinabyss:relic/gold-mending_wedge
+  texture: mineinabyss:relic/gold_mending_wedge
 creative_tab:
   category: Relics
   vanilla_tab: minecraft:tools_and_utilities

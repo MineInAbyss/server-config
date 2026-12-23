@@ -1,0 +1,16 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#4c6444>Panchuki Flute
+  itemModel: mineinabyss:relic/panchuki_flute
+  lore:
+  - '<emojy:layer_5> Grade II Relic'
+  - <#43583c>The crystals produced by this Relic, though
+  - <#43583c>visually appealing, are remarkably fragile.
+  - <font:small_bottom><gray><shadow:#00000000>Active ability. Shoots projectiles on right click.
+itemModel:
+  type: texture
+  texture: mineinabyss:relic/panchuki_flute
+  parentModel: item/handheld
+creative_tab:
+  category: Relics
+  vanilla_tab: minecraft:tools_and_utilities

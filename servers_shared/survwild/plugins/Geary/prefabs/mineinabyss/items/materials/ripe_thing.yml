@@ -1,0 +1,14 @@
+set.item:
+  itemName: <#AC8053>Ripe Thing
+  type: minecraft:clock
+  itemModel: mineinabyss:relic/ripe_thing
+  lore:
+  - '<emojy:layer_1> Grade IV Relic Material'
+  - <#BB9672>...
+  - <#BB9672>... 
+  - <font:small_bottom><gray><shadow:#00000000>...
+itemModel:
+  texture: mineinabyss:relic/ripe_thing
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -3,7 +3,7 @@ set.item:
   type: minecraft:clock
   itemModel: mineinabyss:relic/nil_spout
   lore:
-  - '<emojy:layer_1> Grade IV Relic'
+  - '<emojy:layer_1> Grade IV Relic Material'
   - <#BB9672>Some collectors consider this Relic lesser
   - <#BB9672>than its peers for producing ‘Too much water.’
   - <font:small_bottom><gray><shadow:#00000000>Active ability. Adds water to cauldrons on right click.
@@ -17,5 +17,5 @@ observe:
       duration: 0.1s
   - geary:water_bottle: {}
 creative_tab:
-  category: Relics
-  vanilla_tab: minecraft:tools_and_utilities
+  category: Materials
+  vanilla_tab: minecraft:ingredients

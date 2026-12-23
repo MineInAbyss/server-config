@@ -1,7 +1,7 @@
 set.item:
   itemName: <#4c6444>Gust-Shot
   type: minecraft:clock
-  itemModel: mineinabyss:relic/gust-shot
+  itemModel: mineinabyss:relic/gust_shot
   lore:
   - '<emojy:layer_3> Grade II Relic'
   - <#43583c>A key example of nature inspiring innovation, this handmade
@@ -19,7 +19,7 @@ observe:
     - sendActionBar:
         text: <red>Out of Experience / Out of Charge
   - itemCooldown:
-      group: mineinabyss:gust-shot
+      group: mineinabyss:gust_shot
       duration: 20s
   - mythicSkills:
     - gust-shot
@@ -44,7 +44,7 @@ passive:
     - gust-shot_charge
 itemModel:
   type: texture
-  texture: mineinabyss:relic/gust-shot
+  texture: mineinabyss:relic/gust_shot
   parentModel: item/handheld
 creative_tab:
   category: Relics

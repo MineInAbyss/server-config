@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#AC8053>Dew-cress Knots
-  itemModel: mineinabyss:relic/dew-cress_knots
+  itemModel: mineinabyss:relic/dew_cress_knots
   lore:
   - '<emojy:layer_5> Grade IV Relic'
   - <#BB9672>This Relic is regarded as an illicit substance in the
@@ -18,12 +18,12 @@ observe:
     - sendActionBar:
         text: <red>Not Enough Health
   - itemCooldown:
-      group: mineinabyss:dew-cress_knots
+      group: mineinabyss:dew_cress_knots
       duration: 44s
   - mythicSkills:
     - dew-cress_knots
 itemModel:
-  texture: mineinabyss:relic/dew-cress_knots
+  texture: mineinabyss:relic/dew_cress_knots
 creative_tab:
   category: Relics
   vanilla_tab: minecraft:tools_and_utilities

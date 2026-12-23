@@ -1,7 +1,7 @@
 set.item:
   itemName: <#f7e7ce>Nerve-tuned Fibers
   type: minecraft:clock
-  itemModel: mineinabyss:relic/nerve-tuned_fibers
+  itemModel: mineinabyss:relic/nerve_tuned_fibers
   lore:
   - '<emojy:layer_5> Grade III Relic'
   - <#d7c9b3>Bearers of this organic armor describe wearing it as disgusting,
@@ -22,7 +22,7 @@ passive:
     - nerve-tunedtwitch
 
 itemModel:
-  texture: mineinabyss:relic/nerve-tuned_fibers
+  texture: mineinabyss:relic/nerve_tuned_fibers
 creative_tab:
   category: Relics
   vanilla_tab: minecraft:tools_and_utilities

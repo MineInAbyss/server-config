@@ -1,0 +1,28 @@
+set.item:
+  itemName: <#f7e7ce>Mawsac
+  type: minecraft:clock
+  itemModel: mineinabyss:relic/mawsac
+  lore:
+  - '<emojy:layer_5> Grade III Relic'
+  - <#d7c9b3>Born from the strange wish of body alteration, created
+  - <#d7c9b3>to attach to a wearers stomach to increase the rate of digestion.
+  - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Grants speed and continous hunger.
+passiveItem: {}
+passive:
+- match:
+  - inPassive
+  every: 4s
+  run:
+  - become: parent
+  - applyPotionEffects:
+    - type: minecraft:haste
+      duration: 8s
+      hasParticles: false
+  - mythicSkills:
+    - nerve-tunedtwitch
+
+itemModel:
+  texture: mineinabyss:relic/mawsac
+creative_tab:
+  category: Relics
+  vanilla_tab: minecraft:tools_and_utilities

@@ -1,7 +1,7 @@
 set.item:
   itemName: <#f7e7ce>Princess Bosom
   type: minecraft:clock
-  itemModel: mineinabyss:relic/princess_bosom
+  itemModel: mineinabyss:relic/princess_bossom
   lore:
   - '<emojy:layer_2> Grade III Relic'
   - <#d7c9b3>After decades of speculation, the Princess
@@ -9,8 +9,7 @@ set.item:
   - <font:small_bottom><gray><shadow:#00000000>Active ability. Grants absorption to the user
   - <font:small_bottom><gray><shadow:#00000000>and confusion to the surroundings on right click.
 itemModel:
-  type: model
-  model: mineinabyss:relic/princess_bosom
+  texture: mineinabyss:relic/princess_bossom
 observe:
   itemRightClick:
   - become: parent
