@@ -10,9 +10,9 @@ deadDelver_moonwhistle_common:
   Skills:
     ####### Model
     - randomskill{skills=
-     [- model{modelid=dead_delvers_moonwhistle01_generic;radius=100;damagetint=false;drive=false}] 0.4,
-     [- model{modelid=dead_delvers_moonwhistle02_generic;radius=100;damagetint=false;drive=false}] 0.3,
-     [- model{modelid=dead_delvers_moonwhistle03_generic;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+     [- model{modelid=dead_delver_moonw_01;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delver_moonw_02;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delver_moonw_03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
     
     ####### Pose
     - randomskill{skills=

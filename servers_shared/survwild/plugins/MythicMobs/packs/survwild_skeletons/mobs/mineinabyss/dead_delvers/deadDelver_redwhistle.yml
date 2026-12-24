@@ -10,9 +10,9 @@ deadDelver_redwhistle_common:
   Skills:
     ####### Model
     - randomskill{skills=
-     [- model{modelid=dead_delvers_redwhistle01_generic;radius=100;damagetint=false;drive=false}] 0.4,
-     [- model{modelid=dead_delvers_redwhistle02_generic;radius=100;damagetint=false;drive=false}] 0.3,
-     [- model{modelid=dead_delvers_redwhistle03_generic;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+     [- model{modelid=dead_delver_redw_01;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delver_redw_02;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delver_redw_03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
 
     ####### Pose
     - randomskill{skills=
