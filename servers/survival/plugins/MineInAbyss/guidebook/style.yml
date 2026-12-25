@@ -10,7 +10,6 @@ scales:
   image: 0.32
   tab: 0.2
   backTag: 0.2
-  cursor: 0.25
   whistleHover: 1.6
   compact: 0.3
   button: 0.45
@@ -82,8 +81,6 @@ layout:
     x: 0.03
     y: 0.026
 input:
-  # Degrees of head turn that span the page height
-  pitchRange: 120.0
   scrollStep: 0.08
   # Figure degrees per degree of head turn while grabbed, and per scroll notch
   figureDrag: 2.0
@@ -123,12 +120,4 @@ map:
   edges: [0.0, 0.0735, 0.1645, 0.252, 0.546, 0.8694, 0.9328, 1.0]
 # Every png in textures other than page and map is an image a page can show by its file name
 # Sprite sheets are listed here, frames run left to right from the top
-animations:
-  gif_catjam:
-    frames: 16
-    columns: 4
-    fps: 10.0
-  vid_abyss:
-    frames: 57
-    columns: 6
-    fps: 12.0
+animations: {}

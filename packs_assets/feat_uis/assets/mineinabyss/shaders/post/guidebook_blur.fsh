@@ -51,6 +51,8 @@ void main() {
     vec4 sum = vec4(0.0);
     float count = 0.0;
     accumulate(-Radius, Radius, 1.0, dir, floorDist, cutoff, sum, count);
-    if (count == 0.0) accumulate(-Radius * 6.0, Radius * 6.0, 3.0, dir, floorDist, cutoff, sum, count);
+    // Reaches past the largest element at any resolution
+    float reach = 0.05 * InSize.y;
+    if (count == 0.0) accumulate(-reach, reach, reach / 8.0, dir, floorDist, cutoff, sum, count);
     fragColor = count > 0.0 ? sum / count : texture(InSampler, texCoord);
 }

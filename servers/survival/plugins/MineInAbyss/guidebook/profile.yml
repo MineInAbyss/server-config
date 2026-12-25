@@ -1,6 +1,6 @@
 # Lines and labels take MiniMessage, Emojy emotes (:id:), PlaceholderAPI placeholders and these built ins:
-# {name} {rank} {rank_icons} {patreon} {whistle} {coins} {tokens} {deaths} {hours} {guild} {guild_name} {pvp} {keepinv}
-# Action types: play_sound {sound, volume, pitch}, run_command {command, closeBook}, console_command {command}, send_message {message}, open_page {page}, go_back, close_book, open_menu {menu: cosmetics|guild}, toggle_setting {setting: pvp|keepinv|climb|welcome}
+# {name} {rank} {patreon} {coins} {tokens} {guild_name}
+# Action types: play_sound {sound, volume, pitch}, run_command {command, closeBook}, send_message {message}, open_menu {menu: cosmetics|guild}, toggle_setting {setting: pvp|keepinv|climb|welcome}
 # Buttons take a label, an optional hint shown while aimed at and actions
 # A label that is only an emote draws as an icon at the emote's own height
 identity:
@@ -55,7 +55,6 @@ settings:
     - label: Climbing
       permission: staminaclimb.climb
       setting: climb
-    - label: Cosmetic whistle
     - label: Keep inventory
       setting: keepinv
   links:
@@ -123,18 +122,13 @@ commands:
         - "<gold>balance view"
         - "<gold>balance deposit"
         - "<gold>balance withdraw"
-    - id: patreon
-      button: ":guidebook_small_patreon:"
-      title: Patreon commands
-      lines:
-        - "<gray>TODO list patreon perks"
     - id: misc
       button: Misc
       title: Other commands
       lines:
         - "<gold>/mia guidebook"
         - "<gold>/mia pvp</gold> PvP"
-        - "<gold>/mia keepinv"
+        - "<gold>/mia keepinv [true/false]"
         - "<gold>/climb</gold> climbing"
         - "<gold>/orey toggle</gold> ores"
         - "<gold>/packy menu</gold> packs"

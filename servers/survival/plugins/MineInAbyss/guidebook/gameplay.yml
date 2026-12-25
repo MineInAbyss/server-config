@@ -1,28 +1,13 @@
 articles:
   - id: bonfire
     title: Bonfire Respawning
-    body:
-      - Light a bonfire to set your respawn point. Dying returns you to your last lit bonfire, with the gear you had on you.
-      - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    body: Light a bonfire to set your respawn point. Dying returns you to your last lit bonfire, with the gear you had on you.
     summary: {Cost: 1 log, Cooldown: None}
-    image: gif_catjam
   - id: climbing
     title: Rope Climbing
-    body:
-      - Ropes and ledges can be climbed while you have stamina. Ascending too fast triggers the curse of the layer.
-      - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    body: Ropes and ledges can be climbed while you have stamina. Ascending too fast triggers the curse of the layer.
     summary: {Stamina: Drains while climbing, Curse: Per layer}
-    image: vid_abyss
-    buttons:
-      - label: "Show me a rope"
-        actions:
-          - type: run_command
-            command: "mia guidebook"
-            closeBook: false
   - id: mining
     title: Mining & Resources
-    body:
-      - Ores are hidden until you mine near them. Each layer has its own materials and relics.
-      - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    body: Ores are hidden until you mine near them. Each layer has its own materials and relics.
     summary: {Tools: Pickaxe tiers, Rare: Relics}
-    placeholder: layer

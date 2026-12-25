@@ -32,7 +32,7 @@ buttons:
       itemModel: mineinabyss:ui/menu_buttons/guidebook
       itemName: <white>Guide Book
     actions:
-      - mineinabyss:message: <gray>The guide book is not available yet
+      - mineinabyss:open_guidebook: {}
   BOTTOM_RIGHT:
     item:
       type: paper

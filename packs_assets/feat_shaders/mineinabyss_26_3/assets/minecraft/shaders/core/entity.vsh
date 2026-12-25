@@ -9,6 +9,7 @@
 #include <minecraft:projection.glsl>
 #include <mineinabyss:fov.glsl>
 #include <mineinabyss:headlamp.glsl>
+#include <mineinabyss:overlay_cursor.glsl>
 #include <minecraft:sample_lightmap.glsl>
 
 layout(location = 0) in vec3 Position;
@@ -88,5 +89,17 @@ void main() {
 
 #ifdef GLINT
     texCoordGlint = (TextureMat * vec4(UV0, 0.0, 1.0)).xy;
+#endif
+
+#if defined(PER_FACE_LIGHTING) && defined(NO_OVERLAY) && !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
+    if (overlay_cursor_carrier(Color)) {
+        overlay_cursor(Position, Color, Normal, texCoord0, gl_Position);
+        sphericalVertexDistance = 0.0;
+        cylindricalVertexDistance = 0.0;
+        vertexPerFaceColorBack = vec4(1.0);
+        vertexPerFaceColorFront = vec4(1.0);
+        lightMapColor = vec4(1.0);
+        headlampState = 0.0;
+    }
 #endif
 }

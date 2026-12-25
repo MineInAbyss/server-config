@@ -710,12 +710,6 @@ emotes:
   - id: okibo_icon_selected
     template: mia_okibotravel
     texture: mineinabyss:ui/mia_okibotravel/okibo_icon_selected.png
-# gui: mineinabyss overlay feature
-  - id: overlay_cursor
-    font: mineinabyss:overlay
-    texture: mineinabyss:ui/overlay/overlay_cursor.png
-    height: 16
-    ascent: 15
 # mineinabyss mob health bar feature
   - id: mob_health_frame
     font: mineinabyss:mob_health_frame
@@ -758,9 +752,6 @@ emotes:
     texture: mineinabyss:ui/mia_guidebook/guidebook_tag_back.png
     height: 80
     ascent: 76
-  - id: guidebook_image_mob
-    template: mia_guidebook_image
-    texture: mineinabyss:ui/mia_guidebook/guidebook_image_mob.png
   - id: guidebook_image_layer
     template: mia_guidebook_image
     texture: mineinabyss:ui/mia_guidebook/guidebook_image_layer.png
@@ -800,11 +791,6 @@ emotes:
   - id: guidebook_button_kofi
     template: mia_guidebook_button
     texture: mineinabyss:ui/mia_guidebook/guidebook_button_kofi.png
-  - id: guidebook_small_patreon
-    font: mineinabyss:mia_guidebook
-    texture: mineinabyss:ui/mia_guidebook/guidebook_button_patreon.png
-    height: 8
-    ascent: 7
   - id: guidebook_item_bundle_of_silkfang_silk
     template: mia_guidebook_item
     texture: mineinabyss:ui/mia_guidebook/guidebook_item_bundle_of_silkfang_silk.png

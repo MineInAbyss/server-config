@@ -2,30 +2,30 @@ locations:
   - id: golden_bridge
     name: Golden Bridge
     layer: layerone
-    region: l1s0
+    position: 16190.5,-234,-10.5
     description: The bridge that spans the mouth of the pit. Most delvers cross it on their first descent.
   - id: seeker_camp
     name: Seeker Camp
     layer: layertwo
-    region: layertwo
+    position: 82638.5,166,-62.5
     description: Ozen's outpost at the bottom of the second layer. Safe to rest, not safe to linger.
   - id: inverted_forest
     name: Inverted Forest
     layer: layertwo
-    position: -350,-900,100
+    position: 81907.5,177,-150.5
     description: Trees grow toward the pit here. Neritantan nests are common.
   - id: great_fault_wall
     name: The Fault Wall
     layer: layerthree
-    region: layerthree
+    position: 81790.5,-75,1.5
     description: A sheer drop. Bring rope.
   - id: nanachi_hideout
     name: Nanachi's Hideout
     layer: layerfour
-    region: layerfour
+    position: 130685.5,-104.5,-415
     description: A hidden home in the goblets.
   - id: ido_front
     name: Ido Front
     layer: layerfive
-    region: layerfive
+    position: 229808.5,91,113.5
     description: Bondrewd's base at the edge of the sea of corpses.
