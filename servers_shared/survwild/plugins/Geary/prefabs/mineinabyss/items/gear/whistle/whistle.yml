@@ -18,29 +18,59 @@ itemModel:
     property: custom_model_data
     index: 0
     onTrue:
-      type: model
-      model: mineinabyss:gear/whistle/bell
+      type: condition
+      property: using_item
+      onTrue:
+        type: model
+        model: mineinabyss:gear/whistle/bell_blowing
+      onFalse:
+        type: model
+        model: mineinabyss:gear/whistle/bell
     onFalse:
       type: condition
       property: custom_model_data
       index: 1
       onTrue:
-        type: model
-        model: mineinabyss:gear/whistle/red_whistle
+        type: condition
+        property: using_item
+        onTrue:
+          type: model
+          model: mineinabyss:gear/whistle/red_whistle_blowing
+        onFalse:
+          type: model
+          model: mineinabyss:gear/whistle/red_whistle
       onFalse:
         type: condition
         property: custom_model_data
         index: 2
         onTrue:
-          type: model
-          model: mineinabyss:gear/whistle/blue_whistle
+          type: condition
+          property: using_item
+          onTrue:
+            type: model
+            model: mineinabyss:gear/whistle/blue_whistle_blowing
+          onFalse:
+            type: model
+            model: mineinabyss:gear/whistle/blue_whistle
         onFalse:
           type: condition
           property: custom_model_data
           index: 3
           onTrue:
-            type: model
-            model: mineinabyss:gear/whistle/moon_whistle
+            type: condition
+            property: using_item
+            onTrue:
+              type: model
+              model: mineinabyss:gear/whistle/moon_whistle_blowing
+            onFalse:
+              type: model
+              model: mineinabyss:gear/whistle/moon_whistle
           onFalse:
-            type: model
-            model: mineinabyss:gear/whistle/black_whistle
+            type: condition
+            property: using_item
+            onTrue:
+              type: model
+              model: mineinabyss:gear/whistle/black_whistle_blowing
+            onFalse:
+              type: model
+              model: mineinabyss:gear/whistle/black_whistle

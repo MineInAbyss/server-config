@@ -14,5 +14,11 @@ set.item:
 itemModel:
   key: mineinabyss:gear/whistle/white_whistle
   model:
-    type: model
-    model: mineinabyss:gear/whistle/white_whistle
+    type: condition
+    property: using_item
+    onTrue:
+      type: model
+      model: mineinabyss:gear/whistle/white_whistle_blowing
+    onFalse:
+      type: model
+      model: mineinabyss:gear/whistle/white_whistle
