@@ -1,5 +1,12 @@
 # Slots are RESULT, TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT and BOTTOM_RIGHT
 buttons:
+  RESULT:
+    item:
+      prefab: mineinabyss:whistle
+    actions:
+      - mineinabyss:take_whistle: {}
+    rightClickActions:
+      - mineinabyss:swap_whistle: {}
   TOP_LEFT:
     item:
       type: paper

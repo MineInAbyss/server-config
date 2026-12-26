@@ -1,0 +1,46 @@
+# Custom model data flags 0 to 4 are bell, red, blue, moon and black, the plugin sets the one of the holder's rank
+mineinabyss:show_whistle_rank: {}
+set.item:
+  type: minecraft:goat_horn
+  itemModel: mineinabyss:gear/whistle/whistle
+  itemName: Whistle
+  useCooldown:
+    duration: 0.5s
+    group: mineinabyss:whistle
+  tooltipDisplay:
+    hiddenComponents:
+    - instrument
+  maxStackSize: 1
+itemModel:
+  key: mineinabyss:gear/whistle/whistle
+  model:
+    type: condition
+    property: custom_model_data
+    index: 0
+    onTrue:
+      type: model
+      model: mineinabyss:gear/whistle/bell
+    onFalse:
+      type: condition
+      property: custom_model_data
+      index: 1
+      onTrue:
+        type: model
+        model: mineinabyss:gear/whistle/red_whistle
+      onFalse:
+        type: condition
+        property: custom_model_data
+        index: 2
+        onTrue:
+          type: model
+          model: mineinabyss:gear/whistle/blue_whistle
+        onFalse:
+          type: condition
+          property: custom_model_data
+          index: 3
+          onTrue:
+            type: model
+            model: mineinabyss:gear/whistle/moon_whistle
+          onFalse:
+            type: model
+            model: mineinabyss:gear/whistle/black_whistle

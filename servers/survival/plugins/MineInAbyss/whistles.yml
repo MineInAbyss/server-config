@@ -1,0 +1,37 @@
+item: mineinabyss:whistle
+whiteItem: mineinabyss:white_whistle
+# Of the whistle in the inventory slot, <other> is the one a right click changes to, or ??? without a white whistle
+lore:
+  - "<!i><gray>Left Click: <white>Equip"
+  - "<!i><gray>Right Click: <white><other>"
+ranks:
+  BELL:
+    name: "<#ecb93f>Bell"
+    sound: minecraft:block.bell.use
+    range: 16
+    cooldown: 5s
+  RED:
+    name: "<#e5484d>Delver Whistle"
+    sound: mineinabyss:item.whistle.red
+    range: 32
+    cooldown: 5s
+  BLUE:
+    name: "<#4c8dff>Delver Whistle"
+    sound: mineinabyss:item.whistle.blue
+    range: 48
+    cooldown: 5s
+  MOON:
+    name: "<#8f7cf0>Delver Whistle"
+    sound: mineinabyss:item.whistle.moon
+    range: 64
+    cooldown: 5s
+  BLACK:
+    name: "<#9aa6b6>Delver Whistle"
+    sound: mineinabyss:item.whistle.black
+    range: 96
+    cooldown: 5s
+  WHITE:
+    name: "<#f3efe2>White Whistle"
+    sound: mineinabyss:item.whistle.white
+    range: 128
+    cooldown: 5s
