@@ -3,17 +3,22 @@ buttons:
   TOP_LEFT:
     item:
       type: paper
-      itemModel: mineinabyss:ui/menu_buttons/crafting
-      itemName: <white>Crafting
+      itemModel: mineinabyss:ui/menu_buttons/crafting_smithing
+      itemName: <white>Crafting & Smithing
+      lore:
+        - "<!i><gray>Left Click: <white>Crafting"
+        - "<!i><gray>Right Click: <white>Smithing"
     actions:
       - mineinabyss:open_menu: CRAFTING
+    rightClickActions:
+      - mineinabyss:open_menu: SMITHING
+  # Reserved for a later feature
   TOP_RIGHT:
     item:
       type: paper
-      itemModel: mineinabyss:ui/menu_buttons/smithing
-      itemName: <white>Upgrading & Repairing
-    actions:
-      - mineinabyss:open_menu: SMITHING
+      itemModel: mineinabyss:ui/menu_buttons/placeholder
+      tooltipDisplay:
+        hideTooltip: true
   BOTTOM_LEFT:
     item:
       type: paper
