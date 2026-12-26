@@ -29,8 +29,9 @@ onTrue:
 onFalse:
   type: REPLY
   lines:
-    - "Aye, what is a red whistle doing at this depth?"
-    - "Do you have a death wish? Let me pull you up."
+    - "Aye, what is a red whistle doing at this"
+    - "depth? Do you have a death wish?"
+    - "Let me send you up."
   answers:
     - text: "Yes, please!"
       next:
