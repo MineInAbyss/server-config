@@ -28,11 +28,15 @@ hisoishi:
     - attacker
   Equipment:
     - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:2} FEET
+  Variables:
+    saddled: int/0
   Model:
     Id: hisoishi
+    Drive: true
+    Ride: true
     ViewRadius: 48
-    Drive: false
     DamageTint: true
+    Step: 1.1
   Drops:
     - geary mineinabyss:hisoishi_claw 1-2 1
     - geary mineinabyss:hisoishi_shell 1-1 1
@@ -42,11 +46,17 @@ hisoishi:
       scale: 1
   Skills:
     ####### Misc
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     #- skill{s=generic_shell_damaged;stacks=1;mob=hisoishi} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
 
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
     - skill{s=hisoishi_attack} @self ~onTimer:55 ?incombat ?targetwithin{d=3}
+
+    ####### Saddle interactions
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
+    - mountmodel{mid=hisoishi;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
 
     ####### Sounds
     - skill{s=hisoishi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33

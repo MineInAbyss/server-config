@@ -20,10 +20,15 @@ abyssal_snail:
     Interactable: true
     MovementSpeed: 0.15
     PreventOtherDrops: true
+  Variables:
+    saddled: int/0
   Model:
     Id: abyssal_snail
+    Drive: true
+    Ride: true
     ViewRadius: 48
     DamageTint: true
+    Step: 1.1
   Drops:
     - geary mineinabyss:abyssal_snail_shell 1 1
     - geary mineinabyss:abyssal_snail_gunk 3-6 1
@@ -34,8 +39,14 @@ abyssal_snail:
       scale: 1
   Skills:
     ####### Misc
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - skill{s=generic_breathe} @self ~onSpawnOrLoad
     #- skill{s=generic_shell_damaged;stacks=2;mob=abyssal_snail} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
+
+    ####### Saddle interactions
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
+    - mountmodel{mid=abyssal_snail;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
 
     ####### Sounds
     - effect:sound{s=mineinabyss:axolotl.idle_air;v=4;p=0.2} @self ~onAmbient
