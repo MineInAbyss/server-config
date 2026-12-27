@@ -102,8 +102,14 @@ feat/shared-items:
     - source: packs_assets/option_armor_old
       dest:   plugins/Packy/resourcepacks/option_armor_old
     # Geary
-    - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/items
-      dest:   plugins/Geary/prefabs/mineinabyss/items
+    - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/items_base
+      dest:   plugins/Geary/prefabs/mineinabyss/items_base
+    - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/items_crafted
+      dest:   plugins/Geary/prefabs/mineinabyss/items_crafted
+    - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/items_relic
+      dest:   plugins/Geary/prefabs/mineinabyss/items_relic
+    - source: servers_shared/survwild/plugins/Geary/prefabs/mineinabyss/items_ui
+      dest:   plugins/Geary/prefabs/mineinabyss/items_ui
     - source: servers_shared/survwild/plugins/Geary/prefabs/minecraft/recipes
       dest:   plugins/Geary/prefabs/minecraft/recipes
 
