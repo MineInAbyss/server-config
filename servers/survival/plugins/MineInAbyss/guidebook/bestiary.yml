@@ -1,4 +1,3 @@
-# drops show the Emojy emote guidebook_item_<prefab name> when there is one.
 # image and card are post effect layers, card covering the whole right page
 # defaultLayer is shown to players outside every layer
 defaultLayer: layerone
@@ -104,6 +103,6 @@ mobs:
     hostility: flying
     danger: 4
     health: 50
-    drops: [mineinabyss:onitsuchi_wing_raw, mineinabyss:onitsuchi_skull, mineinabyss:onitsuchi_feather, mineinabyss:onitsuchi_egg]
+    drops: [mineinabyss:onitsuchi_wing_raw, mineinabyss:onitsuchi_egg, mineinabyss:onitsuchi_feather, mineinabyss:onitsuchi_skull]
     behaviour: Flies toward delver to inflict damage upon contact. No additional moves.
     card: card_onitsuchi
