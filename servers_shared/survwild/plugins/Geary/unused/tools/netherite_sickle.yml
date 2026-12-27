@@ -21,7 +21,7 @@ set.recipes:
     items:
       M: mineinabyss:charcoal_sand_ingot
       S: minecraft:stick
-    configuration: |-
-      | MM|
-      | SM|
-      |S  |
+    shape:
+      - " MM"
+      - " SM"
+      - "S  "

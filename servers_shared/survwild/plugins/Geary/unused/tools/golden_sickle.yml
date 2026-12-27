@@ -16,10 +16,10 @@ set.recipes:
     items:
       M: minecraft:gold_ingot
       S: minecraft:stick
-    configuration: |-
-      | MM|
-      | SM|
-      |S  |
+    shape:
+      - " MM"
+      - " SM"
+      - "S  "
 observe:
   itemRightClick:
   - become: parent
