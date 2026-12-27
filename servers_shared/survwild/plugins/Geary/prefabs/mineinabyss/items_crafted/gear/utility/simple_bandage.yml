@@ -1,0 +1,123 @@
+set.item:
+  type: minecraft:clock
+  itemName: Simple Bandage
+  itemModel: mineinabyss:item_crafted/gear/utility/simple_bandage
+  lore:
+  - <#d4be90>A standard issue bandage. Treats most non-grievous wounds.
+  - <#dfceac><i>Active ability. On right consumes bandage healing the user.
+  maxStackSize: 16
+  consumable:
+      animation: BRUSH
+      duration: 9999s
+      sound: item.bone_meal.use
+      particles: false
+      # consumeEffects:
+      #   - type: APPLY
+      #     effects:
+      #     - type: minecraft:instant_health
+      #       duration: 2s
+      #       hasParticles: false
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/utility/simple_bandage
+  parentModel: item/handheld
+
+set.recipes:
+  discoverRecipes: true
+  result:
+    prefab: mineinabyss:simple_bandage
+    amount: 2
+  group: mineinabyss:simple_bandage
+  recipes:
+    - type: shaped
+      items:
+        M:
+          prefab: mineinabyss:mantoyer_horns
+        A:
+          prefab: mineinabyss:plant_matter
+        S:
+          type: minecraft:sweet_berries
+        P: 
+          type: minecraft:paper
+          
+      shape:
+        - " P "
+        - "SAM"
+        - " P "
+    - type: shaped
+      items:
+        M:
+          prefab: mineinabyss:chimokami_fang
+        A:
+          prefab: mineinabyss:plant_matter
+        S:
+          type: minecraft:sweet_berries
+        P: 
+          type: minecraft:paper
+          
+      shape:
+        - " P "
+        - "SAM"
+        - " P "
+    - type: shaped
+      items:
+        M:
+          prefab: mineinabyss:yomotsubi_abdomen_raw
+        A:
+          prefab: mineinabyss:plant_matter
+        S:
+          type: minecraft:sweet_berries
+        P: 
+          type: minecraft:paper
+          
+      shape:
+        - " P "
+        - "SAM"
+        - " P "
+    - type: shaped
+      items:
+        M:
+          prefab: mineinabyss:yomotsubi_abdomen_cooked
+        A:
+          prefab: mineinabyss:plant_matter
+        S:
+          type: minecraft:sweet_berries
+        P: 
+          type: minecraft:paper
+          
+      shape:
+        - " P "
+        - "SAM"
+        - " P "
+observe:
+  itemRightClick:
+  - become: parent
+  - ensure:
+      mythicConditions:
+      - health{h=1to19} true
+    onFail:
+    - sendActionBar:
+        text: <red>Full Health
+  - itemCooldown:
+      group: mineinabyss:bandage
+      duration: 15s
+  - mythicSkills:
+    - simple_bandage
+passive:
+- match:
+  - inInventory
+  every: 0.25s # Give some time for the aura to be removed, try to avoid deleting multiple
+  run:
+  - become: parent
+  - ensure:
+      hasConsumable:
+        type: mineinabyss:simple_bandage
+      mythicConditions:
+      - hasaurastacks{n=consumedbandage} true
+  - consumeItem:
+      type: mineinabyss:simple_bandage
+  - mythicSkills:
+    - simple_bandage_consume
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

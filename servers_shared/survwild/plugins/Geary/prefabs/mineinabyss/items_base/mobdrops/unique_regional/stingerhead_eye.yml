@@ -1,0 +1,12 @@
+set.item:
+  type: minecraft:fermented_spider_eye
+  itemName: <#9C0F2C>Stingerhead Eye
+  itemModel: mineinabyss:item_base/mobdrops/unique_regional/stingerhead_eye
+  lore:
+  - '<emojy:layer_5>'
+  - <yellow>Its eye was almost fused into its armor.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_regional/stingerhead_eye
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

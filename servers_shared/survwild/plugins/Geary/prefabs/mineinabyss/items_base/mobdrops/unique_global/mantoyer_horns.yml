@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:flint
+  itemName: <#BDA55D>Man-toyer Horns
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/mantoyer_horns
+  lore:
+  - '<emojy:layer_1>:cosmetic_orth_coin:'
+  - <#A68348><i>I could cut myself on these
+  - <#A68348><i>if I'm not careful.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/mantoyer_horns
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -1,0 +1,24 @@
+# Only given to white whistles, in place of their normal whistle
+mineinabyss:show_whistle_rank: {}
+set.item:
+  type: minecraft:goat_horn
+  itemModel: mineinabyss:item_crafted/gear/whistle/white_whistle
+  itemName: White Whistle
+  useCooldown:
+    duration: 0.5s
+    group: mineinabyss:whistle
+  tooltipDisplay:
+    hiddenComponents:
+    - instrument
+  maxStackSize: 1
+itemModel:
+  key: mineinabyss:item_crafted/gear/whistle/white_whistle
+  model:
+    type: condition
+    property: using_item
+    onTrue:
+      type: model
+      model: mineinabyss:item_crafted/gear/whistle/white_whistle_blowing
+    onFalse:
+      type: model
+      model: mineinabyss:item_crafted/gear/whistle/white_whistle

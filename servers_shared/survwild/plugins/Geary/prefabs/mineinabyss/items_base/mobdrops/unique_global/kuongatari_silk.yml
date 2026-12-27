@@ -1,0 +1,14 @@
+set.item:
+  type: minecraft:string
+  itemName: <#1FB53D>Kuongatari Silk
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/kuongatari_silk
+  lore:
+  - '<emojy:layer_4><emojy:layer_5>'
+  - <#167D2A><i>A very thin, yet surprisingly
+  - <#167D2A><i>tensile strand of silk.
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/kuongatari_silk
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

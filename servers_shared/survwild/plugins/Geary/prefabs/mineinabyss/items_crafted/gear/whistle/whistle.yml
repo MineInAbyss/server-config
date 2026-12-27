@@ -1,0 +1,76 @@
+# Custom model data flags 0 to 4 are bell, red, blue, moon and black, the plugin sets the one of the holder's rank
+mineinabyss:show_whistle_rank: {}
+set.item:
+  type: minecraft:goat_horn
+  itemModel: mineinabyss:item_crafted/gear/whistle/whistle
+  itemName: Whistle
+  useCooldown:
+    duration: 0.5s
+    group: mineinabyss:whistle
+  tooltipDisplay:
+    hiddenComponents:
+    - instrument
+  maxStackSize: 1
+itemModel:
+  key: mineinabyss:item_crafted/gear/whistle/whistle
+  model:
+    type: condition
+    property: custom_model_data
+    index: 0
+    onTrue:
+      type: condition
+      property: using_item
+      onTrue:
+        type: model
+        model: mineinabyss:item_crafted/gear/whistle/bell_blowing
+      onFalse:
+        type: model
+        model: mineinabyss:item_crafted/gear/whistle/bell
+    onFalse:
+      type: condition
+      property: custom_model_data
+      index: 1
+      onTrue:
+        type: condition
+        property: using_item
+        onTrue:
+          type: model
+          model: mineinabyss:item_crafted/gear/whistle/red_whistle_blowing
+        onFalse:
+          type: model
+          model: mineinabyss:item_crafted/gear/whistle/red_whistle
+      onFalse:
+        type: condition
+        property: custom_model_data
+        index: 2
+        onTrue:
+          type: condition
+          property: using_item
+          onTrue:
+            type: model
+            model: mineinabyss:item_crafted/gear/whistle/blue_whistle_blowing
+          onFalse:
+            type: model
+            model: mineinabyss:item_crafted/gear/whistle/blue_whistle
+        onFalse:
+          type: condition
+          property: custom_model_data
+          index: 3
+          onTrue:
+            type: condition
+            property: using_item
+            onTrue:
+              type: model
+              model: mineinabyss:item_crafted/gear/whistle/moon_whistle_blowing
+            onFalse:
+              type: model
+              model: mineinabyss:item_crafted/gear/whistle/moon_whistle
+          onFalse:
+            type: condition
+            property: using_item
+            onTrue:
+              type: model
+              model: mineinabyss:item_crafted/gear/whistle/black_whistle_blowing
+            onFalse:
+              type: model
+              model: mineinabyss:item_crafted/gear/whistle/black_whistle

@@ -1,0 +1,35 @@
+set.item:
+  itemName: Orphan Delving Shovel
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/tools/orphan_shovel
+  maxDamage: 60
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_wooden_tool
+      - correctForDrops: true
+        speed: 4
+        blockTypes:
+          - mineable/shovel
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/tools/orphan_shovel
+  parentModel: item/handheld
+set.recipes:
+  discoverRecipes: true
+  recipes:
+  - type: shaped
+    items:
+      P: minecraft:planks
+      S: minecraft:stick
+    shape:
+      - "P"
+      - "S"
+      - "S"
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

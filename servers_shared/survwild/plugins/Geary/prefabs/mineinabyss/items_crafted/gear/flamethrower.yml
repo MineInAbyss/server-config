@@ -1,0 +1,77 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Flamethrower
+  itemModel: mineinabyss:item_relic/flamethrower
+  maxStackSize: 1
+  lore:
+  - 'Grade II Relic'
+  - <#3d59ab>A relic born from decades of Orthian research.
+  - <#3d59ab>Flamethrowers are vastly considered inhumane in use.
+  - <font:small_bottom><gray><shadow:#00000000>Active ability. Projects flames on right click.
+  - <font:small_bottom><gray><shadow:#00000000>Requires Flamethrower Fuel within the inventory to work.
+itemModel:
+  type: model
+  model: mineinabyss:item_relic/flamethrower
+set.recipes:
+ result:
+   prefab: mineinabyss:flamethrower
+ discoverRecipes: true
+ recipes:
+ - type: shaped
+   items:
+     H:
+       prefab: mineinabyss:himushi_core
+     C:
+       prefab: mineinabyss:charcoal_sand_ingot
+     F:
+       prefab: mineinabyss:flamethrower_fuel
+     B:
+       prefab: mineinabyss:flamethrower_barrel
+     I:
+       prefab: mineinabyss:ikonia_plate
+   shape:
+     - "CIF"
+     - "BHC"
+     - "CCC"
+observe:
+  itemRightClick:
+  - become: parent
+  - ensure:
+      hasConsumable:
+        type: mineinabyss:flamethrower_fuel
+      mythicConditions:
+      - hasaurastacks{n=flamethrowercharge} true
+    onFail:
+    - sendActionBar:
+        text: <red>Out of fuel
+  - itemCooldown:
+      group: mineinabyss:flamethrower
+      duration: 5s
+  - mythicSkills:
+    - flamethrower_torrent
+  - consumeItem:
+      type: mineinabyss:flamethrower_fuel
+    when:
+    - chance: 0.3
+passive:
+- match:
+  - inHand
+  every: 0.1s
+  run:
+  - become: parent
+  - mythicSkills:
+    - flamethrower_charge
+- match:
+  - inInventory
+  every: 0.1s
+  run:
+  - become: parent
+  - ensure:
+        inSlot:
+          slots: [ 40 ]
+          item: mineinabyss:flamethrower
+  - mythicSkills:
+    - flamethrower_charge
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

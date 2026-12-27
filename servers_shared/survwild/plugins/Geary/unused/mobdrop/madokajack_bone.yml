@@ -1,12 +1,12 @@
 set.item:
   type: minecraft:bone
   itemName: <#1C439E>Madokajack Bone
-  itemModel: mineinabyss:mobdrop/mob_standard/madokajack_bone
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/madokajack_bone
   lore:
   - '<emojy:layer_3>:cosmetic_orth_coin:'
   - <#369AFF><i>Even their bones smell rancid.
 resourcepack:
-  model: mineinabyss:mobdrop/mob_standard/madokajack_bone
+  model: mineinabyss:item_base/mobdrops/mob_standard/madokajack_bone
   textures:
     layers:
-    - mineinabyss:mobdrop/mob_standard/madokajack_bone
+    - mineinabyss:item_base/mobdrops/mob_standard/madokajack_bone

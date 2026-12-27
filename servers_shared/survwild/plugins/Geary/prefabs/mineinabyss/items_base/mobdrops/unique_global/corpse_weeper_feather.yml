@@ -1,0 +1,12 @@
+set.item:
+  type: minecraft:feather
+  itemName: <#D12B26>Corpse-Weeper Feather
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/corpse_weeper_feather
+  lore:
+  - '<emojy:layer_2>:cosmetic_orth_coin:'
+  - <red>A quill for writing in blood.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/corpse_weeper_feather
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

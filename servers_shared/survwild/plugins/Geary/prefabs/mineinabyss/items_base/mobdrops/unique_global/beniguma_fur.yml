@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:black_wool
+  itemName: <#824243>Beniguma Fur
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/beniguma_fur
+  lore:
+  - '<emojy:layer_1>'
+  - <#4a4558><i>This used to be a cute fox-like creature...
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/beniguma_fur
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

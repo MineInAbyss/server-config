@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Fibers
+  itemModel: mineinabyss:item_base/mobdrops/generic/fibers
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/fibers
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

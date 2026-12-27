@@ -1,0 +1,18 @@
+set.item:
+  type: minecraft:paper
+  itemName: <gold>Guidebook
+  itemModel: mineinabyss:item_crafted/gear/utility/guidebook
+  maxStackSize: 1
+  lore:
+  - <yellow>A delver's companion, filled
+  - <yellow>with notes on the Abyss.
+  - <#3f536c><i>Open with right-click
+observe:
+  itemRightClick:
+  - become: parent
+  - mineinabyss:open_guidebook: {}
+resourcepack:
+  model: mineinabyss:item_crafted/gear/utility/guidebook
+  textures:
+    layers:
+    - mineinabyss:item_crafted/gear/utility/guidebook

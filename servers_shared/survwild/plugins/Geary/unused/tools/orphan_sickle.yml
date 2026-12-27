@@ -1,7 +1,7 @@
 set.item:
   itemName: Orphan Delving Sickle
   type: minecraft:wooden_hoe
-  itemModel: mineinabyss:gear/tools_regular/orphan_sickle
+  itemModel: mineinabyss:item_crafted/gear/tools/orphan_sickle
   maxDamage: 3000
   tool:
     rules:
@@ -17,7 +17,7 @@ observe:
 resourcepack:
   textures:
     layers:
-    - mineinabyss:gear/tools_regular/orphan_sickle
+    - mineinabyss:item_crafted/gear/tools/orphan_sickle
   parentModel: item/handheld
 set.recipes:
   discoverRecipes: true

@@ -1,0 +1,35 @@
+set.item:
+  itemName: Stingerhead Hoe
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/tools/stingerhead_hoe
+  maxDamage: 8000
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_netherite_tool
+      - correctForDrops: true
+        speed: 12
+        blockTypes:
+          - mineable/hoe
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/tools/stingerhead_hoe
+  parentModel: item/handheld
+set.recipes:
+  discoverRecipes: true
+  recipes:
+  - type: shaped
+    items:
+      M: mineinabyss:stingerhead_scale
+      S: minecraft:stick
+    shape:
+      - "MM"
+      - " S"
+      - " S"
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

@@ -1,7 +1,7 @@
 set.item:
   itemName: Stingerhead Sickle
   type: minecraft:wooden_hoe
-  itemModel: mineinabyss:gear/tools_regular/stingerhead_sickle
+  itemModel: mineinabyss:item_crafted/gear/tools/stingerhead_sickle
   maxDamage: 3000
   tool:
     rules:
@@ -12,7 +12,7 @@ set.item:
 resourcepack:
   textures:
     layers:
-    - mineinabyss:gear/tools_regular/stingerhead_sickle
+    - mineinabyss:item_crafted/gear/tools/stingerhead_sickle
   parentModel: item/handheld
 observe:
   itemRightClick:

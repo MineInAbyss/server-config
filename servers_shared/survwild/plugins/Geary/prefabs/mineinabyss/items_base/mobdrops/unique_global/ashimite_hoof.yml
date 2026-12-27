@@ -1,0 +1,12 @@
+set.item:
+  type: minecraft:flint
+  itemName: <#2597D9>Ashimite Hoof
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/ashimite_hoof
+  lore:
+  - '<emojy:layer_5>:cosmetic_orth_coin:'
+  - <#824E21><i>Excellent for starting fires!
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/ashimite_hoof
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

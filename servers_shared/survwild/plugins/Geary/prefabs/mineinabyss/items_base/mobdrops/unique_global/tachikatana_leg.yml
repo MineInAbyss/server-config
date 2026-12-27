@@ -1,0 +1,18 @@
+set.item:
+  type: minecraft:apple
+  itemName: <#00FFFF>Tachikatana Leg
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/tachikatana_leg
+  lore:
+  - '<emojy:layer_4><emojy:layer_5>'
+  - <#1B5BAD><i>Tastes like crab!
+  - <#1B5BAD><i>Too tough to cook!
+  food:
+    saturation: 5
+    nutrition: 5
+  consumable:
+    animation: EAT
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/tachikatana_leg
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

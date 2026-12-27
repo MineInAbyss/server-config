@@ -1,0 +1,16 @@
+set.item:
+  itemName: <#b74b4d><b>Mitty Token
+  lore:
+  - <#ff686b>
+  - <#ff686b>Bestowed upon those
+  - <#ff686b>who fund the server
+  - <#ff686b>to buy random shit
+  type: minecraft:emerald
+  itemModel: mineinabyss:item_crafted/currency/mitty_token
+disableItemInteractions: {}
+mineinabyss:mittytoken: {}
+itemModel:
+  texture: mineinabyss:item_crafted/currency/mitty_token
+creative_tab:
+  category: Other
+  vanilla_tab: minecraft:tools_and_utilities

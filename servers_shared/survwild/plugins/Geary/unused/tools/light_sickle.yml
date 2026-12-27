@@ -1,7 +1,7 @@
 set.item:
   itemName: Light Delving Sickle
   type: minecraft:wooden_hoe
-  itemModel: mineinabyss:gear/tools_regular/light_sickle
+  itemModel: mineinabyss:item_crafted/gear/tools/light_sickle
   maxDamage: 3000
   tool:
     rules:
@@ -17,7 +17,7 @@ observe:
 resourcepack:
   textures:
     layers:
-    - mineinabyss:gear/tools_regular/light_sickle
+    - mineinabyss:item_crafted/gear/tools/light_sickle
   parentModel: item/handheld
 set.recipes:
   discoverRecipes: true

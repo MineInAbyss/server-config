@@ -1,0 +1,107 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "mineinabyss:item_crafted/gear/tools/orphan_sickle",
+		"particle": "mineinabyss:item_crafted/gear/tools/orphan_sickle"
+	},
+	"elements": [
+		{
+			"from": [7.5, 0, 8],
+			"to": [8.5, 7, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 1, 8]},
+			"faces": {
+				"north": {"uv": [4, 8, 5, 15], "texture": "#0"},
+				"east": {"uv": [5, 8, 6, 15], "texture": "#0"},
+				"south": {"uv": [6, 8, 7, 15], "texture": "#0"},
+				"west": {"uv": [7, 8, 8, 15], "texture": "#0"},
+				"up": {"uv": [10, 11, 9, 10], "texture": "#0"},
+				"down": {"uv": [11, 10, 10, 11], "texture": "#0"}
+			}
+		},
+		{
+			"from": [8, 5, 3],
+			"to": [8, 13, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 1, 8]},
+			"faces": {
+				"east": {"uv": [0, 0, 7, 8], "texture": "#0"},
+				"west": {"uv": [7, 0, 14, 8], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7.5, 5.23671, 10.8373],
+			"to": [8.5, 6.23671, 12.8373],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [6.5, 1, 8]},
+			"faces": {
+				"north": {"uv": [11, 8, 12, 9], "texture": "#0"},
+				"east": {"uv": [8, 8, 10, 9], "texture": "#0"},
+				"south": {"uv": [9, 11, 10, 12], "texture": "#0"},
+				"west": {"uv": [8, 9, 10, 10], "texture": "#0"},
+				"up": {"uv": [9, 12, 8, 10], "texture": "#0"},
+				"down": {"uv": [11, 8, 10, 10], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7.20711, -1, 10.12132],
+			"to": [7.20711, 5, 12.12132],
+			"rotation": {"angle": 45, "axis": "y", "origin": [6.5, 1, 8]},
+			"faces": {
+				"east": {"uv": [0, 8, 2, 14], "texture": "#0"},
+				"west": {"uv": [2, 8, 4, 14], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 70, 0],
+			"translation": [-0.5, 3.25, 0.75]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 70, 0],
+			"translation": [-0.5, 3.25, 0.75]
+		},
+		"firstperson_righthand": {
+			"rotation": [-13, 47, -26],
+			"translation": [0.5, 1.75, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"firstperson_lefthand": {
+			"rotation": [-13, 47, -26],
+			"translation": [0.5, 1.75, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"ground": {
+			"rotation": [75, 74, 3],
+			"translation": [-0.75, -0.25, 1.75],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"gui": {
+			"rotation": [-85, -45, -86],
+			"translation": [-1.25, -2, 0]
+		},
+		"head": {
+			"rotation": [-21, 9, 7],
+			"translation": [0, 4, -5.75],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"fixed": {
+			"rotation": [0, 90, 0],
+			"translation": [1.25, 3.25, -0.75],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"on_shelf": {
+			"rotation": [0, 90, 0],
+			"translation": [2.25, 11.25, -1.5],
+			"scale": [1.5, 1.5, 1.5]
+		}
+	},
+	"groups": [
+		{
+			"name": "wooden_cycle_ver1",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3]
+		}
+	]
+}

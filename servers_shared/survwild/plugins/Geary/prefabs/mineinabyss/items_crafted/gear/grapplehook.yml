@@ -1,0 +1,69 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Grapple Hook
+  itemModel: mineinabyss:item_relic/grapplehook
+  maxStackSize: 1
+  lore:
+  - 'Grade II Relic'
+  - <#3d59ab>Getting around the Abyss can be quite tough. Thankfully 
+  - <#3d59ab>entrepreneurial delvers came up with this contraption.
+  - <#3d59ab>Use at your own risk.
+  - <font:small_bottom><gray><shadow:#00000000>Active ability. Right click to launch yourself
+  - <font:small_bottom><gray><shadow:#00000000>towards your target or pull mobs towards you.
+set.recipes:
+ result:
+   prefab: mineinabyss:grapplehook
+ discoverRecipes: true
+ recipes:
+ - type: shaped
+   items:
+     C:
+       prefab: mineinabyss:charcoal_sand_ingot
+     P:
+       prefab: mineinabyss:treble_winds
+     S:
+       prefab: mineinabyss:spikewalker_spike
+   shape:
+     - "CCC"
+     - "CCP"
+     - " CS"
+observe:
+  itemRightClick:
+  - become: parent
+  - ensure:
+      mythicConditions:
+      - hasaurastacks{n=gapplehookcharge} true
+      - hasaura{n=reliceffectcancel} false
+    onFail:
+    - sendActionBar:
+        text: <red>Out of Charge
+  - itemCooldown:
+      group: mineinabyss:grapplehook
+      duration: 7s
+  - mythicSkills:
+    - grapplehook_shoot
+passive:
+- match:
+  - inHand
+  every: 0.1s
+  run:
+  - become: parent
+  - mythicSkills:
+    - grapplehook_charge
+- match:
+  - inInventory
+  every: 0.1s
+  run:
+  - become: parent
+  - ensure:
+        inSlot:
+          slots: [ 40 ]
+          item: mineinabyss:grapplehook
+  - mythicSkills:
+    - grapplehook_charge
+itemModel:
+  type: model
+  model: mineinabyss:item_relic/grapple_hook/grapplinghookretracted
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

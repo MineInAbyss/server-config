@@ -1,0 +1,26 @@
+set.item:
+  itemName: <#0047AB>Flamethrower Barrel
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/intermediate/flamethrower_barrel
+itemModel:
+  texture: mineinabyss:item_crafted/intermediate/flamethrower_barrel
+set.recipes:
+ result:
+   prefab: mineinabyss:flamethrower_barrel
+ discoverRecipes: true
+ recipes:
+ - type: shaped
+   items:
+     C:
+       prefab: mineinabyss:charcoal_sand_ingot
+     I:
+       type: minecraft:iron_ingot
+     P:
+       prefab: mineinabyss:ikonia_plate
+   shape:
+     - "CCC"
+     - "IIP"
+     - "CCC"
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

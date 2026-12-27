@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Undye
+  itemModel: mineinabyss:item_base/mobdrops/generic/undye
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/undye
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

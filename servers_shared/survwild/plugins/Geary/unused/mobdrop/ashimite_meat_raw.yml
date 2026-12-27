@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#2597D9>Raw Ashimite Meat
-  itemModel: mineinabyss:mobdrop/mob_standard/ashimite_meat
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/ashimite_meat
   lore:
   - '<emojy:layer_5>'
   - <#824E21><i>Seems like a great source of food.
@@ -27,13 +27,13 @@ set.item:
 replaceBurnedDrop:
   prefab: mineinabyss:ashimite_meat_cooked
 itemModel:
-  key: mineinabyss:mobdrop/mob_standard/ashimite_meat
+  key: mineinabyss:item_base/mobdrops/mob_standard/ashimite_meat
   model:
     type: condition
     property: custom_model_data
     onTrue:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/ashimite_meat_cooked
+      texture: mineinabyss:item_base/mobdrops/mob_standard/ashimite_meat_cooked
     onFalse:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/ashimite_meat_raw
+      texture: mineinabyss:item_base/mobdrops/mob_standard/ashimite_meat_raw

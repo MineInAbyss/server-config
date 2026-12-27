@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:cobweb
+  itemName: <#116AAD>Bundle of Silkfang Silk
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/bundle_of_silkfang_silk
+  lore:
+  - '<emojy:layer_1><emojy:layer_2>'
+  - <#ED4C4C>Most people don't enjoy getting
+  - <#ED4C4C>stuck in this.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/bundle_of_silkfang_silk
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

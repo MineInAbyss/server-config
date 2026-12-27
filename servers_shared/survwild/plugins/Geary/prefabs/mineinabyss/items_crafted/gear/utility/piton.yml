@@ -1,0 +1,21 @@
+set.item:
+  itemName: Piton
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/utility/piton
+  maxStackSize: 16
+climb:piton: {}
+itemModel:
+  model:
+    type: select
+    property: display_context
+    cases:
+      - when: fixed
+        model:
+          type: reference
+          model: mineinabyss:item_crafted/gear/utility/piton
+    fallback:
+      type: texture
+      texture: mineinabyss:item_crafted/gear/utility/piton_icon
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

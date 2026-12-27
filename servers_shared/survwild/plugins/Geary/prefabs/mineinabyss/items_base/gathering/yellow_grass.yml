@@ -1,0 +1,25 @@
+set.item:
+  type: minecraft:clock
+  itemName: Yellow Grass
+  itemModel: mineinabyss:item_base/gathering/yellow_grass
+  maxStackSize: 32
+  lore:
+  - <yellow>Smooth rock.
+  - <font:small_bottom><gray><shadow:#00000000>Active ability. Right click to throw.
+
+observe:
+  itemRightClick:
+  - become: parent
+  - itemCooldown:
+      group: mineinabyss:pebble
+      duration: 2s
+  - mythicSkills:
+    - pebble_throw
+  - consumeItem:
+      type: mineinabyss:pebble
+    
+itemModel:
+  texture: mineinabyss:item_base/gathering/yellow_grass
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

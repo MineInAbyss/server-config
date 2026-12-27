@@ -1,0 +1,44 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Heavy Delving Helmet
+  itemModel: mineinabyss:item_crafted/gear/armor/heavy_helmet
+  equippable:
+    slot: HEAD
+    model: mineinabyss:armor_heavy
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:heavy_helmet
+        amount: 2.0
+        operation: ADD_NUMBER
+        slotGroup: HEAD
+      display:
+        type: DEFAULT
+  maxStackSize: 1
+  maxDamage: 236
+  enchantable: 0
+  enchantmentGlintOverride: false
+  lore:
+  - 'Delving equipment for Blue Whistles'
+  - 'issued by the Guild in Orth.'
+itemModel:
+  model:
+    type: composite
+    models:
+      - type: texture
+        texture: mineinabyss:item_crafted/gear/armor/heavy_helmet
+      - type: select
+        property: display_context
+        fallback:
+          type: empty
+        cases:
+          - when: gui
+            model:
+              type: texture
+              texture: mineinabyss:item_crafted/gear/armor/rarity_marker
+              tints:
+                - type: constant
+                  value: 3237560
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:combat

@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Small Hide
+  itemModel: mineinabyss:item_base/mobdrops/generic/hide_small
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/hide_small
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

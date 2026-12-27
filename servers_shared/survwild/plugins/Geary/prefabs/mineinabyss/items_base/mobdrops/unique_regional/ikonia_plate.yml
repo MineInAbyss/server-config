@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:iron_block
+  itemName: <#9ff3f3>Ikonia Plate
+  itemModel: mineinabyss:item_base/mobdrops/unique_regional/ikonia_plate
+  lore:
+  - '<emojy:layer_5>'
+  - <#edfeff>The skin is tough, but the meat... Yum!
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_regional/ikonia_plate
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

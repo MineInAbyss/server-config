@@ -1,0 +1,44 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Charcoal Sand Boots
+  itemModel: mineinabyss:item_crafted/gear/armor/charcoal_sand_boots
+  equippable:
+    slot: FEET
+    model: mineinabyss:armor_charcoal_sand
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:charcoal_sand_boots
+        amount: 4.0
+        operation: ADD_NUMBER
+        slotGroup: FEET
+      display:
+        type: DEFAULT
+  maxStackSize: 1
+  maxDamage: 429
+  enchantable: 0
+  enchantmentGlintOverride: false
+  lore:
+  - 'Delving equipment for Moon Whistles'
+  - 'issued by the Guild in Orth.'
+itemModel:
+  model:
+    type: composite
+    models:
+      - type: texture
+        texture: mineinabyss:item_crafted/gear/armor/charcoal_sand_boots
+      - type: select
+        property: display_context
+        fallback:
+          type: empty
+        cases:
+          - when: gui
+            model:
+              type: texture
+              texture: mineinabyss:item_crafted/gear/armor/rarity_marker
+              tints:
+                - type: constant
+                  value: 8597944
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:combat

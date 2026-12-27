@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: "Armor Upgrade: Stingerhead"
+  itemModel: mineinabyss:item_crafted/gear/utility/armor_upgrade_stingerhead
+  maxStackSize: 1
+itemModel:
+  texture: mineinabyss:item_crafted/gear/utility/armor_upgrade_stingerhead
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

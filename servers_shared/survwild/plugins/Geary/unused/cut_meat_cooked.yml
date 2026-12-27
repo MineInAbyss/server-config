@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: Cooked Cut Meat
-  itemModel: mineinabyss:dish/cut_meat_cooked
+  itemModel: mineinabyss:item_crafted/meal/cut_meat_cooked
   food:
     saturation: 12.8
     nutrition: 6
@@ -19,7 +19,7 @@ set.recipes:
     experience: 2
     cookingTime: 50
 resourcepack:
-  model: mineinabyss:dish/cut_meat_cooked
+  model: mineinabyss:item_crafted/meal/cut_meat_cooked
   textures:
     layers:
-    - mineinabyss:dish/cut_meat_cooked
+    - mineinabyss:item_crafted/meal/cut_meat_cooked

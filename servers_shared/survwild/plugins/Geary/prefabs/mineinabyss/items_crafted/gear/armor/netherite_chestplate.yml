@@ -1,0 +1,44 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Netherite Chestplate
+  itemModel: mineinabyss:item_crafted/gear/armor/netherite_chestplate
+  equippable:
+    slot: CHEST
+    model: mineinabyss:armor_netherite
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:netherite_chestplate
+        amount: 6.0
+        operation: ADD_NUMBER
+        slotGroup: CHEST
+      display:
+        type: DEFAULT
+  maxStackSize: 1
+  maxDamage: 655
+  enchantable: 0
+  enchantmentGlintOverride: false
+  lore:
+  - 'Delving equipment for Black Whistles'
+  - 'issued by the Guild in Orth.'
+itemModel:
+  model:
+    type: composite
+    models:
+      - type: texture
+        texture: mineinabyss:item_crafted/gear/armor/netherite_chestplate
+      - type: select
+        property: display_context
+        fallback:
+          type: empty
+        cases:
+          - when: gui
+            model:
+              type: texture
+              texture: mineinabyss:item_crafted/gear/armor/rarity_marker
+              tints:
+                - type: constant
+                  value: 2173742
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:combat

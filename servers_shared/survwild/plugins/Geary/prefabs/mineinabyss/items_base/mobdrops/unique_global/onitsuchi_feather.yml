@@ -1,0 +1,15 @@
+set.item:
+  type: minecraft:feather
+  itemName: <#5C471D>Onitsuchi Feather
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/onitsuchi_feather
+  lore:
+  - '<emojy:layer_4><emojy:layer_5>:cosmetic_orth_coin:'
+  - <#A9CCCA>Just a feather, innit?
+  cookingFuel:
+    burnTime: 160s
+    speedMultiplier: 2.0
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/onitsuchi_feather
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

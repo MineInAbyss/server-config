@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Fat
+  itemModel: mineinabyss:item_base/mobdrops/generic/fat
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/fat
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -1,7 +1,7 @@
 set.item:
   itemName: Charcoal Sand Sickle
   type: minecraft:wooden_hoe
-  itemModel: mineinabyss:gear/tools_regular/charcoal_sand_sickle
+  itemModel: mineinabyss:item_crafted/gear/tools/charcoal_sand_sickle
   maxDamage: 3000
   tool:
     rules:
@@ -17,7 +17,7 @@ observe:
 resourcepack:
   textures:
     layers:
-    - mineinabyss:gear/tools_regular/charcoal_sand_sickle
+    - mineinabyss:item_crafted/gear/tools/charcoal_sand_sickle
   parentModel: item/handheld
 set.recipes:
   discoverRecipes: true

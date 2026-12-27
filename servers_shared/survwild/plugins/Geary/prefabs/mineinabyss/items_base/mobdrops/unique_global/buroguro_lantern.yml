@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:ochre_froglight
+  itemName: <#a3f7a2>Buroguro Lantern
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/buroguro_lantern
+  lore:
+  - '<emojy:layer_3>'
+  - <#38896d><i>Seems to be poisonous.
+  - <#38896d><i>I best not eat it...
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/buroguro_lantern
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

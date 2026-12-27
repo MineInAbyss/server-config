@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#b754c2>Raw Billabonk Leg
-  itemModel: mineinabyss:mobdrop/mob_standard/billabonk_leg
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/billabonk_leg
   lore:
   - '<emojy:layer_2>'
   - <#0357AB><i>Do the stanky leg
@@ -16,13 +16,13 @@ set.item:
 replaceBurnedDrop:
   prefab: mineinabyss:billabonk_leg_cooked
 itemModel:
-  key: mineinabyss:mobdrop/mob_standard/billabonk_leg
+  key: mineinabyss:item_base/mobdrops/mob_standard/billabonk_leg
   model:
     type: condition
     property: custom_model_data
     onTrue:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/billabonk_leg_cooked
+      texture: mineinabyss:item_base/mobdrops/mob_standard/billabonk_leg_cooked
     onFalse:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/billabonk_leg_raw
+      texture: mineinabyss:item_base/mobdrops/mob_standard/billabonk_leg_raw

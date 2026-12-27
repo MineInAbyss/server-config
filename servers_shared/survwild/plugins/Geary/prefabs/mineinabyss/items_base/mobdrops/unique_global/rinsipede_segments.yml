@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:bone_meal
+  itemName: <#6e2e3c>Rinsipede Segments
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/rinsipede_segments
+  lore:
+  - '<emojy:layer_3>'
+  - <#a39039><i>I've heard their body makes
+  - <#a39039><i>for a great fertiliser.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/rinsipede_segments
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

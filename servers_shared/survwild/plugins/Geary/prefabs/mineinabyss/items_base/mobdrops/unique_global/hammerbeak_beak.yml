@@ -1,0 +1,15 @@
+set.item:
+  type: minecraft:flint
+  itemName: <#613F0C>Hammerbeak Beak
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/hammerbeak_beak
+  lore:
+  - '<emojy:layer_1><emojy:layer_2><emojy:layer_4>:cosmetic_orth_coin:'
+  - <yellow>Can be used as a fire starter
+  - <yellow>when combined with a little steel.
+  - <#A9CCCA><i>It seems sharp enough
+  - <#A9CCCA><i>to put an eye out.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/hammerbeak_beak
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

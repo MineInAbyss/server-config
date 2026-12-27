@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:prismarine_crystals
+  itemName: <#7D93FF>Kakatsumuri Shell
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/kakatsumuri_shell
+  lore:
+  - '<emojy:layer_3>:cosmetic_orth_coin:'
+  - <#B8FFBA><i>Even after death the shell
+  - <#B8FFBA><i>still keeps it bright glow.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/kakatsumuri_shell
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

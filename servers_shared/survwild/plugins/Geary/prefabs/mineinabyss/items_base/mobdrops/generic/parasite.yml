@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Parasite
+  itemModel: mineinabyss:item_base/mobdrops/generic/parasite
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/parasite
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

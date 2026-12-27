@@ -1,13 +1,13 @@
 set.item:
   type: minecraft:clock
-  itemModel: mineinabyss:mobdrop/mob_standard/parasitic_watershrooms
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/parasitic_watershrooms
   itemName: <#913188>Parasitic Watershrooms
   lore:
   - '<emojy:layer_4>:cosmetic_orth_coin:'
   - <yellow>Sucks nutrients from its host, releasing
   - <yellow>them back when the host is near death.
 itemModel:
-  texture: mineinabyss:item/parasitic_watershrooms
+  texture: mineinabyss:item_base/gathering/generic/parasitic_watershrooms
 nexo:custom_block:
   type: STRINGBLOCK
   model: mineinabyss:block/water_shroom/water_shroom

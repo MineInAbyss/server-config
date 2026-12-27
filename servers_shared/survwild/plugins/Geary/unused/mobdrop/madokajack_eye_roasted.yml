@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:fermented_spider_eye
   itemName: <#1C439E>Roasted Madokajack Eye
-  itemModel: mineinabyss:mobdrop/mob_standard/madokajack_eye_roasted
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/madokajack_eye_roasted
   lore:
   - '<emojy:layer_3>'
   - <yellow>I wonder how many people in Orth
@@ -18,7 +18,7 @@ set.recipes:
     experience: 2
     cookingTime: 2.5s
 resourcepack:
-  model: mineinabyss:mobdrop/mob_standard/madokajack_eye_roasted
+  model: mineinabyss:item_base/mobdrops/mob_standard/madokajack_eye_roasted
   textures:
     layers:
-    - mineinabyss:mobdrop/mob_standard/madokajack_eye_roasted
+    - mineinabyss:item_base/mobdrops/mob_standard/madokajack_eye_roasted

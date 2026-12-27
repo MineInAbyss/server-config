@@ -1,0 +1,35 @@
+set.item:
+  itemName: Charcoal Sand Hoe
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/tools/charcoal_sand_hoe
+  maxDamage: 2000
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_diamond_tool
+      - correctForDrops: true
+        speed: 8
+        blockTypes:
+          - mineable/hoe
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/tools/charcoal_sand_hoe
+  parentModel: item/handheld
+set.recipes:
+  discoverRecipes: true
+  recipes:
+  - type: shaped
+    items:
+      C: mineinabyss:charcoal_sand_ingot
+      S: minecraft:stick
+    shape:
+      - "CC"
+      - " S"
+      - " S"
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

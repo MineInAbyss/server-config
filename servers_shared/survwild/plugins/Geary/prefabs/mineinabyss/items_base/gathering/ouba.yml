@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:clock
+  itemName: Ouba
+  itemModel: mineinabyss:item_base/gathering/ouba
+  maxStackSize: 32
+  lore:
+  - <yellow>Smooth rock.
+  - <font:small_bottom><gray><shadow:#00000000>Active ability. Right click to throw.
+itemModel:
+  texture: mineinabyss:item_base/gathering/ouba
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

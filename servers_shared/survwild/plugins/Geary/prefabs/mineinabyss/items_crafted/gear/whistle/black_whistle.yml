@@ -1,0 +1,19 @@
+set.item:
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/whistle/black_whistle
+  itemName: Black Whistle
+  maxStackSize: 1
+itemModel:
+  type: model
+  model: mineinabyss:item_crafted/gear/whistle/black_whistle
+observe:
+  itemRightClick:
+  - become: parent
+  - itemCooldown:
+      group: mineinabyss:whistle
+      duration: 5s
+  - playSound:
+      sound: mineinabyss:item.whistle.black
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

@@ -1,0 +1,14 @@
+set.item:
+  type: minecraft:slime_ball
+  itemName: <#257BEB>Swarmhoarder Jelly
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/swarmshocker_jelly
+  lore:
+  - '<emojy:layer_5>:cosmetic_orth_coin:'
+  - <#1B5BAD><i>Very sticky, almost like some sort of resin.
+  - <#1B5BAD><i>Tastes very watery...
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/swarmshocker_jelly
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:clock
   itemName: <#59ac7a>Raw Dosetori Meat
-  itemModel: mineinabyss:mobdrop/mob_standard/dosetori_meat
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/dosetori_meat
   lore:
   - '<emojy:layer_2><emojy:layer_3>'
   - <#d6b12c><i>Tastes like chicken.
@@ -16,13 +16,13 @@ set.item:
 replaceBurnedDrop:
   prefab: mineinabyss:dosetori_meat_cooked
 itemModel:
-  key: mineinabyss:mobdrop/mob_standard/dosetori_meat
+  key: mineinabyss:item_base/mobdrops/mob_standard/dosetori_meat
   model:
     type: condition
     property: custom_model_data
     onTrue:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/dosetori_meat_cooked
+      texture: mineinabyss:item_base/mobdrops/mob_standard/dosetori_meat_cooked
     onFalse:
       type: texture
-      texture: mineinabyss:mobdrop/mob_standard/dosetori_meat_raw
+      texture: mineinabyss:item_base/mobdrops/mob_standard/dosetori_meat_raw

@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Baked Magotato
+  itemModel: mineinabyss:item_base/gathering/magotato_baked
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/gathering/magotato_baked
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

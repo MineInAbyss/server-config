@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Tooth
+  itemModel: mineinabyss:item_base/mobdrops/generic/tooth
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/tooth
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

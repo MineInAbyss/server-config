@@ -1,0 +1,27 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Merchant Chestplate
+  itemModel: mineinabyss:item_crafted/gear/armor/gold_chestplate
+  equippable:
+    slot: CHEST
+    model: mineinabyss:armor_gold
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:gold_chestplate
+        amount: 1.0
+        operation: ADD_NUMBER
+        slotGroup: CHEST
+      display:
+        type: DEFAULT
+  maxStackSize: 1
+  maxDamage: 112
+  enchantable: 0
+  enchantmentGlintOverride: false
+  lore:
+  - 'Merchant outfit embellished with gold.'
+itemModel:
+  texture: mineinabyss:item_crafted/gear/armor/gold_chestplate
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:combat

@@ -1,0 +1,16 @@
+set.item:
+  itemName: <#D9C48A>Headlamp
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/utility/headlamp
+  maxStackSize: 1
+  lore:
+  - <#D2D489>A caver's lamp strapped to a battered helmet.
+  - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Lights the way ahead of you.
+passiveItem: {}
+headlamp:
+  level: 3
+itemModel:
+  texture: mineinabyss:item_crafted/gear/utility/headlamp
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

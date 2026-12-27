@@ -1,0 +1,29 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#AC8053>Spread Sphere
+  itemModel: mineinabyss:item_base/deposits/sunsphere_l2
+  lore:
+  - '<emojy:layer_2> Grade IV Relic'
+  - <#BB9672>It is an egg-shaped relic with
+  - <#BB9672>grey patterns on its surface.
+  - <#BB9672>It has a rigrid texture and has a cracking
+  - <#BB9672>noise like eggs if pressure is applied to it.
+  - <#C4A484><i>Shoots multiple projectiles
+  - <#C4A484><i>after being thrown.
+observe:
+  itemRightClick:
+  - become: parent
+  - itemCooldown:
+      group: mineinabyss:spreadsphere
+      duration: 5s
+  - mythicSkills:
+    - spreadthrow
+  - consumeItem:
+      type: mineinabyss:sunsphere_l2
+    when:
+    - chance: 1
+itemModel:
+  texture: mineinabyss:item_base/deposits/sunsphere_l2
+creative_tab:
+  category: Relics
+  vanilla_tab: minecraft:tools_and_utilities

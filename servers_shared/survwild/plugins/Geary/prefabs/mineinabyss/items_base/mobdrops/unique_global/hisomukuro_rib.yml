@@ -1,0 +1,14 @@
+set.item:
+  type: minecraft:bone
+  itemName: <#c7bcad>Hisomukuro Rib
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/hisomukuro_rib
+  lore:
+  - '<emojy:layer_5>'
+  - <#524D47><i>Its bony on the outside but
+  - <#524D47><i>Metallic on the inside!
+  - <#524D47><i>prehaps i can use this to launch something...
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/hisomukuro_rib
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

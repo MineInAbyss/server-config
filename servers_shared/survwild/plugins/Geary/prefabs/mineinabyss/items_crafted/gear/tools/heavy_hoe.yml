@@ -1,0 +1,35 @@
+set.item:
+  itemName: Heavy Delving Hoe
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/tools/heavy_hoe
+  maxDamage: 400
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_iron_tool
+      - correctForDrops: true
+        speed: 6
+        blockTypes:
+          - mineable/hoe
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/tools/heavy_hoe
+  parentModel: item/handheld
+set.recipes:
+  discoverRecipes: true
+  recipes:
+  - type: shaped
+    items:
+      I: minecraft:iron_ingot
+      S: minecraft:stick
+    shape:
+      - "II"
+      - " S"
+      - " S"
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

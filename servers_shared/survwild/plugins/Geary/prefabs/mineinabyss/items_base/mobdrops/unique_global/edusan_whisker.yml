@@ -1,0 +1,14 @@
+set.item:
+  type: minecraft:echo_shard
+  itemName: <#800080>Edusan Whisker
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/edusan_whisker
+  lore:
+  - '<emojy:layer_5>:cosmetic_orth_coin:'
+  - <#ee5bb8><i>When I touch this I start
+  - <#ee5bb8><i>hearing voices...
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/edusan_whisker
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

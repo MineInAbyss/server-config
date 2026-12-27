@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Cooked Meat Scraps
+  itemModel: mineinabyss:item_crafted/meal/meat_scraps_cooked
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_crafted/meal/meat_scraps_cooked
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

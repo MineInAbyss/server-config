@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Roots
+  itemModel: mineinabyss:item_base/mobdrops/generic/roots
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/roots
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

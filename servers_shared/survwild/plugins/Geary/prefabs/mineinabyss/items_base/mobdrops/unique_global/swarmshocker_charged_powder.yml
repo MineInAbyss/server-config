@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:gunpowder
+  itemName: <#257BEB>Swarmshocker Charged Powder
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/swarmshocker_charged_powder
+  lore:
+  - '<emojy:layer_4><emojy:layer_5>'
+  - <#1B5BAD><i>This stores an impressive amount of energy!
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/swarmshocker_charged_powder
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

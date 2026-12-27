@@ -1,0 +1,24 @@
+set.item:
+  itemName: <gold>Laments Thread
+  type: minecraft:clock
+  itemModel: mineinabyss:item_relic/laments_thread
+  lore:
+  - '<emojy:layer_1> Grade III Relic Material'
+  - <#cdd13d>It’s unclear why Delvers carry Laments Thread with them, given 
+  - <#cdd13d>its effects. Nonetheless, it finds its use with certain groups.
+  - <font:small_bottom><gray><shadow:#00000000>Passive slot ability. Causes weakness and
+  - <font:small_bottom><gray><shadow:#00000000>mining fatigue to the user and the surroundings.
+passiveItem: {}
+passive:
+- match:
+  - inPassive
+  every: 2s
+  run:
+  - become: parent
+  - mythicSkills:
+    - laments_thread
+itemModel:
+  texture: mineinabyss:item_relic/laments_thread
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

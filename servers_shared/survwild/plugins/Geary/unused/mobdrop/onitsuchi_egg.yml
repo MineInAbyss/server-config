@@ -1,7 +1,7 @@
 set.item:
   type: minecraft:egg
   itemName: <#5C471D>Onitsuchi Egg
-  itemModel: mineinabyss:mobdrop/mob_standard/onitsuchi_egg
+  itemModel: mineinabyss:item_base/mobdrops/mob_standard/onitsuchi_egg
   lore:
   - '<emojy:layer_4><emojy:layer_5>'
   - <yellow>Can be used as a cooking ingredient
@@ -9,7 +9,7 @@ set.item:
   - <#A9CCCA><i>Mother Onitsuchi does
   - <#A9CCCA><i>not look to happy...
 resourcepack:
-  model: mineinabyss:mobdrop/mob_standard/onitsuchi_egg
+  model: mineinabyss:item_base/mobdrops/mob_standard/onitsuchi_egg
   textures:
     layers:
-    - mineinabyss:mobdrop/mob_standard/onitsuchi_egg
+    - mineinabyss:item_base/mobdrops/mob_standard/onitsuchi_egg

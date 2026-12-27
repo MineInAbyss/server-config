@@ -1,0 +1,9 @@
+set.item:
+  itemName: Rope
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/utility/rope
+  maxStackSize: 1
+climb:rope: {}
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

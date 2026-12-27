@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:clay_ball
+  itemName: <#800080>Edusan Scale
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/edusan_scale
+  lore:
+  - '<emojy:layer_5>'
+  - <#ee5bb8><i>Exudes a beautifully ominous aura.
+disableItemInteractions: {}
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/edusan_scale
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Raw Meat Scraps
+  itemModel: mineinabyss:item_crafted/gear/utility/meat_scraps_raw
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_crafted/gear/utility/meat_scraps_raw
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

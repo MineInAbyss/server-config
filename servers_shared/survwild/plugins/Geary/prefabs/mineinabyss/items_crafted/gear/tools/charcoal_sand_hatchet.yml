@@ -1,0 +1,41 @@
+set.item:
+  itemName: Charcoal Sand Hatchet
+  type: minecraft:clock
+  itemModel: mineinabyss:item_crafted/gear/tools/charcoal_sand_hatchet
+  maxDamage: 2000
+  weapon:
+    damagePerAttack: 1
+    disableBlockingDuration: 1s
+  attributeModifiers:
+    - attribute: minecraft:attack_damage
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: 17.0
+        slotGroup: mainhand
+      display:
+        type: DEFAULT
+    - attribute: minecraft:attack_speed
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: -2.4
+        slotGroup: mainhand
+      display:
+        type: HIDDEN
+itemModel:
+  type: texture
+  texture: mineinabyss:item_crafted/gear/tools/charcoal_sand_hatchet
+  parentModel: item/handheld
+set.recipes:
+  discoverRecipes: true
+  recipes:
+  - type: shaped
+    items:
+      C: mineinabyss:charcoal_sand_ingot
+      S: minecraft:stick
+    shape:
+      - "C"
+      - "C"
+      - "S"
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:tools_and_utilities

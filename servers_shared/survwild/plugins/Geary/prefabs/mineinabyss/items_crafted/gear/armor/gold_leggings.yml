@@ -1,0 +1,27 @@
+set.item:
+  type: minecraft:clock
+  itemName: <#0047AB>Merchant Leggings
+  itemModel: mineinabyss:item_crafted/gear/armor/gold_leggings
+  equippable:
+    slot: LEGS
+    model: mineinabyss:armor_gold
+  attributeModifiers:
+    - attribute: minecraft:armor
+      modifier:
+        key: mineinabyss:gold_leggings
+        amount: 1.0
+        operation: ADD_NUMBER
+        slotGroup: LEGS
+      display:
+        type: DEFAULT
+  maxStackSize: 1
+  maxDamage: 105
+  enchantable: 0
+  enchantmentGlintOverride: false
+  lore:
+  - 'Merchant outfit embellished with gold.'
+itemModel:
+  texture: mineinabyss:item_crafted/gear/armor/gold_leggings
+creative_tab:
+  category: Gear
+  vanilla_tab: minecraft:combat

@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:feather
+  itemName: Feather
+  itemModel: mineinabyss:item_base/mobdrops/generic/feather
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/feather
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

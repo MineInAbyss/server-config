@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Poisonous Magotato
+  itemModel: mineinabyss:item_base/gathering/magotato_poisonous
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/gathering/magotato_poisonous
+creative_tab:
+  category: Food
+  vanilla_tab: minecraft:food_and_drinks

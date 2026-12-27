@@ -1,0 +1,13 @@
+set.item:
+  type: minecraft:turtle_scute
+  itemName: <#3C3B4A>Titanjaw Scale
+  itemModel: mineinabyss:item_base/mobdrops/unique_global/titanjaw_scale
+  lore:
+  - '<emojy:layer_5>:cosmetic_orth_coin:'
+  - <#0C7787><i>Might be useful to craft gear
+  - <#0C7787><i>with if I collect enough.
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/unique_global/titanjaw_scale
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients
