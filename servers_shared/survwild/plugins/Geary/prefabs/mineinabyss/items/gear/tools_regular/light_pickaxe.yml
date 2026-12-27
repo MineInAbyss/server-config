@@ -1,12 +1,16 @@
 set.item:
   itemName: Light Delving Pickaxe
-  type: minecraft:diamond_pickaxe
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/light_pickaxe
   maxDamage: 190
   tool:
     defaultMiningSpeed: 1.0
     damagePerBlock: 1
     rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_stone_tool
       - correctForDrops: true
         speed: 5
         blockTypes:
@@ -20,10 +24,10 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      C: minecraft:cobblestone
       S: minecraft:stick
     shape:
-      - "MMM"
+      - "CCC"
       - " S "
       - " S "
 creative_tab:

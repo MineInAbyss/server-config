@@ -1,8 +1,38 @@
 set.item:
   itemName: Stingerhead Axe
-  type: minecraft:diamond_axe
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/stingerhead_axe
   maxDamage: 8000
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_netherite_tool
+      - correctForDrops: true
+        speed: 12
+        blockTypes:
+          - mineable/axe
+  weapon:
+    damagePerAttack: 1
+    disableBlockingDuration: 10s
+  attributeModifiers:
+    - attribute: minecraft:attack_damage
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: 43.0
+        slotGroup: mainhand
+      display:
+        type: DEFAULT
+    - attribute: minecraft:attack_speed
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: -3.4
+        slotGroup: mainhand
+      display:
+        type: HIDDEN
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/stingerhead_axe
@@ -12,7 +42,7 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      M: mineinabyss:stingerhead_scale
       S: minecraft:stick
     shape:
       - "MM"

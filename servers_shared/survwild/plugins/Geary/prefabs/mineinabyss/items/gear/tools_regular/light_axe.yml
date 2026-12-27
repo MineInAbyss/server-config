@@ -1,16 +1,38 @@
 set.item:
   itemName: Light Delving Axe
-  type: minecraft:diamond_axe
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/light_axe
   maxDamage: 190
   tool:
     defaultMiningSpeed: 1.0
     damagePerBlock: 1
     rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_stone_tool
       - correctForDrops: true
         speed: 5
         blockTypes:
           - mineable/axe
+  weapon:
+    damagePerAttack: 1
+    disableBlockingDuration: 2s
+  attributeModifiers:
+    - attribute: minecraft:attack_damage
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: 8.0
+        slotGroup: mainhand
+      display:
+        type: DEFAULT
+    - attribute: minecraft:attack_speed
+      modifier:
+        key: mineinabyss:attribute_slot
+        amount: -3.4
+        slotGroup: mainhand
+      display:
+        type: HIDDEN
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/light_axe
@@ -20,11 +42,11 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      C: minecraft:cobblestone 
       S: minecraft:stick
     shape:
-      - "MM"
-      - "MS"
+      - "CC"
+      - "CS"
       - " S"
 creative_tab:
   category: Gear

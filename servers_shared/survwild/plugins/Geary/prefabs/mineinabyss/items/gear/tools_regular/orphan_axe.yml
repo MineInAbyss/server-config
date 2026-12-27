@@ -7,25 +7,29 @@ set.item:
     defaultMiningSpeed: 1.0
     damagePerBlock: 1
     rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_wooden_tool
       - correctForDrops: true
         speed: 4
         blockTypes:
           - mineable/axe
   weapon:
     damagePerAttack: 1
-    disableBlockingDuration: 2s
+    disableBlockingDuration: 0s
   attributeModifiers:
     - attribute: minecraft:attack_damage
       modifier:
         key: mineinabyss:attribute_slot
-        amount: 8.0
+        amount: 6.0
         slotGroup: mainhand
       display:
         type: DEFAULT
     - attribute: minecraft:attack_speed
       modifier:
         key: mineinabyss:attribute_slot
-        amount: -2.4
+        amount: -3.4
         slotGroup: mainhand
       display:
         type: HIDDEN
@@ -38,11 +42,11 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: minecraft:planks
+      P: minecraft:planks
       S: minecraft:stick
     shape:
-      - "MM"
-      - "MS"
+      - "PP"
+      - "PS"
       - " S"
 creative_tab:
   category: Gear

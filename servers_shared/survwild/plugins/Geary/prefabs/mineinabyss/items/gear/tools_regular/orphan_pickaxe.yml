@@ -24,10 +24,10 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: minecraft:planks
+      P: minecraft:planks
       S: minecraft:stick
     shape:
-      - "MMM"
+      - "PPP"
       - " S "
       - " S "
 creative_tab:

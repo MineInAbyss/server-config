@@ -1,8 +1,20 @@
 set.item:
   itemName: Stingerhead Shovel
-  type: minecraft:diamond_shovel
+  type: minecraft:clock
   itemModel: mineinabyss:gear/tools_regular/stingerhead_shovel
   maxDamage: 8000
+  tool:
+    defaultMiningSpeed: 1.0
+    damagePerBlock: 1
+    rules:
+      - correctForDrops: false
+        speed: 0.1
+        blockTypes:
+          - incorrect_for_netherite_tool
+      - correctForDrops: true
+        speed: 12
+        blockTypes:
+          - mineable/shovel
 itemModel:
   type: texture
   texture: mineinabyss:gear/tools_regular/stingerhead_shovel
@@ -12,7 +24,7 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: mineinabyss:charcoal_sand_ingot
+      M: mineinabyss:stingerhead_scale
       S: minecraft:stick
     shape:
       - "M"

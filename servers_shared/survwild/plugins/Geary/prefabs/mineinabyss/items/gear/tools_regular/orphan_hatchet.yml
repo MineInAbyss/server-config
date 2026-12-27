@@ -4,13 +4,13 @@ set.item:
   itemModel: mineinabyss:gear/tools_regular/orphan_hatchet
   maxDamage: 60
   weapon:
-    damagePerAttack: 6
+    damagePerAttack: 1
     disableBlockingDuration: 1s
   attributeModifiers:
     - attribute: minecraft:attack_damage
       modifier:
         key: mineinabyss:attribute_slot
-        amount: 6.0
+        amount: 4.0
         slotGroup: mainhand
       display:
         type: DEFAULT
@@ -30,11 +30,11 @@ set.recipes:
   recipes:
   - type: shaped
     items:
-      M: minecraft:planks
+      P: minecraft:planks
       S: minecraft:stick
     shape:
-      - "M"
-      - "M"
+      - "P"
+      - "P"
       - "S"
 creative_tab:
   category: Gear
