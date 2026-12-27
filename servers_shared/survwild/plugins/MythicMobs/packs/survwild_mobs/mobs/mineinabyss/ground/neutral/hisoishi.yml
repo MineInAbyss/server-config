@@ -58,6 +58,9 @@ hisoishi:
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
     - mountmodel{mid=hisoishi;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
 
+    ####### Variable mob drops
+    - dropitem{i=saddle 1} @self ~onDeath ?variableInRange{var=caster.saddled;value=>0}
+
     ####### Sounds
     - skill{s=hisoishi_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
     - skill{s=hisoishi_hurt} @self ~onDamaged
