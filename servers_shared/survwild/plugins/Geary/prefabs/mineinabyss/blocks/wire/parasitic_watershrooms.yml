@@ -10,7 +10,7 @@ itemModel:
   texture: mineinabyss:item_base/gathering/generic/parasitic_watershrooms
 nexo:custom_block:
   type: STRINGBLOCK
-  model: mineinabyss:block/water_shroom/water_shroom
+  model: mineinabyss:blocks/wire/water_shroom/water_shroom
   custom_variation: 87
   variants:
     - offset: 0.2,0,0
@@ -19,7 +19,7 @@ nexo:custom_block:
     - offset: 0,0,0.3
     - offset: 0.1,0,0.1
   stackable:
-    - model: mineinabyss:block/water_shroom/water_shroom2
+    - model: mineinabyss:blocks/wire/water_shroom/water_shroom2
       custom_variation: 88
       variants:
       - offset: 0.2,0,0
@@ -27,7 +27,7 @@ nexo:custom_block:
       - offset: 0,0,0.2
       - offset: 0,0,0.3
       - offset: 0.1,0,0.1
-    - model: mineinabyss:block/water_shroom/water_shroom4
+    - model: mineinabyss:blocks/wire/water_shroom/water_shroom4
       custom_variation: 89
       variants:
       - offset: 0.2,0,0
