@@ -15,7 +15,7 @@ mobs:
     hostility: passive
     danger: 1
     health: 40
-    drops: [mineinabyss:okibo_meat_raw, mineinabyss:okibo_fur]
+    drops: [mineinabyss:milk_bucket, mineinabyss:milk_bowl]
     behaviour: Wanders the cliffs of Orth in small herds. Flees when hurt, never fights back.
   - id: hammerbeak
     name: Hammerbeak
@@ -24,16 +24,16 @@ mobs:
     hostility: flying
     danger: 2
     health: 18
-    drops: [mineinabyss:hammerbeak_wing_raw, mineinabyss:hammerbeak_beak, mineinabyss:hammerbeak_feather]
+    drops: [mineinabyss:hammerbeak_beak, mineinabyss:hammerbeak_feather]
     behaviour: Circles above the first layer and dives at delvers carrying meat. The giant variant defends its nest.
   - id: silkfang
     name: Silkfang
     color: "#696112"
-    layers: [layerone, layertwo, layerthree]
+    layers: [layerone, layertwo]
     hostility: hostile
     danger: 2
     health: 22
-    drops: [mineinabyss:silkfang_eye, mineinabyss:silkfang_silk, mineinabyss:bundle_of_silkfang_silk]
+    drops: [mineinabyss:silkfang_eye, mineinabyss:bundle_of_silkfang_silk]
     behaviour: Hides in webs along the cliff walls and bites anything that touches its silk.
   - id: woodcrier
     name: Woodcrier
@@ -75,11 +75,11 @@ mobs:
     name: Stinger
     color: "#03AC13"
     layers: [layertwo, layerfour, layerfive]
-    hostility: neutral
+    hostility: flying
     danger: 2
     health: 16
-    drops: [mineinabyss:stinger_wing, mineinabyss:stinger_horn]
-    behaviour: Ignores delvers unless its hive is disturbed. Its horn carries a mild venom.
+    drops: mineinabyss:stinger_horn
+    behaviour: Attacks delvers on sight. Its horn carries a mild venom.
   - id: orbpiercer
     name: Orb Piercer
     color: "#C74040"
