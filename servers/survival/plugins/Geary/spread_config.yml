@@ -3,7 +3,7 @@ worldName: "world"
 clearSpawnsOlderThan: 4h
 types:
   praying_skeleton:
-    enableAltSpawns: false
+    enableAltSpawns: true
     worldName: "world"
     sectionsConfig:
       l1s0:
@@ -11,16 +11,16 @@ types:
           type: "mm:prayingSkeleton_l1"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 15
+        spreadRadius: 35
+        spawnCap: 20
         sectionMinY: -220
         sectionMaxY: -20
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 1000
-        altSpawnChance: 0.0
+        altSpawnChance: 5.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_redwhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l1s1:
@@ -28,16 +28,16 @@ types:
           type: "mm:prayingSkeleton_l1"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 30
+        spreadRadius: 35
+        spawnCap: 40
         sectionMinY: -220
         sectionMaxY: 220
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 1000
-        altSpawnChance: 0.0
+        altSpawnChance: 5.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_redwhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l1s2:
@@ -45,16 +45,16 @@ types:
           type: "mm:prayingSkeleton_l1"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 30
+        spreadRadius: 35
+        spawnCap: 40
         sectionMinY: -220
         sectionMaxY: 220
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 1000
-        altSpawnChance: 0.0
+        altSpawnChance: 5.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_redwhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l1s3:
@@ -62,16 +62,16 @@ types:
           type: "mm:prayingSkeleton_l1"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 15
+        spreadRadius: 35
+        spawnCap: 40
         sectionMinY: 50
         sectionMaxY: 220
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 1000
-        altSpawnChance: 0.0
+        altSpawnChance: 5.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_redwhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l2s0:
@@ -79,16 +79,16 @@ types:
           type: "mm:prayingSkeleton_l2"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 12
+        spreadRadius: 35
+        spawnCap: 15
         sectionMinY: -220
         sectionMaxY: 50
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 500
-        altSpawnChance: 0.0
+        altSpawnChance: 10.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_bluewhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l2s1:
@@ -96,16 +96,16 @@ types:
           type: "mm:prayingSkeleton_l2"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 55
-        spawnCap: 30
+        spreadRadius: 35
+        spawnCap: 40
         sectionMinY: -220
         sectionMaxY: 220
         spawnNoise: 5
-        splitSize: 55
+        splitSize: 35
         spawnAttempts: 1000
-        altSpawnChance: 0.0
+        altSpawnChance: 10.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_bluewhistle_common"
           conditions:
             - isOpenArea: { range: 4 }
       l2s2:
@@ -113,220 +113,220 @@ types:
           type: "mm:prayingSkeleton_l2"
           conditions:
             - isOpenArea: { range: 4 }
-        spreadRadius: 90
-        spawnCap: 15
+        spreadRadius: 35
+        spawnCap: 20
         sectionMinY: -10
+        sectionMaxY: 220
+        spawnNoise: 5
+        splitSize: 35
+        spawnAttempts: 500
+        altSpawnChance: 10.0
+        altSpawnEntry:
+          type: "mm:deadDelver_bluewhistle_common"
+          conditions:
+            - isOpenArea: { range: 4 }
+      l3s0:
+        entry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+        spreadRadius: 40
+        spawnCap: 5
+        sectionMinY: -220
+        sectionMaxY: -100
+        spawnNoise: 5
+        splitSize: 40
+        spawnAttempts: 500
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+      l3s1:
+        entry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+        spreadRadius: 40
+        spawnCap: 10
+        sectionMinY: -220
+        sectionMaxY: 220
+        spawnNoise: 3
+        splitSize: 40
+        spawnAttempts: 800
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+      l3s2:
+        entry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+        spreadRadius: 40
+        spawnCap: 10
+        sectionMinY: -220
+        sectionMaxY: 220
+        spawnNoise: 3
+        splitSize: 40
+        spawnAttempts: 800
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+      l3s3:
+        entry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+        spreadRadius: 40
+        spawnCap: 5
+        sectionMinY: 60
+        sectionMaxY: 220
+        spawnNoise: 3
+        splitSize: 40
+        spawnAttempts: 500
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_moonwhistle_common"
+          conditions:
+            - isOpenArea: { range: 3 }
+      l4s1:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 50
+        spawnCap: 30
+        sectionMinY: -220
+        sectionMaxY: -60
+        spawnNoise: 5
+        splitSize: 50
+        spawnAttempts: 500
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l4s2:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 50
+        spawnCap: 60
+        sectionMinY: -220
+        sectionMaxY: 220
+        spawnNoise: 5
+        splitSize: 50
+        spawnAttempts: 700
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l4s3:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 50
+        spawnCap: 60
+        sectionMinY: -220
+        sectionMaxY: 220
+        spawnNoise: 5
+        splitSize: 50
+        spawnAttempts: 800
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l4s4:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 50
+        spawnCap: 60
+        sectionMinY: -220
+        sectionMaxY: 220
+        spawnNoise: 5
+        splitSize: 50
+        spawnAttempts: 800
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l4s5:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 50
+        spawnCap: 10
+        sectionMinY: 140
+        sectionMaxY: 220
+        spawnNoise: 5
+        splitSize: 50
+        spawnAttempts: 500
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l4"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l5s1:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l5"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 70
+        spawnCap: 50
+        sectionMinY: -220
+        sectionMaxY: 100
+        spawnNoise: 5
+        splitSize: 100
+        spawnAttempts: 500
+        altSpawnChance: 0.0
+        altSpawnEntry:
+          type: "mm:deadDelver_blackwhistle_common_l5"
+          conditions:
+            - isOpenArea: { range: 5 }
+      l5s2:
+        entry:
+          type: "mm:deadDelver_blackwhistle_common_l5"
+          conditions:
+            - isOpenArea: { range: 5 }
+        spreadRadius: 70
+        spawnCap: 80
+        sectionMinY: -220
         sectionMaxY: 220
         spawnNoise: 5
         splitSize: 100
         spawnAttempts: 500
         altSpawnChance: 0.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 4 }
-      l3s0:
-        entry:
-          type: "mm:prayingSkeleton_l3"
-          conditions:
-            - isOpenArea: { range: 3 }
-        spreadRadius: 75
-        spawnCap: 1
-        sectionMinY: -220
-        sectionMaxY: -100
-        spawnNoise: 5
-        splitSize: 50
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 3 }
-      l3s1:
-        entry:
-          type: "mm:prayingSkeleton_l3"
-          conditions:
-            - isOpenArea: { range: 3 }
-        spreadRadius: 75
-        spawnCap: 5
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 3
-        splitSize: 50
-        spawnAttempts: 800
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 3 }
-      l3s2:
-        entry:
-          type: "mm:prayingSkeleton_l3"
-          conditions:
-            - isOpenArea: { range: 3 }
-        spreadRadius: 75
-        spawnCap: 5
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 3
-        splitSize: 50
-        spawnAttempts: 800
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 3 }
-      l3s3:
-        entry:
-          type: "mm:prayingSkeleton_l3"
-          conditions:
-            - isOpenArea: { range: 3 }
-        spreadRadius: 75
-        spawnCap: 2
-        sectionMinY: 60
-        sectionMaxY: 220
-        spawnNoise: 3
-        splitSize: 50
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 3 }
-      l4s1:
-        entry:
-          type: "mm:prayingSkeleton_l4"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 400
-        spawnCap: 4
-        sectionMinY: -220
-        sectionMaxY: -60
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l4s2:
-        entry:
-          type: "mm:prayingSkeleton_l4"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 400
-        spawnCap: 8
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 700
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l4s3:
-        entry:
-          type: "mm:prayingSkeleton_l4"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 400
-        spawnCap: 8
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 800
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l4s4:
-        entry:
-          type: "mm:prayingSkeleton_l4"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 400
-        spawnCap: 8
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 800
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l4s5:
-        entry:
-          type: "mm:prayingSkeleton_l4"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 400
-        spawnCap: 3
-        sectionMinY: 140
-        sectionMaxY: 220
-        spawnNoise: 5
-        splitSize: 250
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l5s1:
-        entry:
-          type: "mm:prayingSkeleton_l5"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 320
-        spawnCap: 13
-        sectionMinY: -220
-        sectionMaxY: 100
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
-          conditions:
-            - isOpenArea: { range: 5 }
-      l5s2:
-        entry:
-          type: "mm:prayingSkeleton_l5"
-          conditions:
-            - isOpenArea: { range: 5 }
-        spreadRadius: 320
-        spawnCap: 18
-        sectionMinY: -220
-        sectionMaxY: 220
-        spawnNoise: 5
-        splitSize: 200
-        spawnAttempts: 500
-        altSpawnChance: 0.0
-        altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_blackwhistle_common_l5"
           conditions:
             - isOpenArea: { range: 5 }
       l5s3:
         entry:
-          type: "mm:prayingSkeleton_l5"
+          type: "mm:deadDelver_blackwhistle_common_l5"
           conditions:
             - isOpenArea: { range: 5 }
-        spreadRadius: 350
-        spawnCap: 7
+        spreadRadius: 70
+        spawnCap: 40
         sectionMinY: 0
         sectionMaxY: 220
         spawnNoise: 5
-        splitSize: 200
+        splitSize: 100
         spawnAttempts: 1000
         altSpawnChance: 0.0
         altSpawnEntry:
-          type: "mm:goldenSkeleton"
+          type: "mm:deadDelver_blackwhistle_common_l5"
           conditions:
             - isOpenArea: { range: 5 }
   # charred_skeleton:

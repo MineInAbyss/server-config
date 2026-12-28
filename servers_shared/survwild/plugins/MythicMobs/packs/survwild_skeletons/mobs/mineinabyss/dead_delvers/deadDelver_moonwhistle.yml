@@ -3,10 +3,11 @@ deadDelver_moonwhistle_common:
   Display: "<red>???"
   Drops:
     - bone 1-1 0.5
-    - L3PSHeadDrops
-    - L3PSOreDrops
-    - L3MiscPSDrops
-    - L3PSSherdDrops
+    - genericSkellySherdDrops
+    - genericSkellyHeadDrops
+    - L3SkellyHeadDrops
+    - L3SkellyOreDrops
+    - moonWhistleSkellyGearDrops
   Skills:
     ####### Model
     - randomskill{skills=
@@ -29,12 +30,19 @@ deadDelver_moonwhistle_common:
     
     ####### Variable drops
     - randomskill{skills=
-     [- skill{s=relicDrop;item=LureSphereDrop;grade=4}] 0.3,
-     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=LureSphereDrop;grade=4}] 0.15,
      [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=ShirbiriMakuDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=MermaidBurpDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=TrebleWindsDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=FrayedMurmurDrop;grade=2}] 0.025,
-     [- skill{s=relicDrop;item=GustShotDrop;grade=2}] 0.025 } ~onDeath 1
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=MorinautShellDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=FruitfulOrbDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=MazeTwineDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=MockwaterFluidDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=RipeThingDrop;grade=4}] 0.025,
+     [- skill{s=relicDrop;item=FogWeaveDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=TrebleWindsDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=MermaidBurpDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=NerveTunedFibersDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=WanabushiDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=FrayedMurmurDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=CradleOfTranquilityDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=CrescentHatchetDrop;grade=1}] 0.025 } ~onDeath 1

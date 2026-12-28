@@ -1,0 +1,48 @@
+genericSkellySherdDrops: 
+  MaxItems: 2
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - angler_pottery_sherd{name="<#818380>Angler Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - archer_pottery_sherd{name="<#818380>Archer Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - arms_up_pottery_sherd{name="<#818380>Arms Up Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - blade_pottery_sherd{name="<#818380>Blade Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - brewer_pottery_sherd{name="<#818380>Brewer Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - burn_pottery_sherd{name="<#818380>Burn Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - danger_pottery_sherd{name="<#818380>Danger Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - explorer_pottery_sherd{name="<#818380>Explorer Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - flow_pottery_sherd{name="<#818380>Flow Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - friend_pottery_sherd{name="<#818380>Friend Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - guster_pottery_sherd{name="<#818380>Guster Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - heart_pottery_sherd{name="<#818380>Heart Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - heartbreak_pottery_sherd{name="<#818380>Heartbreak Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - howl_pottery_sherd{name="<#818380>Howl Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - miner_pottery_sherd{name="<#818380>Miner Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - mourner_pottery_sherd{name="<#818380>Mourner Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - plenty_pottery_sherd{name="<#818380>Plenty Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - prize_pottery_sherd{name="<#818380>Prize Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - scrape_pottery_sherd{name="<#818380>Scrape Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - sheaf_pottery_sherd{name="<#818380>Sheaf Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - shelter_pottery_sherd{name="<#818380>Shelter Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - skull_pottery_sherd{name="<#818380>Skull Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+  - snort_pottery_sherd{name="<#818380>Snort Pottery Sherd";lore="<sprite:gui:'mineinabyss:ui/prefixes/layer/layer_1'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_2'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_3'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_4'><sprite:gui:'mineinabyss:ui/prefixes/layer/layer_5'>"} 1 0.005
+
+CharredSkelPlayerHeads:
+  Drops:
+  - blackskull 1 0.01
+  - flawedonyx 1 0.01
+  - goldenmask 1 0.01
+  - inkycore 1 0.01
+  - lightorb 1 0.01
+  - oldfossildust 1 0.01
+
+GoldenSkelPlayerHeads:
+  MaxItems: 1
+  MinItems: 1
+  Drops:
+  - golddustjar 1 0.1
+  - golddustpouch 1 0.1
+  - goldenlantern 1 0.1
+  - goldenskeletonskull 1 0.1
+  - goldenthread 1 0.1
+  - stonewithflowers 1 0.1

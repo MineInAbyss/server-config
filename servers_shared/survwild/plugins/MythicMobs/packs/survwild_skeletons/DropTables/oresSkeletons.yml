@@ -1,0 +1,41 @@
+L1SkellyOreDrops:
+  MaxItems: 2
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - raw_gold 1-2 0.058
+  - raw_iron 1-2 0.1
+ 
+L2SkellyOreDrops:
+  MaxItems: 2
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - raw_gold 1-2 0.058
+  - raw_iron 1-2 0.1
+
+L3SkellyOreDrops:
+  MaxItems: 2
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - raw_gold 1-2 0.1
+  - raw_iron 2-3 0.1
+
+L4SkellyOreDrops:
+  MaxItems: 3
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - raw_gold 1-2 0.15
+  - raw_iron 2-3 0.15
+  - geary mineinabyss:charcoal_sand_raw 1-2 0.06 
+
+L5SkellyOreDrops:
+  MaxItems: 3
+  Conditions:
+  - playerwithin 32
+  Drops:
+  - raw_gold 1-2 0.2
+  - geary mineinabyss:charcoal_sand_raw 1-2 0.1
+  - geary mineinabyss:netherite_ingot 1-2 0.02

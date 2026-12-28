@@ -1,12 +1,13 @@
-deadDelver_blackwhistle_common:
+deadDelver_blackwhistle_common_l4:
   Template: deadDelver_base
   Display: "<red>???"
   Drops:
     - bone 1-1 0.5
-    - L4PSHeadDrops
-    - L4PSOreDrops
-    - L4MiscPSDrops
-    - L4PSSherdDrops
+    - genericSkellySherdDrops
+    - genericSkellyHeadDrops
+    - L4SkellyHeadDrops
+    - L4SkellyOreDrops
+    - L4blackWhistleSkellyGearDrops
   Skills:
     ####### Model
     - randomskill{skills=
@@ -29,15 +30,75 @@ deadDelver_blackwhistle_common:
     
     ####### Variable drops
     - randomskill{skills=
-     [- skill{s=relicDrop;item=AoeSphereDrop;grade=4}] 0.3,
-     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=AoeSphereDrop;grade=4}] 0.15,
      [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
      [- skill{s=relicDrop;item=MorinautShellDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=WanabushiDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=PrincessBosomDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=TactileRootsDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=RayHealingPlateDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=PetrifyingStoneDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=WeightOfTheWorldDrop;grade=2}] 0.025,
-     [- skill{s=relicDrop;item=GoldMendingWedgeDrop;grade=2}] 0.025 } ~onDeath 1
+     [- skill{s=relicDrop;item=ShirbiriMakuDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=HardScrubDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=MazeTwineDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=MuscleDressDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=RipeThingDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=UntearablePaperDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=FogWeaveDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=LamentsThreadDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=TrebleWindsDrop;grade=3}] 0.025,
+     [- skill{s=relicDrop;item=MermaidBurpDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=CradleOfTranquilityDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=WeightOfTheWorldDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=PulseRootDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=NecrometallicBladeDrop;grade=1}] 0.05,
+     [- skill{s=relicDrop;item=BreezePiercerDrop;grade=1}] 0.05,
+     [- skill{s=relicDrop;item=ReverberatingEdgeDrop;grade=1}] 0.025 } ~onDeath 1
+
+deadDelver_blackwhistle_common_l5:
+  Template: deadDelver_base
+  Display: "<red>???"
+  Drops:
+    - bone 1-1 0.5
+    - genericSkellySherdDrops
+    - genericSkellyHeadDrops
+    - L5SkellyHeadDrops
+    - L5SkellyOreDrops
+    - L5blackWhistleSkellyGearDrops
+  Skills:
+    ####### Model
+    - randomskill{skills=
+     [- model{modelid=dead_delver_blackw_01;radius=100;damagetint=false;drive=false}] 0.4,
+     [- model{modelid=dead_delver_blackw_02;radius=100;damagetint=false;drive=false}] 0.3,
+     [- model{modelid=dead_delver_blackw_03;radius=100;damagetint=false;drive=false}] 0.3 } @self ~onSpawnOrLoad
+     
+    ####### Pose
+    - randomskill{skills=
+     [- defaultstate{t=idle;s=corpse_pose1}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose2}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose3}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose4}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose5}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose6}] 0.15,
+     [- defaultstate{t=idle;s=corpse_pose7}] 0.15 } @self ~onSpawnOrLoad
+
+    ####### Add-ons
+    - state{s=whistle_gone;remove=false} @self ~onSpawnOrLoad 0.5
+    
+    ####### Variable drops
+    - randomskill{skills=
+     [- skill{s=relicDrop;item=SunSphereDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=NilSpoutDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=MorinautShellDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=ShirbiriMakuDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=BiofibersDrop;grade=4}] 0.15,
+     [- skill{s=relicDrop;item=HardScrubDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=MuscleDressDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=UntearablePaperDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=DewCressKnotsDrop;grade=4}] 0.05,
+     [- skill{s=relicDrop;item=LamentsThreadDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=MawsacDrop;grade=3}] 0.05,
+     [- skill{s=relicDrop;item=GoldMendingWedgeDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=WeightOfTheWorldDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=SinSpiralDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=PanchukiFluteDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=BuddstoneTapDrop;grade=2}] 0.05,
+     [- skill{s=relicDrop;item=SubtlePullDrop;grade=1}] 0.025,
+     [- skill{s=relicDrop;item=NecrometallicSledgeDrop;grade=1}] 0.05,
+     [- skill{s=relicDrop;item=YukonokageDrop;grade=1}] 0.025 } ~onDeath 1
