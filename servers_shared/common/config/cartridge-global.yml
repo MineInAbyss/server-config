@@ -21,3 +21,67 @@ combat:
   playerIFrames:
     # Poison, wither and other magic damage
     fromEffects: 0.5s
+performance:
+  # Unlocks all recipes of a joining player in one pass instead of checking every advancement once per recipe
+  batchRecipeUnlockTriggers: true
+  # Off, plugins that hook into the connection in PlayerJoinEvent (Geary headlamp) can run before it is ready
+  asyncProtocolSwitch: false
+  # Reuses the registry packets built for the previous player who joined
+  cacheRegistrySync: true
+  fastChunkPacketWrite: true
+  lazyPacketSends: true
+  indexInventoryChangeTriggers: true
+  disableRaids: true
+  disableRavagerVanillaBehaviour: true
+  # Never grow, spread or melt by themselves in any world, bonemeal still works
+  noRandomTickBlocks:
+  - minecraft:grass_block
+  - minecraft:mycelium
+  - minecraft:vine
+  - minecraft:weeping_vines
+  - minecraft:twisting_vines
+  - minecraft:kelp
+  - minecraft:ice
+  - minecraft:packed_ice
+  - minecraft:blue_ice
+  - minecraft:frosted_ice
+  - minecraft:snow
+  optimizeRandomTick: true
+  optimizeMobDespawn: true
+  cacheDespawnDistance: true
+  ticketExpiryInterval: 10
+  inactiveDistantOrbs: true
+  inactiveIdleMobs: true
+  fastActivationRange: true
+  cacheFluidCheckChunk: true
+  cacheDryFluidChecks: true
+  sectionCellMasks: true
+  skipInsideBlockChecksWithoutEffects: true
+  skipInertWaterAndTripwireCells: true
+  nearbyPlayerLookup: true
+  nearbyPlayerBroadcast: true
+  fastPushableCheck: true
+  pushCandidateLists: true
+  neverPushableClasses:
+  - com.ticxo.modelengine.v26_3.entity.hitbox.HitboxEntityImpl
+  idlePushCheckInterval: 10
+  skipZeroMovement: true
+  skipRestingMobMoves: true
+  optimizeGoalSelector: true
+  inWallCheckInterval: 10
+  skipUnusedSpawnState: true
+  skipIdleFrostChecks: true
+  mirrorEntityDataFields: true
+  cacheMaxStackSize: true
+  fastBlockEntityTickGate: true
+  cacheTickerBlockState: true
+  cacheHopperLookups: true
+  sleepIdleBlockEntities: true
+  asyncEntityTracker:
+    enabled: true
+    offMainClasses:
+    - com.ticxo.modelengine.v26_3.entity.hitbox.HitboxEntityImpl
+    threads: 4
+    minEntities: 64
+    mainThreadWorks: true
+    staggerVisibility: true
