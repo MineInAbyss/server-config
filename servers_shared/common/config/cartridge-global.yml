@@ -10,3 +10,14 @@ doorAutoClose:
 doubleDoors:
   # Opening or closing one door of a double door by hand does the same to the other
   synchronize: true
+combat:
+  # Damage a melee hit with no charge deals to another player, after armor
+  # It grows from here to the damage of a full hit as the weapon charges
+  pvpMinChargeDamage: 0.5
+  # Shape of that growth, 1 is linear and higher values reward waiting for a full charge more
+  pvpChargeExponent: 2.0
+  # How long a player who was hit is immune to more damage from the same kind of source, vanilla is 0.5s and 0s turns it off
+  # Takes s, t for ticks, m or ms, rounded to whole ticks of 0.05s
+  playerIFrames:
+    # Poison, wither and other magic damage
+    fromEffects: 0.5s
