@@ -1,12 +1,11 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
+#include <minecraft:globals.glsl>
 #include <mineinabyss:lamp_common.glsl>
 #include <mineinabyss:headlamp.glsl>
+#include <mineinabyss:lamp_light_pack.glsl>
 
-/**
- * FallbackAlbedo: luma of the albedo assumed where the scene is too dark to hold one and none is stored in alpha
- */
 uniform sampler2D OutlineSampler;
 uniform sampler2D MainSampler;
 uniform sampler2D MainDepthSampler;
@@ -19,11 +18,9 @@ layout(std140) uniform SamplerInfo {
 };
 
 layout(std140) uniform LampConfig {
-    float FallbackAlbedo;
     float Haze;
 };
 
-layout(location = 0) in vec2 texCoord;
 layout(location = 1) flat in mat4 lampViewProj;
 layout(location = 5) flat in mat4 lampInvViewProj;
 layout(location = 9) flat in vec4 lampViewRow;
@@ -31,7 +28,7 @@ layout(location = 10) flat in vec3 lampEye;
 
 layout(location = 0) out vec4 fragColor;
 
-const int SHADOW_STEPS = 8;
+const int SHADOW_STEPS = 16;
 // Anything closer to the depth buffer than this is the surface itself, not an occluder
 const float SHADOW_BIAS = 0.15;
 // Deeper than this behind the visible surface the ray is assumed to have passed behind it, not through it
@@ -53,14 +50,6 @@ const int HAZE_STEPS = 10;
 const float HAZE_SCALE = 0.025;
 // The beam still has 2% at 90 degrees to the side, so only the half space in front bounds its visible light
 const float HAZE_CONE_COS = 0.0;
-// Average albedo of Minecraft textures, used to split a lit pixel into albedo and light
-const float ALBEDO_GUESS = 0.4;
-// Share of the pixel's hue kept in the albedo guess, the rest is the tint of the light already on it, like blue moonlight
-const float ALBEDO_HUE = 0.75;
-// Below this luma an 8 bit pixel's hue is mostly rounding, so the flat fallback colour takes over
-const vec2 ALBEDO_TRUST = vec2(0.02, 0.08);
-// Hue of the fallback albedo with a luma of 1, a typical wood, dirt and stone brown
-const vec3 FALLBACK_HUE = vec3(1.25, 0.98, 0.68);
 // Measured against the wearer's own lamp in side by side screenshots, where the same spot came out about 1.6 times brighter here
 const float OTHER_GAIN = 0.65;
 const float LENS_DEPTH_TOLERANCE = 0.4;
@@ -141,7 +130,7 @@ bool blockedByViewer(vec3 p, vec3 lamp) {
         || segmentHitsBox(from, to, VIEWER_LEGS_MIN, VIEWER_LEGS_MAX);
 }
 
-// Share of p the viewer's body leaves lit, from the addon's silhouette tile, over four texels for a soft edge
+// Share of p the viewer's body leaves lit, from the addon's silhouette tile, over four texels for a smooth outline
 float tileLit(int slot, vec3 p) {
     vec4 clip = lampMatrix(OutlineSampler, LAMP_PX_TILE, slot) * vec4(p, 1.0);
     if (clip.w <= lampData(OutlineSampler, LAMP_PX_TILE_NEAR, slot)) {
@@ -164,8 +153,7 @@ float tileLit(int slot, vec3 p) {
 }
 
 float occlusion(vec3 p, vec3 lamp, vec3 forward, int slot) {
-    float lit = lampTileValid(OutlineSampler, slot) ? tileLit(slot, p) : (blockedByViewer(p, lamp) ? 0.0 : 1.0);
-    if (lit <= 0.0) {
+    if (lampTileValid(OutlineSampler, slot) ? tileLit(slot, p) < 0.5 : blockedByViewer(p, lamp)) {
         return 0.0;
     }
     for (int i = 1; i <= SHADOW_STEPS; i++) {
@@ -187,7 +175,7 @@ float occlusion(vec3 p, vec3 lamp, vec3 forward, int slot) {
             return 0.0;
         }
     }
-    return lit;
+    return 1.0;
 }
 
 float beam(vec3 lamp, vec3 forward, int code, vec3 p) {
@@ -277,26 +265,41 @@ float lensGlow(vec3 lens, vec3 forward, int code, vec3 viewDir, float viewLength
     // Angle to the lens from its distance to the ray, acos(dot) rounds to about a third of a pixel near zero
     float offset = length(lens - viewDir * along) / dist;
     float radius = max(LENS_RADIUS / dist, pixelAngle * LENS_MIN_PIXELS);
+    // Only every second pixel is lit, a smaller disc would blink as it slips between them
+    float disc = max(radius * facing, pixelAngle * LENS_MIN_PIXELS);
     // A saturated disc with a one pixel edge, so its size follows facing instead of where a gaussian crosses white over whatever is behind it
-    float core = 2.0 * (1.0 - smoothstep(radius * facing - 0.5 * pixelAngle, radius * facing + 0.5 * pixelAngle, offset));
+    float core = 2.0 * (1.0 - smoothstep(disc - 0.5 * pixelAngle, disc + 0.5 * pixelAngle, offset));
     float halo = 0.25 * exp(-0.5 * pow(offset / (radius * 6.0), 2.0)) * headlamp_level_gain(headlamp_level_of(code));
     return (core + halo) * facing;
 }
 
+// One fragment per 2x2 screen pixels, lit at the lower left one of them, lamp_compose upsamples it
 void main() {
-    ivec2 pixel = ivec2(gl_FragCoord.xy);
-    vec4 base = texelFetch(MainSampler, pixel, 0);
+    ivec2 cell = ivec2(gl_FragCoord.xy);
+    ivec2 pixel = cell * 2;
+    vec2 uv = (vec2(pixel) + 0.5) / MainSize;
+    vec4 onRay = lampInvViewProj * vec4(uv * 2.0 - 1.0, 0.5, 1.0);
+    // That point is only about 0.1 blocks from the eye, so it has to be measured from the real eye
+    vec3 viewDir = normalize(onRay.xyz / onRay.w - lampEye);
+    // Neighbouring fragments are two screen pixels apart
+    float pixelAngle = 0.5 * length(dFdy(viewDir));
+    if (any(greaterThanEqual(cell, lampHalfSize(MainSize)))) {
+        discard;
+    }
+
     float depth = texelFetch(MainDepthSampler, pixel, 0).r;
     bool sky = depth <= 0.0;
 
-    vec3 p = sky ? vec3(0.0) : positionAt(texCoord, depth);
+    vec3 p = sky ? vec3(0.0) : positionAt(uv, depth);
     vec3 n = sky ? vec3(0.0) : normalAt(pixel, p);
+    vec3 litAt = p;
+    // Only terrain stores an albedo, mob and item textures do not follow the block grid
+    if (headlamp_has_albedo(texelFetch(MainSampler, pixel, 0))) {
+        // CameraOffset is CameraBlockPos minus the camera position, so p - CameraOffset is relative to a block corner
+        litAt = headlamp_texel_centre(p - CameraOffset, n) + CameraOffset;
+    }
     // beamSegment already clips each lamp to its own range
     float viewLength = sky ? 1e30 : length(p - lampEye);
-    vec4 onRay = lampInvViewProj * vec4(texCoord * 2.0 - 1.0, 0.5, 1.0);
-    // That point is only about 0.1 blocks from the eye, so it has to be measured from the real eye
-    vec3 viewDir = normalize(onRay.xyz / onRay.w - lampEye);
-    float pixelAngle = length(dFdy(viewDir));
 
     float gain = 0.0;
     float haze = 0.0;
@@ -319,34 +322,19 @@ void main() {
             continue;
         }
 
-        vec3 toLamp = normalize(lamp - p);
+        vec3 toLamp = normalize(lamp - litAt);
         float facing = dot(n, toLamp);
         // A surface facing away from the lamp is the far side of a wall, which is the common leak
         if (facing <= 0.0) {
             continue;
         }
-        float strength = beam(lamp, forward, code, p);
+        float strength = beam(lamp, forward, code, litAt);
         if (strength <= 0.001) {
             continue;
         }
         // Same surface shading as the wearer's own lamp in headlamp_light
-        gain += strength * mix(0.25, 1.0, facing) * occlusion(p, lamp, forward, slot);
+        gain += strength * mix(0.25, 1.0, facing) * occlusion(litAt, lamp, forward, slot);
     }
     gain *= faceShade(n) * OTHER_GAIN;
-
-    // The frame holds albedo times light, the wearer's own lamp adds albedo times lamp light screen blended over the light.
-    // Opaque terrain stores its texture's luma in alpha (headlamp_store_albedo), everything else leaves 1 and gets a typical luma assumed.
-    // The hue comes from the frame where it has enough precision, near-black pixels get a flat one
-    float luma = dot(base.rgb, vec3(0.2126, 0.7152, 0.0722));
-    float trust = smoothstep(ALBEDO_TRUST.x, ALBEDO_TRUST.y, luma);
-    bool stored = base.a < 0.99;
-    float albedoLuma = stored ? max(base.a, 0.02) : mix(FallbackAlbedo, ALBEDO_GUESS, trust);
-    float light = clamp(luma / (stored ? albedoLuma : ALBEDO_GUESS), 0.0, 1.0);
-    vec3 hue = mix(vec3(1.0), base.rgb / max(luma, 1e-4), ALBEDO_HUE);
-    hue = mix(FALLBACK_HUE, hue, trust);
-    vec3 albedo = min(hue * albedoLuma, vec3(1.0));
-    vec3 lit = base.rgb + albedo * HEADLAMP_COLOR * gain * (1.0 - light) + HEADLAMP_COLOR * (Haze * haze * HAZE_SCALE + glow);
-    // Scaled down as a whole so an overexposed spot keeps its colour instead of going white
-    lit /= max(1.0, max(lit.r, max(lit.g, lit.b)));
-    fragColor = vec4(lit, base.a);
+    fragColor = lampPackLight(vec2(gain, Haze * haze * HAZE_SCALE + glow));
 }

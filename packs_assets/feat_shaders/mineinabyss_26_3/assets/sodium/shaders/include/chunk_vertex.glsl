@@ -59,5 +59,6 @@ void _vert_init() {
 layout(location = 12) out vec3 mia_HeadlampTint;
 layout(location = 13) out vec3 mia_HeadlampViewPos;
 layout(location = 14) flat out float mia_HeadlampState;
-#define main() mia_sodium_main(); void main() { mia_sodium_main(); mia_HeadlampTint = max(_vert_color.rgb - v_Color.rgb, vec3(0.0)); v_Color.a = _vert_color.a; vec4 miaView = inverse(u_ProjectionMatrix) * gl_Position; mia_HeadlampViewPos = miaView.xyz / miaView.w; mia_HeadlampState = headlamp_read_state(u_LightTex); } void mia_sodium_main()
+layout(location = 15) out vec3 mia_HeadlampGridPos;
+#define main() mia_sodium_main(); void main() { mia_sodium_main(); mia_HeadlampTint = max(_vert_color.rgb - v_Color.rgb, vec3(0.0)); v_Color.a = _vert_color.a; vec4 miaView = inverse(u_ProjectionMatrix) * gl_Position; mia_HeadlampViewPos = miaView.xyz / miaView.w; mia_HeadlampState = headlamp_read_state(u_LightTex); mia_HeadlampGridPos = _vert_position; } void mia_sodium_main()
 #endif

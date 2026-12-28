@@ -22,6 +22,7 @@ layout(location = 4) in float chunkVisibility;
 layout(location = 5) in vec3 headlampTint;
 layout(location = 6) in vec3 headlampViewPos;
 layout(location = 7) flat in float headlampState;
+layout(location = 8) in vec3 headlampGridPos;
 #endif
 
 #ifndef OIT_ALPHA_ONLY
@@ -40,7 +41,7 @@ vec4 calculateFinalColor(vec4 color) {
 
 void main() {
     #ifndef OIT_ALPHA_ONLY
-    vec3 headlampLamp = headlamp_fragment_light(headlampViewPos, headlampState);
+    vec3 headlampLamp = headlamp_texel_light(headlampViewPos, headlampGridPos, headlampState);
     #endif
 
     vec4 albedo = UseRgss == 1 ? sampleRGSS(Sampler0, texCoord0, 1.0f / TextureSize) : sampleNearest(Sampler0, texCoord0, 1.0f / TextureSize);

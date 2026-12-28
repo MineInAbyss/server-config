@@ -1,11 +1,12 @@
 {
   "targets": {
     "swap": {},
+    "mineinabyss:lamp_half": {},
     "mineinabyss:lamp_swap": {}
   },
   "passes": [
     {
-      "vertex_shader": "mineinabyss:post/lamp_gate",
+      "vertex_shader": "mineinabyss:post/lamp_gate_half",
       "fragment_shader": "mineinabyss:post/lamp_light",
       "inputs": [
         {
@@ -25,14 +26,42 @@
       "uniforms": {
         "LampConfig": [
           {
-            "name": "FallbackAlbedo",
-            "type": "float",
-            "value": 0.35
-          },
-          {
             "name": "Haze",
             "type": "float",
             "value": 0.15
+          }
+        ]
+      },
+      "output": "mineinabyss:lamp_half"
+    },
+    {
+      "vertex_shader": "mineinabyss:post/lamp_gate",
+      "fragment_shader": "mineinabyss:post/lamp_compose",
+      "inputs": [
+        {
+          "sampler_name": "Main",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "MainDepth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Light",
+          "target": "mineinabyss:lamp_half"
+        },
+        {
+          "sampler_name": "Outline",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "uniforms": {
+        "LampConfig": [
+          {
+            "name": "FallbackAlbedo",
+            "type": "float",
+            "value": 0.35
           }
         ]
       },

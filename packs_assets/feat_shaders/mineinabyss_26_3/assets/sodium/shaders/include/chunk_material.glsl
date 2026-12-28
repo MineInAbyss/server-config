@@ -16,10 +16,11 @@ float _material_alpha_cutoff(uint material) {
 layout(location = 12) in vec3 mia_HeadlampTint;
 layout(location = 13) in vec3 mia_HeadlampViewPos;
 layout(location = 14) flat in float mia_HeadlampState;
+layout(location = 15) in vec3 mia_HeadlampGridPos;
 #ifdef OIT_ACCUMULATE
 #define MIA_STORE_ALBEDO(albedo)
 #else
 #define MIA_STORE_ALBEDO(albedo) headlamp_store_albedo(fragColor, albedo)
 #endif
-#define main() mia_sodium_main(vec4 v_Color); void main() { vec3 miaAlbedo = texture(u_BlockTex, v_TexCoord).rgb; vec3 miaLamp = headlamp_fragment_light(mia_HeadlampViewPos, mia_HeadlampState); mia_sodium_main(v_Color + vec4(mia_HeadlampTint * miaLamp, 0.0)); MIA_STORE_ALBEDO(miaAlbedo); } void mia_sodium_main(vec4 v_Color)
+#define main() mia_sodium_main(vec4 v_Color); void main() { vec3 miaAlbedo = texture(u_BlockTex, v_TexCoord).rgb; vec3 miaLamp = headlamp_texel_light(mia_HeadlampViewPos, mia_HeadlampGridPos, mia_HeadlampState); mia_sodium_main(v_Color + vec4(mia_HeadlampTint * miaLamp, 0.0)); MIA_STORE_ALBEDO(miaAlbedo); } void mia_sodium_main(vec4 v_Color)
 #endif

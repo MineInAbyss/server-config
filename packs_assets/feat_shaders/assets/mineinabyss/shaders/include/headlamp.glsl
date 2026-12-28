@@ -135,11 +135,39 @@ vec3 headlamp_toward_eye(vec3 n, vec3 viewPos) {
     return dot(n, viewPos) > 0.0 ? -n : n;
 }
 
+const float HEADLAMP_TEXELS_PER_BLOCK = 16.0;
+
+// Centre of the block texture pixel pos is in, moved only along the face that n's main axis picks.
+// pos is relative to a block corner, so whole sixteenths of it are texture pixel edges
+vec3 headlamp_texel_centre(vec3 pos, vec3 n) {
+    vec3 a = abs(n);
+    vec3 plane = a.x >= a.y && a.x >= a.z ? vec3(0.0, 1.0, 1.0) : (a.y >= a.z ? vec3(1.0, 0.0, 1.0) : vec3(1.0, 1.0, 0.0));
+    vec3 centre = (floor(pos * HEADLAMP_TEXELS_PER_BLOCK) + 0.5) / HEADLAMP_TEXELS_PER_BLOCK;
+    return mix(pos, centre, plane);
+}
+
+// viewPos moved to the centre of its texture pixel, gx, gy and vx, vy are the screen derivatives of gridPos and viewPos.
+// They carry the move from grid to eye space, so no view matrix is needed
+vec3 headlamp_texel_view_pos(vec3 viewPos, vec3 gridPos, vec3 gx, vec3 gy, vec3 vx, vec3 vy) {
+    float xx = dot(gx, gx);
+    float xy = dot(gx, gy);
+    float yy = dot(gy, gy);
+    float det = xx * yy - xy * xy;
+    if (det <= 1e-6 * xx * yy) {
+        return viewPos;
+    }
+    vec3 move = headlamp_texel_centre(gridPos, cross(gx, gy)) - gridPos;
+    float s = (dot(gx, move) * yy - dot(gy, move) * xy) / det;
+    float t = (dot(gy, move) * xx - dot(gx, move) * xy) / det;
+    return viewPos + s * vx + t * vy;
+}
+
 // Macros because dFdx only compiles in fragment shaders, and vertex shaders include this file too.
 // The sign of dFdy differs between the OpenGL and Vulkan backends, so the normal is flipped to face the eye.
 // Use before any discard so the derivatives stay defined
 #define headlamp_face_normal(viewPos) headlamp_toward_eye(cross(dFdx(viewPos), dFdy(viewPos)), viewPos)
 #define headlamp_fragment_light(viewPos, state) headlamp_light(viewPos, headlamp_face_normal(viewPos), state)
+#define headlamp_texel_light(viewPos, gridPos, state) headlamp_light(headlamp_texel_view_pos(viewPos, gridPos, dFdx(gridPos), dFdy(gridPos), dFdx(viewPos), dFdy(viewPos)), headlamp_face_normal(viewPos), state)
 
 // Translucent terrain cuts at 0.1 (vanilla) or 0.01 (Sodium) and blends with alpha, solid and cutout terrain cut at 0.5 or not at all
 #ifdef ALPHA_CUTOUT
@@ -156,6 +184,10 @@ void headlamp_store_albedo(inout vec4 fragColor, vec3 albedo) {
     if (HEADLAMP_STORES_ALBEDO) {
         fragColor.a = min(dot(albedo, vec3(0.2126, 0.7152, 0.0722)), HEADLAMP_ALBEDO_MAX);
     }
+}
+
+bool headlamp_has_albedo(vec4 color) {
+    return color.a < 0.99;
 }
 
 #endif

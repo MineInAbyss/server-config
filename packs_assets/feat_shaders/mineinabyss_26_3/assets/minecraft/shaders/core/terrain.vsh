@@ -33,6 +33,7 @@ layout(location = 4) out float chunkVisibility;
 layout(location = 5) out vec3 headlampTint;
 layout(location = 6) out vec3 headlampViewPos;
 layout(location = 7) flat out float headlampState;
+layout(location = 8) out vec3 headlampGridPos;
 #endif
 
 void main() {
@@ -47,6 +48,7 @@ void main() {
     vertexColor = Color * lightMapColor;
     headlampTint = Color.rgb * (vec3(1.0) - lightMapColor.rgb);
     headlampViewPos = viewPos.xyz;
+    headlampGridPos = Position;
     headlampState = headlamp_vertex_state(ProjMat, Sampler2);
     #else
     vertexColor = Color;
