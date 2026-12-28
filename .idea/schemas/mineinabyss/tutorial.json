@@ -26,6 +26,16 @@
         },
         "end": {
           "$ref": "#/$defs/com.mineinabyss.features.tutorial.TutorialRegion"
+        },
+        "instances": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/com.mineinabyss.features.tutorial.TutorialInstancesConfig"
+            }
+          ]
         }
       }
     },
@@ -120,6 +130,26 @@
         },
         "end": {
           "type": "string"
+        }
+      }
+    },
+    "com.mineinabyss.features.tutorial.TutorialInstancesConfig": {
+      "type": "object",
+      "required": [
+        "region"
+      ],
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "spareCopies": {
+          "type": "integer"
+        },
+        "viewDistance": {
+          "type": "integer"
         }
       }
     }

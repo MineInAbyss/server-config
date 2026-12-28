@@ -73,3 +73,13 @@ end:
     end: -163,108,-613
   target: -161.5,119,-554.5
   targetYaw: 0.0
+
+# Players do the part of the tutorial inside this Cartridge region in one of many copies of it
+instances:
+  region: poi_l0_tutorial
+  # Players per copy, a new copy opens when all others are full
+  capacity: 12
+  # Empty copies kept loaded for the next players
+  spareCopies: 2
+  # In chunks, keep it low when nothing outside the region can be seen
+  viewDistance: 5
