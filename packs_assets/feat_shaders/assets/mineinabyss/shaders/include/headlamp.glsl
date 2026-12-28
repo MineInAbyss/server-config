@@ -1,6 +1,8 @@
 #ifndef MINEINABYSS_HEADLAMP_GLSL
 #define MINEINABYSS_HEADLAMP_GLSL
 
+#include <mineinabyss:lamp_style.glsl>
+
 // The preset code is the lamp level minus one, from the server's geary:headlamp component
 
 const vec3 HEADLAMP_COLOR = vec3(1.0, 0.93, 0.82);
@@ -138,12 +140,16 @@ vec3 headlamp_toward_eye(vec3 n, vec3 viewPos) {
 const float HEADLAMP_TEXELS_PER_BLOCK = 16.0;
 
 // Centre of the block texture pixel pos is in, moved only along the face that n's main axis picks.
-// pos is relative to a block corner, so whole sixteenths of it are texture pixel edges
+// pos is relative to a block corner, so whole sixteenths of it are texture pixel edges.
+// The main axis follows the move on slopes, or the centre would sink behind the face
 vec3 headlamp_texel_centre(vec3 pos, vec3 n) {
-    vec3 a = abs(n);
+    // Plants stand at 45 degrees, where rounding would pick x or z anew for every pixel
+    vec3 a = abs(n) * vec3(1.1, 1.0, 1.0);
     vec3 plane = a.x >= a.y && a.x >= a.z ? vec3(0.0, 1.0, 1.0) : (a.y >= a.z ? vec3(1.0, 0.0, 1.0) : vec3(1.0, 1.0, 0.0));
     vec3 centre = (floor(pos * HEADLAMP_TEXELS_PER_BLOCK) + 0.5) / HEADLAMP_TEXELS_PER_BLOCK;
-    return mix(pos, centre, plane);
+    vec3 move = (centre - pos) * plane;
+    vec3 main = 1.0 - plane;
+    return pos + move - main * (dot(n, move) / dot(n, main));
 }
 
 // viewPos moved to the centre of its texture pixel, gx, gy and vx, vy are the screen derivatives of gridPos and viewPos.
@@ -153,7 +159,7 @@ vec3 headlamp_texel_view_pos(vec3 viewPos, vec3 gridPos, vec3 gx, vec3 gy, vec3 
     float xy = dot(gx, gy);
     float yy = dot(gy, gy);
     float det = xx * yy - xy * xy;
-    if (det <= 1e-6 * xx * yy) {
+    if (!LAMP_PIXELATED || det <= 1e-6 * xx * yy) {
         return viewPos;
     }
     vec3 move = headlamp_texel_centre(gridPos, cross(gx, gy)) - gridPos;
@@ -187,7 +193,7 @@ void headlamp_store_albedo(inout vec4 fragColor, vec3 albedo) {
 }
 
 bool headlamp_has_albedo(vec4 color) {
-    return color.a < 0.99;
+    return color.a < 254.5 / 255.0;
 }
 
 #endif

@@ -2,9 +2,67 @@
   "targets": {
     "swap": {},
     "mineinabyss:lamp_half": {},
-    "mineinabyss:lamp_swap": {}
+    "mineinabyss:lamp_swap": {},
+    "mineinabyss:lamp_tiles": {
+      "width": 1024,
+      "height": 512
+    },
+    "mineinabyss:lamp_blocks": {
+      "width": 128,
+      "height": 64
+    }
   },
   "passes": [
+    {
+      "vertex_shader": "mineinabyss:post/lamp_gate_march",
+      "fragment_shader": "mineinabyss:post/lamp_thickness",
+      "inputs": [
+        {
+          "sampler_name": "Main",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "MainDepth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Outline",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "output": "mineinabyss:lamp_swap"
+    },
+    {
+      "vertex_shader": "mineinabyss:post/lamp_gate_march",
+      "fragment_shader": "mineinabyss:post/lamp_tiles",
+      "inputs": [
+        {
+          "sampler_name": "Thickness",
+          "target": "mineinabyss:lamp_swap"
+        },
+        {
+          "sampler_name": "Outline",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "output": "mineinabyss:lamp_tiles"
+    },
+    {
+      "vertex_shader": "mineinabyss:post/lamp_gate_march",
+      "fragment_shader": "mineinabyss:post/lamp_blocks",
+      "inputs": [
+        {
+          "sampler_name": "Tiles",
+          "target": "mineinabyss:lamp_tiles"
+        },
+        {
+          "sampler_name": "Outline",
+          "target": "minecraft:entity_outline"
+        }
+      ],
+      "output": "mineinabyss:lamp_blocks"
+    },
     {
       "vertex_shader": "mineinabyss:post/lamp_gate_half",
       "fragment_shader": "mineinabyss:post/lamp_light",
@@ -21,6 +79,32 @@
           "sampler_name": "MainDepth",
           "target": "minecraft:main",
           "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "ShadowTerrain",
+          "location": "mineinabyss:lamp_terrain",
+          "width": 1,
+          "height": 1,
+          "bilinear": false
+        },
+        {
+          "sampler_name": "ShadowEntities",
+          "location": "mineinabyss:lamp_entities",
+          "width": 1,
+          "height": 1,
+          "bilinear": false
+        },
+        {
+          "sampler_name": "Thickness",
+          "target": "mineinabyss:lamp_swap"
+        },
+        {
+          "sampler_name": "Tiles",
+          "target": "mineinabyss:lamp_tiles"
+        },
+        {
+          "sampler_name": "Blocks",
+          "target": "mineinabyss:lamp_blocks"
         }
       ],
       "uniforms": {

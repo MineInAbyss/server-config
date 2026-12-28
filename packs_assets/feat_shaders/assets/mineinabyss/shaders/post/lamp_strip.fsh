@@ -7,9 +7,9 @@
 layout(location = 0) out vec4 fragColor;
 
 void main() {
-    ivec2 local = ivec2(gl_FragCoord.xy) - lampReservedLow(ivec2(ScreenSize));
+    ivec2 local = ivec2(gl_FragCoord.xy) - LAMP_ORIGIN(ivec2(ScreenSize));
     // The triangle is twice the region in each direction
-    if (any(lessThan(local, ivec2(0))) || any(greaterThanEqual(local, ivec2(LAMP_RESERVED_WIDTH, LAMP_RESERVED_HEIGHT)))) {
+    if (any(lessThan(local, ivec2(0))) || any(greaterThanEqual(local, ivec2(LAMP_REGION_WIDTH, LAMP_REGION_HEIGHT)))) {
         discard;
     }
     fragColor = vec4(0.0);

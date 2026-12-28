@@ -29,19 +29,14 @@ const int LAMP_REGION_WIDTH = 33;
 const int LAMP_REGION_HEIGHT = LAMP_MAX + 1;
 const int LAMP_MATRIX_ROW = LAMP_MAX;
 
-// Written only by the client addon: the viewer's own body seen from each lamp, which first person never draws.
-// Per slot row the tile's view projection, the distance to the front of the body and a magic.
-// Tiles are 64 px squares in a 4 x 2 grid below the lamp region, alpha above one half is covered by the body
-const int LAMP_PX_TILE = 9;
-const int LAMP_PX_TILE_NEAR = 25;
-const int LAMP_PX_TILE_MAGIC = 26;
-const float LAMP_TILE_MAGIC = 5.5;
-const int LAMP_TILE_SIZE = 64;
-const int LAMP_TILE_COLUMNS = 4;
-const int LAMP_RESERVED_WIDTH = LAMP_TILE_COLUMNS * LAMP_TILE_SIZE;
-const int LAMP_RESERVED_HEIGHT = LAMP_REGION_HEIGHT + 2 * LAMP_TILE_SIZE;
+// Shadow map header in each slot row, written only by the client addon: the wearer's eye, the beam direction, the row in the maps and a magic
+const int LAMP_PX_SHADOW_EYE = 9;
+const int LAMP_PX_SHADOW_FORWARD = 12;
+const int LAMP_PX_SHADOW_ROW = 15;
+const int LAMP_PX_SHADOW_MAGIC = 16;
+const float LAMP_SHADOW_MAGIC = 6.5;
 
-// Vanilla camera near plane, depth is reversed with an infinite far plane so depth = LAMP_NEAR / view distance
+// Vanilla camera near plane, in blocks
 const float LAMP_NEAR = 0.05;
 
 #ifndef LAMP_ORIGIN
@@ -75,20 +70,11 @@ bool lampSlotValid(sampler2D outline, int slot) {
     return lampData(outline, LAMP_PX_ORIGIN + 3, slot) == LAMP_MAGIC && lampData(outline, LAMP_PX_FORWARD + 3, slot) == LAMP_MAGIC;
 }
 
-bool lampTileValid(sampler2D outline, int slot) {
-    return lampData(outline, LAMP_PX_TILE_MAGIC, slot) == LAMP_TILE_MAGIC;
+bool lampShadowValid(sampler2D outline, int slot) {
+    return lampData(outline, LAMP_PX_SHADOW_MAGIC, slot) == LAMP_SHADOW_MAGIC;
 }
 
-// Lower left corner of the lamp region and the addon's tiles below it
-ivec2 lampReservedLow(ivec2 size) {
-    return LAMP_ORIGIN(size) - ivec2(0, 2 * LAMP_TILE_SIZE);
-}
-
-ivec2 lampTileOrigin(ivec2 size, int slot) {
-    return lampReservedLow(size) + LAMP_TILE_SIZE * ivec2(slot % LAMP_TILE_COLUMNS, slot / LAMP_TILE_COLUMNS);
-}
-
-// Column-major, as rendertype_outline.fsh and the addon write it
+// Column-major, as rendertype_outline.fsh writes it
 mat4 lampMatrix(sampler2D outline, int px, int row) {
     mat4 m;
     for (int i = 0; i < 16; i++) {

@@ -2,95 +2,35 @@
 #extension GL_ARB_separate_shader_objects : require
 
 #include <minecraft:globals.glsl>
-#include <mineinabyss:lamp_common.glsl>
 #include <mineinabyss:headlamp.glsl>
-#include <mineinabyss:lamp_light_pack.glsl>
+#include <mineinabyss:lamp_style.glsl>
 
 uniform sampler2D OutlineSampler;
-uniform sampler2D MainSampler;
-uniform sampler2D MainDepthSampler;
+uniform sampler2D ShadowTerrainSampler;
+uniform sampler2D ShadowEntitiesSampler;
 
 layout(std140) uniform SamplerInfo {
     vec2 OutSize;
     vec2 OutlineSize;
     vec2 MainSize;
-    vec2 MainDepthSize;
 };
 
 layout(std140) uniform LampConfig {
     float Haze;
 };
 
-layout(location = 1) flat in mat4 lampViewProj;
-layout(location = 5) flat in mat4 lampInvViewProj;
-layout(location = 9) flat in vec4 lampViewRow;
-layout(location = 10) flat in vec3 lampEye;
+#include <mineinabyss:lamp_shadow.glsl>
+#include <mineinabyss:lamp_march.glsl>
 
 layout(location = 0) out vec4 fragColor;
 
-const int SHADOW_STEPS = 16;
-// Anything closer to the depth buffer than this is the surface itself, not an occluder
-const float SHADOW_BIAS = 0.15;
-// Deeper than this behind the visible surface the ray is assumed to have passed behind it, not through it
-const float SHADOW_THICKNESS = 2.0;
-// Cylinder around the wearer, in blocks from the lamp, which sits about 0.3 in front of the eyes.
-// Wide enough to hold a held item, whose sparse screen space shadow breaks into streaks
-const float WEARER_LAMP_FORWARD = 0.3;
-const float WEARER_RADIUS = 1.2;
-const float WEARER_BELOW_LAMP = 2.0;
-const float WEARER_ABOVE_LAMP = 0.6;
-// The player model in blocks relative to the eyes, which sit 1.62 above the feet, x to the side and z forward
-const vec3 VIEWER_HEAD_MIN = vec3(-0.25, -0.21, -0.25);
-const vec3 VIEWER_HEAD_MAX = vec3(0.25, 0.3, 0.25);
-const vec3 VIEWER_TORSO_MIN = vec3(-0.47, -0.92, -0.13);
-const vec3 VIEWER_TORSO_MAX = vec3(0.47, -0.21, 0.13);
-const vec3 VIEWER_LEGS_MIN = vec3(-0.24, -1.62, -0.13);
-const vec3 VIEWER_LEGS_MAX = vec3(0.24, -0.92, 0.13);
 const int HAZE_STEPS = 10;
 const float HAZE_SCALE = 0.025;
-// The beam still has 2% at 90 degrees to the side, so only the half space in front bounds its visible light
-const float HAZE_CONE_COS = 0.0;
 // Measured against the wearer's own lamp in side by side screenshots, where the same spot came out about 1.6 times brighter here
 const float OTHER_GAIN = 0.65;
 const float LENS_DEPTH_TOLERANCE = 0.4;
 const float LENS_RADIUS = 0.05;
 const float LENS_MIN_PIXELS = 1.5;
-
-float viewDistance(vec3 p) {
-    return dot(lampViewRow.xyz, p) + lampViewRow.w;
-}
-
-// Two unprojected points on the pixel's ray, then the one at the depth buffer's view distance.
-// This avoids depending on whether the backend's clip depth is zero-to-one or minus-one-to-one
-vec3 positionAt(vec2 uv, float depth) {
-    vec2 ndc = uv * 2.0 - 1.0;
-    vec4 a = lampInvViewProj * vec4(ndc, 0.25, 1.0);
-    vec4 b = lampInvViewProj * vec4(ndc, 0.75, 1.0);
-    a.xyz /= a.w;
-    b.xyz /= b.w;
-    float za = viewDistance(a.xyz);
-    float zb = viewDistance(b.xyz);
-    return mix(a.xyz, b.xyz, (LAMP_NEAR / depth - za) / (zb - za));
-}
-
-vec3 positionAtPixel(ivec2 pixel) {
-    pixel = clamp(pixel, ivec2(0), ivec2(MainDepthSize) - 1);
-    float depth = max(texelFetch(MainDepthSampler, pixel, 0).r, 1e-6);
-    return positionAt((vec2(pixel) + 0.5) / MainDepthSize, depth);
-}
-
-vec3 normalAt(ivec2 pixel, vec3 p) {
-    vec3 left = positionAtPixel(pixel - ivec2(1, 0));
-    vec3 right = positionAtPixel(pixel + ivec2(1, 0));
-    vec3 down = positionAtPixel(pixel - ivec2(0, 1));
-    vec3 up = positionAtPixel(pixel + ivec2(0, 1));
-    // The shorter difference on each axis stays on the same surface at depth edges
-    vec3 dx = length(right - p) < length(p - left) ? right - p : p - left;
-    vec3 dy = length(up - p) < length(p - down) ? up - p : p - down;
-    vec3 n = normalize(cross(dx, dy));
-    // Facing the camera, which sits at the origin of camera-relative space
-    return dot(n, p) > 0.0 ? -n : n;
-}
 
 // Vanilla's directional face shading, which the wearer's own lamp gets through the vertex colour
 float faceShade(vec3 n) {
@@ -98,84 +38,12 @@ float faceShade(vec3 n) {
     return n2.x * 0.6 + n2.z * 0.8 + n2.y * (n.y > 0.0 ? 1.0 : 0.5);
 }
 
-// The wearer's own body, which screen space sees in front of the beam whenever the viewer stands behind them
-bool insideWearer(vec3 q, vec3 lamp, vec3 forward) {
-    vec3 eye = lamp - forward * WEARER_LAMP_FORWARD;
-    vec3 d = q - eye;
-    return dot(d.xz, d.xz) < WEARER_RADIUS * WEARER_RADIUS && d.y > -WEARER_BELOW_LAMP && d.y < WEARER_ABOVE_LAMP;
-}
-
-bool segmentHitsBox(vec3 from, vec3 to, vec3 boxMin, vec3 boxMax) {
-    vec3 d = to - from;
-    vec3 inverse = 1.0 / (d + vec3(equal(d, vec3(0.0))) * 1e-6);
-    vec3 a = (boxMin - from) * inverse;
-    vec3 b = (boxMax - from) * inverse;
-    vec3 near = min(a, b);
-    vec3 far = max(a, b);
-    float enter = max(max(near.x, near.y), near.z);
-    float exit = min(min(far.x, far.y), far.z);
-    return enter <= exit && exit > 0.02 && enter < 0.98;
-}
-
-// First person never draws the viewer's own body, so without the addon's tiles it is rebuilt from the player model's head, torso with arms and legs.
-// The body is assumed to face where the camera looks, the client keeps it within 50 degrees of that
-bool blockedByViewer(vec3 p, vec3 lamp) {
-    vec2 facing = lampViewRow.xz;
-    facing = dot(facing, facing) > 1e-6 ? normalize(facing) : vec2(0.0, 1.0);
-    mat3 toBody = transpose(mat3(vec3(facing.y, 0.0, -facing.x), vec3(0.0, 1.0, 0.0), vec3(facing.x, 0.0, facing.y)));
-    vec3 from = toBody * p;
-    vec3 to = toBody * lamp;
-    return segmentHitsBox(from, to, VIEWER_HEAD_MIN, VIEWER_HEAD_MAX)
-        || segmentHitsBox(from, to, VIEWER_TORSO_MIN, VIEWER_TORSO_MAX)
-        || segmentHitsBox(from, to, VIEWER_LEGS_MIN, VIEWER_LEGS_MAX);
-}
-
-// Share of p the viewer's body leaves lit, from the addon's silhouette tile, over four texels for a smooth outline
-float tileLit(int slot, vec3 p) {
-    vec4 clip = lampMatrix(OutlineSampler, LAMP_PX_TILE, slot) * vec4(p, 1.0);
-    if (clip.w <= lampData(OutlineSampler, LAMP_PX_TILE_NEAR, slot)) {
-        return 1.0;
+float occlusion(vec3 p, vec3 n, vec3 lamp, vec3 forward, int slot) {
+    if (!lampShadowValid(OutlineSampler, slot)) {
+        return lampMarchBlocked(p, n, lamp, forward) ? 0.0 : 1.0;
     }
-    vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
-    if (any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) {
-        return 1.0;
-    }
-    ivec2 base = lampTileOrigin(textureSize(OutlineSampler, 0), slot);
-    vec2 texel = uv * float(LAMP_TILE_SIZE) - 0.5;
-    ivec2 corner = ivec2(floor(texel));
-    vec2 f = fract(texel);
-    vec4 lit;
-    for (int i = 0; i < 4; i++) {
-        ivec2 t = clamp(corner + ivec2(i & 1, i >> 1), ivec2(0), ivec2(LAMP_TILE_SIZE - 1));
-        lit[i] = texelFetch(OutlineSampler, base + t, 0).a > 0.5 ? 0.0 : 1.0;
-    }
-    return mix(mix(lit.x, lit.y, f.x), mix(lit.z, lit.w, f.x), f.y);
-}
-
-float occlusion(vec3 p, vec3 lamp, vec3 forward, int slot) {
-    if (lampTileValid(OutlineSampler, slot) ? tileLit(slot, p) < 0.5 : blockedByViewer(p, lamp)) {
-        return 0.0;
-    }
-    for (int i = 1; i <= SHADOW_STEPS; i++) {
-        vec3 q = mix(p, lamp, float(i) / float(SHADOW_STEPS + 1));
-        vec4 clip = lampViewProj * vec4(q, 1.0);
-        if (clip.w <= 0.0) {
-            continue;
-        }
-        vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
-        if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
-            continue;
-        }
-        float sceneDepth = texture(MainDepthSampler, uv).r;
-        if (sceneDepth <= 0.0) {
-            continue;
-        }
-        float behind = viewDistance(q) - LAMP_NEAR / sceneDepth;
-        if (behind > SHADOW_BIAS && behind < SHADOW_THICKNESS && !insideWearer(positionAt(uv, sceneDepth), lamp, forward)) {
-            return 0.0;
-        }
-    }
-    return 1.0;
+    float lit = lampShadowLit(OutlineSampler, ShadowTerrainSampler, ShadowEntitiesSampler, slot, p, n);
+    return LAMP_PIXELATED ? step(0.5, lit) : lit;
 }
 
 float beam(vec3 lamp, vec3 forward, int code, vec3 p) {
@@ -191,9 +59,10 @@ float beam(vec3 lamp, vec3 forward, int code, vec3 p) {
     return headlamp_beam(code, vec3(dot(dir, right), dot(dir, up), dot(dir, forward)), dist) * near;
 }
 
-// Part of the ray from the eye inside the beam's cone and range, empty when x >= y.
+// Part of the ray from the eye in front of the lamp and within its range, empty when x >= y.
+// The beam still has 2% at 90 degrees to the side, so nothing narrower bounds it.
 // lamp is relative to the eye
-vec2 beamSegment(vec3 lamp, vec3 forward, float cosAngle, float range, vec3 viewDir, float viewLength) {
+vec2 beamSegment(vec3 lamp, vec3 forward, float range, vec3 viewDir, float viewLength) {
     vec3 o = -lamp;
     float od = dot(o, viewDir);
     float oo = dot(o, o);
@@ -213,32 +82,11 @@ vec2 beamSegment(vec3 lamp, vec3 forward, float cosAngle, float range, vec3 view
     } else if (c < 0.0) {
         return vec2(1.0, 0.0);
     }
-
-    // Inside the cone where (c + a t)^2 >= k |o + t viewDir|^2, the half space above already dropped the backward nappe
-    float k = cosAngle * cosAngle;
-    float qa = a * a - k;
-    float qb = a * c - k * od;
-    float disc = qb * qb - qa * (c * c - k * oo);
-    if (qa < 0.0) {
-        if (disc <= 0.0) {
-            return vec2(1.0, 0.0);
-        }
-        float s = sqrt(disc);
-        segment.x = max(segment.x, (-qb + s) / qa);
-        segment.y = min(segment.y, (-qb - s) / qa);
-    } else if (qa > 0.0 && disc > 0.0) {
-        float s = sqrt(disc);
-        if (a > 0.0) {
-            segment.x = max(segment.x, (-qb + s) / qa);
-        } else {
-            segment.y = min(segment.y, (-qb - s) / qa);
-        }
-    }
     return segment;
 }
 
 float hazeAlong(vec3 lamp, vec3 forward, int code, vec3 viewDir, float viewLength, float jitter) {
-    vec2 segment = beamSegment(lamp, forward, HAZE_CONE_COS, headlamp_range(code), viewDir, viewLength);
+    vec2 segment = beamSegment(lamp, forward, headlamp_range(code), viewDir, viewLength);
     if (segment.y <= segment.x) {
         return 0.0;
     }
@@ -278,23 +126,21 @@ void main() {
     ivec2 cell = ivec2(gl_FragCoord.xy);
     ivec2 pixel = cell * 2;
     vec2 uv = (vec2(pixel) + 0.5) / MainSize;
-    vec4 onRay = lampInvViewProj * vec4(uv * 2.0 - 1.0, 0.5, 1.0);
-    // That point is only about 0.1 blocks from the eye, so it has to be measured from the real eye
-    vec3 viewDir = normalize(onRay.xyz / onRay.w - lampEye);
+    vec3 viewDir = normalize(wayThrough(uv));
     // Neighbouring fragments are two screen pixels apart
     float pixelAngle = 0.5 * length(dFdy(viewDir));
     if (any(greaterThanEqual(cell, lampHalfSize(MainSize)))) {
         discard;
     }
 
-    float depth = texelFetch(MainDepthSampler, pixel, 0).r;
+    float depth = depthAt(pixel);
     bool sky = depth <= 0.0;
 
-    vec3 p = sky ? vec3(0.0) : positionAt(uv, depth);
+    vec3 p = sky ? vec3(0.0) : positionAtPixel(pixel);
     vec3 n = sky ? vec3(0.0) : normalAt(pixel, p);
     vec3 litAt = p;
     // Only terrain stores an albedo, mob and item textures do not follow the block grid
-    if (headlamp_has_albedo(texelFetch(MainSampler, pixel, 0))) {
+    if (LAMP_PIXELATED && headlamp_has_albedo(texelFetch(MainSampler, pixel, 0))) {
         // CameraOffset is CameraBlockPos minus the camera position, so p - CameraOffset is relative to a block corner
         litAt = headlamp_texel_centre(p - CameraOffset, n) + CameraOffset;
     }
@@ -317,7 +163,7 @@ void main() {
         if (Haze > 0.0) {
             haze += hazeAlong(lamp - lampEye, forward, code, viewDir, viewLength, jitter);
         }
-        glow += lensGlow(lamp - lampEye, forward, code, viewDir, sky ? 1e30 : viewLength, pixelAngle);
+        glow += lensGlow(lamp - lampEye, forward, code, viewDir, viewLength, pixelAngle);
         if (sky) {
             continue;
         }
@@ -333,7 +179,7 @@ void main() {
             continue;
         }
         // Same surface shading as the wearer's own lamp in headlamp_light
-        gain += strength * mix(0.25, 1.0, facing) * occlusion(litAt, lamp, forward, slot);
+        gain += strength * mix(0.25, 1.0, facing) * occlusion(litAt, n, lamp, forward, slot);
     }
     gain *= faceShade(n) * OTHER_GAIN;
     fragColor = lampPackLight(vec2(gain, Haze * haze * HAZE_SCALE + glow));
