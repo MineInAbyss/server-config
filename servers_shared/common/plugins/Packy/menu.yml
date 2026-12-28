@@ -34,6 +34,29 @@ subMenus:
     type: MENU
     packs:
       feat_music: {}
+  headlamp:
+    title: Headlamp Style
+    height: 6
+    button:
+      type: minecraft:paper
+      itemModel: mineinabyss:ui/packy/headlamp
+    modifiers:
+      offset:
+        x: 4
+        y: 2
+      size:
+        width: 1
+        height: 1
+    type: CYCLING
+    packs:
+      option_headlamp_pixelated:
+        button:
+          type: minecraft:paper
+          itemName: <gold>Pixelated Headlamp Shadows
+      option_headlamp_smooth:
+        button:
+          type: minecraft:paper
+          itemName: <gold>Smooth Headlamp Shadows
   armor:
     title: Armor Picker
     height: 6

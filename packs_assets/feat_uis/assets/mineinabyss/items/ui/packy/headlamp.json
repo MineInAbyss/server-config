@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "range_dispatch",
+    "property": "custom_model_data",
+    "entries": [
+      {
+        "threshold": 0,
+        "model": {
+          "type": "model",
+          "model": "mineinabyss:ui/packy/headlamp_pixelated"
+        }
+      },
+      {
+        "threshold": 1,
+        "model": {
+          "type": "model",
+          "model": "mineinabyss:ui/packy/headlamp_smooth"
+        }
+      }
+    ]
+  }
+}

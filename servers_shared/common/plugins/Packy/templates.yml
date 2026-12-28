@@ -65,6 +65,17 @@ option_armor_old:
     - option_armor_new
     - option_vanilla_armor
   filePath: Packy/resourcepacks/option_armor_old
+option_headlamp_pixelated:
+  default: true
+  required: false
+  conflictsWith:
+    - option_headlamp_smooth
+option_headlamp_smooth:
+  default: false
+  required: false
+  conflictsWith:
+    - option_headlamp_pixelated
+  filePath: Packy/resourcepacks/option_headlamp_smooth
 option_vanilla_armor:
   default: false
   required: false

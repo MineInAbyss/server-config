@@ -65,6 +65,8 @@ feat/common-resourcepack:
       dest:   plugins/Packy/resourcepacks/common
     - source: packs_assets/feat_shaders
       dest:   plugins/Packy/resourcepacks/feat_shaders
+    - source: packs_assets/option_headlamp_smooth
+      dest:   plugins/Packy/resourcepacks/option_headlamp_smooth
 
 ########################################
 # Shared between BUILD, SURV & WILD
