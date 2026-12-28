@@ -10,14 +10,14 @@ prayingSkeleton_l1:
   Skills:
     ####### Variable Drops
     - randomskill{skills=
-     [- skill{s=relicDrop;item=DamageSphereDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=CradleOfFertilityDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=FoxBoneDrop;grade=4}] 0.15,
-     [- skill{s=relicDrop;item=OfferingDrop;grade=4}] 0.05,
-     [- skill{s=relicDrop;item=PrincessBosomDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=PrincessBottomDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=PetrifyingStoneDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=RayHealingPlateDrop;grade=3}] 0.05,
-     [- skill{s=relicDrop;item=GambitIncenseDrop;grade=2}] 0.025 } ~onDeath 1
+     [- skill{s=relicDrop;item=DamageSphereDrop;grade=4}] 0.2,
+     [- skill{s=relicDrop;item=RockTopDrop;grade=4}] 0.1,
+     [- skill{s=relicDrop;item=SuddenPinchDrop;grade=4}] 0.1,
+     [- skill{s=relicDrop;item=CradleOfFertilityDrop;grade=4}] 0.1,
+     [- skill{s=relicDrop;item=FoxBoneDrop;grade=4}] 0.1,
+     [- skill{s=relicDrop;item=OfferingDrop;grade=4}] 0.1,
+     [- skill{s=relicDrop;item=PrincessBosomDrop;grade=3}] 0.0625,
+     [- skill{s=relicDrop;item=PrincessBottomDrop;grade=3}] 0.0625,
+     [- skill{s=relicDrop;item=PetrifyingStoneDrop;grade=3}] 0.0625,
+     [- skill{s=relicDrop;item=RayHealingPlateDrop;grade=3}] 0.0625,
+     [- skill{s=relicDrop;item=GambitIncenseDrop;grade=2}] 0.05 } ~onDeath 1
