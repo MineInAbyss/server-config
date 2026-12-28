@@ -40,6 +40,7 @@ layout(std140) uniform OverlayConfig {
     float BehindPage;
     float CoverWidth;
     float Painted;
+    float ClipFade;
 };
 
 layout(location = 0) in vec2 texCoord;
@@ -130,7 +131,8 @@ void main() {
     }
     bool behindPage = dist > BehindPage * k && page.x > CoverWidth && page.x < 1.0 - CoverWidth;
     if (element && !behindPage && page.y >= clip.x && page.y <= clip.y) {
-        fragColor = vec4(raw, 1.0);
+        float edge = min(page.y - clip.x, clip.y - page.y);
+        fragColor = vec4(mix(color, raw, ClipFade > 0.0 ? min(edge / ClipFade, 1.0) : 1.0), 1.0);
         return;
     }
     fragColor = vec4(color, 1.0);

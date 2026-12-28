@@ -23,9 +23,11 @@ void main() {
     float k = fitInfo.b > 0.5 ? (fitInfo.r * 255.0 + fitInfo.g) / 255.0 : 1.0;
     ivec2 pixel = ivec2(gl_FragCoord.xy);
     int top = textureSize(InSampler, 0).y - 1;
+    // Radius is in pixels of a 1080p screen
+    int radius = max(1, int(round(Radius * float(top + 1) / 1080.0)));
     vec4 sum = vec4(0.0);
     float count = 0.0;
-    for (int a = -int(Radius); a <= int(Radius); a++) {
+    for (int a = -radius; a <= radius; a++) {
         ivec2 at = ivec2(pixel.x, clamp(pixel.y + a, 0, top));
         vec4 color = texelFetch(InSampler, at, 0);
         float depth = texelFetch(DepthSampler, at, 0).r;

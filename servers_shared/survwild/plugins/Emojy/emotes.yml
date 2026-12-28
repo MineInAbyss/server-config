@@ -714,6 +714,135 @@ emotes:
     texture: mineinabyss:ui/screen_fade.png
     height: 600
     ascent: 297
+# gui: mineinabyss advancements feature
+  - id: advancement_base
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_base.png
+  - id: advancement_base_completed
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_base_completed.png
+  - id: advancement_skill
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_skill.png
+  - id: advancement_skill_completed
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_skill_completed.png
+  - id: advancement_tangent
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_tangent.png
+  - id: advancement_tangent_completed
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_tangent_completed.png
+  - id: advancement_special
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_special.png
+  - id: advancement_special_completed
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_special_completed.png
+  - id: advancement_milestone
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_milestone.png
+  - id: advancement_milestone_completed
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_milestone_completed.png
+  - id: advancement_questionmark
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/questionmark.png
+  - id: advancement_plus
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_plus.png
+    height: 36
+    ascent: 35
+  - id: advancement_line_short
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line_short.png
+    height: 8
+    ascent: 7
+  - id: advancement_line_short_down
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line_short_down.png
+    height: 50
+    ascent: 49
+  - id: advancement_line
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line.png
+    height: 8
+    ascent: 7
+  - id: advancement_line_down
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line_down.png
+    height: 128
+    ascent: 127
+  - id: advancement_line_long
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line_long.png
+    height: 9
+    ascent: 8
+  - id: advancement_line_long_down
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_line_long_down.png
+    height: 252
+    ascent: 251
+  - id: advancement_dash_0
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_dash_0.png
+    height: 6
+    ascent: 5
+  - id: advancement_dash_1
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_dash_1.png
+    height: 6
+    ascent: 5
+  - id: advancement_depth_0
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_0.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_1000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_1000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_2000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_2000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_3000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_3000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_4000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_4000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_5000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_5000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_6000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_6000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_7000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_7000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_8000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_8000.png
+    height: 26
+    ascent: 25
+  - id: advancement_depth_9000
+    template: mia_advancements
+    texture: mineinabyss:ui/mia_advancements/advancement_depth_9000.png
+    height: 26
+    ascent: 25
 # gui: mineinabyss guidebook feature
   - id: guidebook_tab_profile
     template: mia_guidebook_tab

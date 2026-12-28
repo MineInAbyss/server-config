@@ -46,8 +46,8 @@ void main() {
     gl_Position = mia_fov_fix(ProjMat * viewPos, Position);
 
     #ifndef OIT_ALPHA_ONLY
-    sphericalVertexDistance = fog_spherical_distance(Position);
-    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+    sphericalVertexDistance = mia_fog_distance(fog_spherical_distance(Position), Position);
+    cylindricalVertexDistance = mia_fog_distance(fog_cylindrical_distance(Position), Position);
     #endif
     vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
     #ifndef OIT_ALPHA_ONLY

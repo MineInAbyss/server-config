@@ -1,0 +1,171 @@
+# x and y are shares of the page, from its top left. y runs on past 1, the page scrolls to reach the rest
+pages:
+  tgp:
+    title: The Great Pit
+    icon: mineinabyss:red_whistle
+    # Where each layer below the first starts. The map scrolls no further than the deepest layer with progress in it
+    cuts: [0.4669, 1.0113, 1.8775]
+    # Depth marks along the left side, by whole thousands up to 9000
+    depths: {0: 0.409, 1000: 0.79, 2000: 1.11, 3000: 1.33, 4000: 1.445, 5000: 1.558, 6000: 1.67, 7000: 1.7836, 8000: 1.853, 9000: 1.922}
+    # frame: BASE, SKILL, TANGENT for side ones, SPECIAL in purple or MILESTONE in rainbow for the whistles. item: a minecraft item or a Geary prefab
+    # tags:
+    #   ORIGIN: always shown
+    #   SECRET: hidden until completed
+    #   ALWAYS_VISIBLE: shown while locked, with its item and name
+    #   NO_LAYER_REVEAL: hidden until another advancement of its layer is completed, and does not reveal its layer
+    #   RETRO_REVEAL: shown along with everything before it once any one of its requirements is completed
+    nodes:
+      tgp/welcome_to_my_world: {x: 0.5302, y: 0.104, item: {prefab: "mineinabyss:whistle", customModelData: {flags: [true]}}, tags: [ORIGIN]}
+      tgp/wall_climbing: {x: 0.4218, y: 0.1986, item: "minecraft:ladder", frame: SKILL}
+      tgp/custom_crafting: {x: 0.5302, y: 0.1986, item: "minecraft:knowledge_book", frame: SKILL}
+      tgp/rope_climbing: {x: 0.6334, y: 0.1986, item: "mineinabyss:rope", frame: SKILL}
+      tgp/belchero_orphanage: {x: 0.5302, y: 0.2966, item: "mineinabyss:guidebook"}
+      tgp/edge_of_the_abyss: {x: 0.5302, y: 0.409, item: "mineinabyss:red_whistle", frame: MILESTONE, tags: [RETRO_REVEAL]}
+      tgp/relic_hunter: {x: 0.5302, y: 0.5852, item: "mineinabyss:star_compass", frame: SKILL}
+      tgp/hidden_ores: {x: 0.4218, y: 0.5072, item: "mineinabyss:glowstone"}
+      tgp/stunningly_bright: {x: 0.6334, y: 0.5072, item: "mineinabyss:sunsphere_l1"}
+      tgp/take_aim: {x: 0.7798, y: 0.5072, item: "mineinabyss:pebble", frame: TANGENT, tags: [NO_LAYER_REVEAL]}
+      tgp/like_the_pros: {x: 0.7798, y: 0.409, item: "mineinabyss:orth_coin", frame: TANGENT}
+      tgp/delving_in_style: {x: 0.7798, y: 0.2966, item: "minecraft:golden_helmet", frame: TANGENT, tags: [SECRET]}
+      tgp/underground_river: {x: 0.8698, y: 0.6029, item: "minecraft:fishing_rod", frame: TANGENT}
+      tgp/respawn_checkpoints: {x: 0.6334, y: 0.6773, item: "mineinabyss:bonfire", frame: SKILL}
+      tgp/acquire_hardware: {x: 0.2368, y: 0.5955, item: "minecraft:iron_ingot", frame: TANGENT}
+      tgp/gear_upgrades: {x: 0.4218, y: 0.6773, item: "minecraft:smithing_table", frame: SKILL}
+      tgp/glow_in_the_dark: {x: 0.3317, y: 0.6773, item: "mineinabyss:headlamp"}
+      tgp/the_pitons_and_the_ropes: {x: 0.2368, y: 0.7341, item: "mineinabyss:piton", frame: TANGENT}
+      tgp/remembering_home: {x: 0.3317, y: 0.8197, item: "mineinabyss:depth_meter", frame: TANGENT}
+      tgp/forest_of_temptation: {x: 0.5302, y: 0.9218, item: "mineinabyss:blue_whistle", frame: MILESTONE, tags: [RETRO_REVEAL]}
+      tgp/ghost_seek: {x: 0.5302, y: 1.0419, item: "mineinabyss:ghost_seek", frame: SKILL}
+      tgp/band_aid_fix: {x: 0.7798, y: 1.0419, item: "mineinabyss:simple_bandage", frame: TANGENT}
+      tgp/from_afar: {x: 0.3317, y: 0.986, item: "minecraft:spyglass", frame: TANGENT}
+      tgp/tour_the_abyss: {x: 0.5302, y: 1.1781, item: "minecraft:skeleton_skull"}
+      tgp/inverted_forest: {x: 0.4118, y: 1.1781, item: "minecraft:birch_leaves"}
+      tgp/seeker_camp: {x: 0.3023, y: 1.1781, item: "minecraft:spyglass", frame: TANGENT}
+      tgp/the_great_fault: {x: 0.4118, y: 1.2875, item: "minecraft:calcite", frame: SPECIAL}
+      tgp/through_the_cracks: {x: 0.4118, y: 1.4011, item: "minecraft:barrier"}
+      tgp/embedded: {x: 0.2534, y: 1.4011, item: "minecraft:barrier", frame: TANGENT}
+      tgp/packed_with_power: {x: 0.1302, y: 1.4011, item: "minecraft:barrier", frame: TANGENT}
+      tgp/granules_of_charred_remains: {x: 0.4118, y: 1.54, item: "mineinabyss:charcoal_sand_raw"}
+      tgp/the_weight_we_carry: {x: 0.3023, y: 1.54, item: "minecraft:gray_shulker_box", frame: TANGENT}
+      tgp/in_search_of_life: {x: 0.1769, y: 1.54, item: "minecraft:barrier", frame: TANGENT}
+      tgp/heavy_delving: {x: 0.6781, y: 1.4744, item: "mineinabyss:heavy_chestplate"}
+      tgp/ranged_combat: {x: 0.8027, y: 1.3023, item: "minecraft:barrier", frame: SKILL}
+      tgp/remote_detonation: {x: 0.8027, y: 1.4464, item: "minecraft:barrier", frame: TANGENT}
+      tgp/to_the_ceiling: {x: 0.8027, y: 1.823, item: "mineinabyss:fusing_piton", frame: TANGENT}
+      tgp/goblets_of_giants: {x: 0.5302, y: 1.7836, item: "mineinabyss:yellow_grass", frame: MILESTONE, tags: [RETRO_REVEAL]}
+      tgp/charcoal_sand_armor: {x: 0.4118, y: 1.7148, item: "mineinabyss:charcoal_sand_chestplate"}
+      tgp/utility_or_futility: {x: 0.2448, y: 1.7148, item: "mineinabyss:scaled_umbrella", frame: TANGENT}
+      tgp/gear_repair: {x: 0.6781, y: 1.7148, item: "mineinabyss:repair_kit_armor", frame: SKILL}
+      tgp/futile_exterminator: {x: 0.7533, y: 1.9393, item: "mineinabyss:flamethrower", frame: TANGENT}
+      tgp/walking_the_tightrope: {x: 0.6501, y: 2.0149, item: "mineinabyss:orb_piercer_spike", frame: TANGENT}
+      tgp/sea_of_corpses: {x: 0.5302, y: 2.1296, item: "minecraft:water_bucket", frame: SPECIAL}
+      tgp/netherite_armor: {x: 0.4118, y: 1.9472, item: "mineinabyss:netherite_chestplate"}
+      tgp/serious_dedication: {x: 0.2534, y: 2.1185, item: "minecraft:netherite_hoe", frame: TANGENT}
+      tgp/enter_sandman: {x: 0.4118, y: 2.1185, item: {type: "minecraft:paper", itemModel: "mineinabyss:ui/advancements/stingerhead_claw"}}
+      tgp/stingerhead_armor: {x: 0.4118, y: 2.277, item: "mineinabyss:stingerhead_chestplate"}
+      tgp/forever_lost: {x: 0.5302, y: 2.41, item: "minecraft:conduit"}
+      tgp/return_to_sender: {x: 0.6501, y: 2.3803, item: "mineinabyss:tachikatana_claw"}
+      tgp/tomorrow: {x: 0.5302, y: 2.6289, item: "minecraft:barrier", frame: MILESTONE, tags: [RETRO_REVEAL]}
+    # Where lines meet, lit once every line into them is. plus marks one that waits for more than one advancement
+    joints:
+      joint_1: {x: 0.5302, y: 0.986}
+      joint_2: {x: 0.4118, y: 1.4782}
+      joint_3: {x: 0.3023, y: 1.4782}
+      joint_4: {x: 0.6781, y: 0.986}
+      joint_5: {x: 0.4118, y: 1.3443}
+      joint_6: {x: 0.4118, y: 1.6306}
+      joint_7: {x: 0.5302, y: 1.6306, plus: true}
+      joint_8: {x: 0.6781, y: 1.6306}
+      joint_9: {x: 0.5302, y: 1.9393}
+      joint_10: {x: 0.6501, y: 1.9393}
+      joint_11: {x: 0.5302, y: 2.5421, plus: true}
+      joint_12: {x: 0.5302, y: 2.277}
+      joint_13: {x: 0.5302, y: 0.4581}
+      joint_14: {x: 0.6334, y: 0.4581}
+      joint_15: {x: 0.7798, y: 0.4581}
+      joint_16: {x: 0.5302, y: 0.7529, plus: true}
+      joint_17: {x: 0.4218, y: 0.7529}
+      joint_18: {x: 0.6334, y: 0.6029}
+      joint_19: {x: 0.4218, y: 0.5955}
+      joint_20: {x: 0.3317, y: 0.5955}
+      joint_21: {x: 0.3317, y: 0.7529}
+    # points are the bends on the way
+    lines:
+      - {from: tgp/welcome_to_my_world, to: tgp/wall_climbing, points: [{x: 0.5302, y: 0.1425}, {x: 0.4218, y: 0.1425}]}
+      - {from: tgp/wall_climbing, to: tgp/custom_crafting}
+      - {from: tgp/custom_crafting, to: tgp/rope_climbing}
+      - {from: tgp/rope_climbing, to: tgp/belchero_orphanage, points: [{x: 0.6334, y: 0.2966}]}
+      - {from: tgp/belchero_orphanage, to: tgp/edge_of_the_abyss}
+      - {from: tgp/like_the_pros, to: tgp/delving_in_style}
+      - {from: tgp/stunningly_bright, to: joint_18}
+      - {from: joint_18, to: tgp/respawn_checkpoints}
+      - {from: joint_18, to: tgp/underground_river}
+      - {from: tgp/hidden_ores, to: joint_19}
+      - {from: joint_19, to: tgp/gear_upgrades}
+      - {from: joint_19, to: joint_20}
+      - {from: joint_20, to: tgp/acquire_hardware}
+      - {from: tgp/acquire_hardware, to: tgp/the_pitons_and_the_ropes}
+      - {from: joint_20, to: tgp/glow_in_the_dark}
+      - {from: tgp/glow_in_the_dark, to: joint_21}
+      - {from: joint_21, to: tgp/remembering_home}
+      - {from: tgp/forest_of_temptation, to: joint_1}
+      - {from: joint_1, to: tgp/ghost_seek}
+      - {from: joint_1, to: joint_4}
+      - {from: joint_4, to: tgp/band_aid_fix, points: [{x: 0.7798, y: 0.986}]}
+      - {from: joint_1, to: tgp/inverted_forest, points: [{x: 0.4118, y: 0.986}]}
+      - {from: tgp/inverted_forest, to: tgp/seeker_camp}
+      - {from: tgp/ghost_seek, to: tgp/tour_the_abyss}
+      - {from: tgp/remembering_home, to: tgp/from_afar}
+      - {from: tgp/embedded, to: tgp/packed_with_power}
+      - {from: tgp/through_the_cracks, to: joint_2}
+      - {from: joint_2, to: tgp/granules_of_charred_remains}
+      - {from: joint_2, to: joint_3}
+      - {from: joint_3, to: tgp/the_weight_we_carry}
+      - {from: joint_3, to: tgp/in_search_of_life, points: [{x: 0.1769, y: 1.4782}]}
+      - {from: tgp/ranged_combat, to: tgp/remote_detonation}
+      - {from: tgp/remote_detonation, to: tgp/to_the_ceiling}
+      - {from: tgp/granules_of_charred_remains, to: joint_6}
+      - {from: joint_6, to: tgp/charcoal_sand_armor}
+      - {from: joint_6, to: tgp/utility_or_futility, points: [{x: 0.2448, y: 1.6306}]}
+      - {from: joint_6, to: joint_7}
+      - {from: joint_7, to: tgp/goblets_of_giants}
+      - {from: tgp/tour_the_abyss, to: joint_7}
+      - {from: joint_8, to: tgp/gear_repair}
+      - {from: tgp/goblets_of_giants, to: joint_9}
+      - {from: joint_9, to: tgp/sea_of_corpses}
+      - {from: joint_10, to: tgp/walking_the_tightrope}
+      - {from: tgp/charcoal_sand_armor, to: tgp/netherite_armor}
+      - {from: tgp/netherite_armor, to: tgp/enter_sandman}
+      - {from: tgp/netherite_armor, to: tgp/serious_dedication, points: [{x: 0.2534, y: 1.9472}]}
+      - {from: tgp/enter_sandman, to: tgp/stingerhead_armor}
+      - {from: tgp/sea_of_corpses, to: joint_12}
+      - {from: joint_12, to: tgp/forever_lost}
+      - {from: tgp/forever_lost, to: joint_11}
+      - {from: joint_11, to: tgp/tomorrow}
+      - {from: tgp/return_to_sender, to: joint_11, points: [{x: 0.6501, y: 2.5421}]}
+      - {from: tgp/stingerhead_armor, to: joint_11, points: [{x: 0.4118, y: 2.5421}]}
+      - {from: joint_12, to: tgp/return_to_sender, points: [{x: 0.6501, y: 2.277}]}
+      - {from: tgp/edge_of_the_abyss, to: joint_13}
+      - {from: joint_13, to: tgp/relic_hunter}
+      - {from: joint_13, to: tgp/hidden_ores, points: [{x: 0.4218, y: 0.4581}]}
+      - {from: joint_13, to: joint_14}
+      - {from: joint_14, to: tgp/stunningly_bright}
+      - {from: joint_14, to: joint_15}
+      - {from: joint_15, to: tgp/take_aim}
+      - {from: joint_15, to: tgp/like_the_pros}
+      - {from: joint_21, to: joint_17}
+      - {from: tgp/gear_upgrades, to: joint_17}
+      - {from: joint_17, to: joint_16}
+      - {from: tgp/relic_hunter, to: joint_16}
+      - {from: tgp/respawn_checkpoints, to: joint_16, points: [{x: 0.6334, y: 0.7529}]}
+      - {from: joint_16, to: tgp/forest_of_temptation}
+      - {from: joint_4, to: tgp/heavy_delving}
+      - {from: tgp/heavy_delving, to: joint_8}
+      - {from: joint_8, to: joint_7}
+      - {from: tgp/inverted_forest, to: tgp/the_great_fault}
+      - {from: tgp/the_great_fault, to: joint_5}
+      - {from: joint_5, to: tgp/through_the_cracks}
+      - {from: joint_5, to: tgp/embedded, points: [{x: 0.2534, y: 1.3443}]}
+      - {from: joint_5, to: tgp/ranged_combat, points: [{x: 0.7403, y: 1.3443}, {x: 0.7403, y: 1.3023}]}
+      - {from: joint_9, to: joint_10}
+      - {from: joint_10, to: tgp/futile_exterminator}

@@ -39,4 +39,4 @@ buttons:
       itemModel: mineinabyss:ui/menu_buttons/advancements
       itemName: <white>Advancements
     actions:
-      - mineinabyss:message: <gray>Advancements are not available yet
+      - mineinabyss:open_advancements: {}

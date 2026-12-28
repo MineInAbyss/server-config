@@ -58,8 +58,8 @@ void main() {
     vec4 viewPos = ModelViewMat * vec4(Position, 1.0);
     gl_Position = mia_fov_fix(ProjMat * viewPos, Position);
 
-    sphericalVertexDistance = fog_spherical_distance(Position);
-    cylindricalVertexDistance = fog_cylindrical_distance(Position);
+    sphericalVertexDistance = mia_fog_distance(fog_spherical_distance(Position), Position);
+    cylindricalVertexDistance = mia_fog_distance(fog_cylindrical_distance(Position), Position);
 
 #ifdef PER_FACE_LIGHTING
     vec2 light = minecraft_compute_light(Light0_Direction, Light1_Direction, Normal);
@@ -94,8 +94,6 @@ void main() {
 #if defined(PER_FACE_LIGHTING) && defined(NO_OVERLAY) && !defined(EMISSIVE) && !defined(OIT_ALPHA_ONLY)
     if (overlay_cursor_carrier(Color)) {
         overlay_cursor(Position, Color, Normal, texCoord0, gl_Position);
-        sphericalVertexDistance = 0.0;
-        cylindricalVertexDistance = 0.0;
         vertexPerFaceColorBack = vec4(1.0);
         vertexPerFaceColorFront = vec4(1.0);
         lightMapColor = vec4(1.0);
