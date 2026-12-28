@@ -23,9 +23,11 @@ layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec2 step = BlurDir / InSize;
+    // Radius is in pixels of a 1080p screen
+    float radius = max(1.0, round(Radius * InSize.y / 1080.0));
     vec4 sum = vec4(0.0);
     float count = 0.0;
-    for (float a = -Radius; a <= Radius; a += 1.0) {
+    for (float a = -radius; a <= radius; a += 1.0) {
         vec2 uv = texCoord + step * a;
         float depth = texture(DepthSampler, uv).r;
         if (depth > 0.0 && Near / depth < Cutoff) continue;
@@ -33,7 +35,7 @@ void main() {
         count += 1.0;
     }
     if (count == 0.0) {
-        for (float a = -Radius * 6.0; a <= Radius * 6.0; a += 3.0) {
+        for (float a = -radius * 6.0; a <= radius * 6.0; a += 3.0) {
             vec2 uv = texCoord + step * a;
             float depth = texture(DepthSampler, uv).r;
             if (depth > 0.0 && Near / depth < Cutoff) continue;

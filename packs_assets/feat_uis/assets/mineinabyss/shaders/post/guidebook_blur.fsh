@@ -50,7 +50,9 @@ void main() {
     vec2 dir = BlurDir / InSize;
     vec4 sum = vec4(0.0);
     float count = 0.0;
-    accumulate(-Radius, Radius, 1.0, dir, floorDist, cutoff, sum, count);
+    // Radius is in pixels of a 1080p screen
+    float radius = max(1.0, round(Radius * InSize.y / 1080.0));
+    accumulate(-radius, radius, 1.0, dir, floorDist, cutoff, sum, count);
     // Reaches past the largest element at any resolution
     float reach = 0.15 * InSize.y;
     if (count == 0.0) accumulate(-reach, reach, reach / 16.0, dir, floorDist, cutoff, sum, count);

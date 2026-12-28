@@ -1,0 +1,357 @@
+{
+  "targets": {
+    "swap": {},
+    "blurred": {},
+    "scroll": {
+      "width": 2,
+      "height": 1
+    }
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mineinabyss:post/guidebook_scan",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Depth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        }
+      ],
+      "output": "scroll",
+      "uniforms": {
+        "ScanConfig": [
+          {
+            "name": "Scale",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "ScanY",
+            "type": "float",
+            "value": 0.045
+          },
+          {
+            "name": "Near",
+            "type": "float",
+            "value": 0.05
+          },
+          {
+            "name": "Cutoff",
+            "type": "float",
+            "value": 3.5
+          },
+          {
+            "name": "ScanRange",
+            "type": "vec2",
+            "value": [
+              0.86,
+              0.94
+            ]
+          },
+          {
+            "name": "PageAspect",
+            "type": "float",
+            "value": 1.1
+          },
+          {
+            "name": "MarkerDistance",
+            "type": "float",
+            "value": 1.85
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mineinabyss:post/guidebook_blur",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Depth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Scroll",
+          "target": "scroll"
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 4.0
+          },
+          {
+            "name": "Near",
+            "type": "float",
+            "value": 0.05
+          },
+          {
+            "name": "Cutoff",
+            "type": "float",
+            "value": 3.5
+          },
+          {
+            "name": "ContentNear",
+            "type": "float",
+            "value": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mineinabyss:post/guidebook_blur",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap",
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Depth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Scroll",
+          "target": "scroll"
+        }
+      ],
+      "output": "blurred",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 4.0
+          },
+          {
+            "name": "Near",
+            "type": "float",
+            "value": 0.05
+          },
+          {
+            "name": "Cutoff",
+            "type": "float",
+            "value": 3.5
+          },
+          {
+            "name": "ContentNear",
+            "type": "float",
+            "value": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "mineinabyss:post/guidebook_page",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "minecraft:main"
+        },
+        {
+          "sampler_name": "Depth",
+          "target": "minecraft:main",
+          "use_depth_buffer": true
+        },
+        {
+          "sampler_name": "Blur",
+          "target": "blurred"
+        },
+        {
+          "sampler_name": "Scroll",
+          "target": "scroll"
+        },
+        {
+          "sampler_name": "Page",
+          "location": "mineinabyss:advancements/page",
+          "width": 1188,
+          "height": 1080,
+          "bilinear": true
+        },
+        {
+          "sampler_name": "Image",
+          "location": "mineinabyss:advancements/page",
+          "width": 1188,
+          "height": 1080,
+          "bilinear": true
+        }
+      ],
+      "output": "swap",
+      "uniforms": {
+        "OverlayConfig": [
+          {
+            "name": "Scale",
+            "type": "float",
+            "value": 1.0
+          },
+          {
+            "name": "Near",
+            "type": "float",
+            "value": 0.05
+          },
+          {
+            "name": "Cutoff",
+            "type": "float",
+            "value": 3.5
+          },
+          {
+            "name": "NearCutoff",
+            "type": "float",
+            "value": 1.95
+          },
+          {
+            "name": "Clip",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "RightClip",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "MarkerWidth",
+            "type": "float",
+            "value": 0.034622
+          },
+          {
+            "name": "MarkerRate",
+            "type": "float",
+            "value": 0.25
+          },
+          {
+            "name": "Rect",
+            "type": "vec4",
+            "value": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "name": "Grid",
+            "type": "vec2",
+            "value": [
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Frames",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "Fps",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "MarkerDistance",
+            "type": "float",
+            "value": 1.85
+          },
+          {
+            "name": "ScanSpan",
+            "type": "float",
+            "value": 0.08
+          },
+          {
+            "name": "ContentNear",
+            "type": "float",
+            "value": 1.8
+          },
+          {
+            "name": "FogDepthSpan",
+            "type": "float",
+            "value": 0.4
+          },
+          {
+            "name": "BehindPage",
+            "type": "float",
+            "value": 3.15
+          },
+          {
+            "name": "CoverWidth",
+            "type": "float",
+            "value": 0.036
+          },
+          {
+            "name": "Painted",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "ClipFade",
+            "type": "float",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "minecraft:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "In",
+          "target": "swap"
+        }
+      ],
+      "output": "minecraft:main",
+      "uniforms": {
+        "BlitConfig": [
+          {
+            "name": "ColorModulate",
+            "type": "vec4",
+            "value": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+advancements:
+  - id: tgp/welcome_to_my_world
+    name: "Welcome to my World"
+    description: "The start of your delving life"
+    conditions:
+      - type: join
+
+  - id: tgp/wall_climbing
+    name: "Wall Climbing"
+    description: "Hug a wall, and right-click it. Press space to climb up, and shift to go down"
+    requires: [tgp/welcome_to_my_world]
+    conditions:
+      - type: climb
+
+  - id: tgp/custom_crafting
+    name: "Custom Crafting"
+    description: "Open the crafting menu in your inventory, and use the recipe book to craft a rope"
+    requires: [tgp/wall_climbing]
+    conditions:
+      - type: craft
+        items: [mineinabyss:rope]
+
+  - id: tgp/rope_climbing
+    name: "Rope Climbing"
+    description: "Hold a piton, and right-click the side of a block to place it.\nThen, hold a rope, and right-click the piton to hang it.\nFinally, right-click the rope to start climbing."
+    requires: [tgp/custom_crafting]
+    conditions:
+      - type: climb_rope
+
+  - id: tgp/belchero_orphanage
+    name: "Belchero Orphanage"
+    description: "Finish the tutorial"
+    requires: [tgp/rope_climbing]
+    conditions:
+      - type: visit
+        regions: [tutorial_exit]
+
+  - id: tgp/edge_of_the_abyss
+    name: "Edge of the Abyss"
+    description: "Enter the 1st layer of the Abyss"
+    requires: [tgp/belchero_orphanage]
+    conditions:
+      - type: visit
+        regions: [layer1]
+
+  - id: tgp/relic_hunter
+    name: "Relic Hunter"
+    description: "Find a Praying Skeleton"
+    requires: [tgp/edge_of_the_abyss]
+    conditions:
+      - type: kill
+        mobs: ["mm:prayingSkeleton_l1", "mm:prayingSkeleton_l2"]
+
+  - id: tgp/hidden_ores
+    name: "Hidden Ores"
+    description: "Mine stone or other rocks in the Abyss to find ores"
+    requires: [tgp/edge_of_the_abyss]
+    conditions:
+      - type: category_pickup
+        category: ore
+
+  - id: tgp/stunningly_bright
+    name: "Stunningly Bright"
+    description: "Find a Sun Sphere"
+    requires: [tgp/edge_of_the_abyss]
+    conditions:
+      - type: category_pickup
+        category: sunsphere
+
+  - id: tgp/take_aim
+    name: "Take Aim"
+    description: "Hit a Hammerbeak with a pebble"
+    requires: [tgp/edge_of_the_abyss]
+    conditions:
+      - type: entity_hit
+        weapons: [mineinabyss:pebble]
+        targets: ["mm:hammerbeak", "mm:hammerbeakLarge"]
+
+  - id: tgp/like_the_pros
+    name: "Like the Pros"
+    description: "Sell a relic in Orth"
+    requires: [tgp/edge_of_the_abyss]
+    conditions:
+      - type: sell
+        category: relic
+        regions: [layer0]
+
+  - id: tgp/delving_in_style
+    name: "Delving in Style"
+    description: "Purchase a cosmetic in Orth, and equip it"
+    requires: [tgp/like_the_pros]
+    conditions:
+      - type: equip_cosmetic
+
+  - id: tgp/underground_river
+    name: "Underground River"
+    description: "Craft a fishing rod, and catch a fish."
+    requires: [tgp/stunningly_bright]
+    conditions:
+      - type: craft
+        items: [minecraft:fishing_rod]
+      - type: fish
+
+  - id: tgp/respawn_checkpoints
+    name: "Respawn Checkpoints"
+    description: ""
+    requires: [tgp/stunningly_bright]
+    conditions:
+      - type: checkpoint
+
+  - id: tgp/acquire_hardware
+    name: "Acquire Hardware"
+    description: "Smelt an ore in a furnace"
+    requires: [tgp/hidden_ores]
+    conditions:
+      - type: smelt
+        items: [minecraft:iron_ingot, minecraft:gold_ingot, minecraft:copper_ingot, mineinabyss:charcoal_sand_ingot]
+
+  - id: tgp/gear_upgrades
+    name: "Gear Upgrades"
+    description: "Craft light delving armor upgrades, and use them to upgrade your armor"
+    requires: [tgp/hidden_ores]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:light_helmet, mineinabyss:light_chestplate, mineinabyss:light_leggings, mineinabyss:light_boots]
+
+  - id: tgp/glow_in_the_dark
+    name: "Glow in the Dark"
+    description: "Craft a headlamp, and equip it. You will need it in the 2nd layer."
+    requires: [tgp/hidden_ores]
+    conditions:
+      - type: craft
+        items: [mineinabyss:headlamp]
+      - type: equip
+        items: [mineinabyss:headlamp]
+
+  - id: tgp/the_pitons_and_the_ropes
+    name: "The Pitons and the Ropes"
+    description: "Craft a piton and a rope."
+    requires: [tgp/acquire_hardware]
+    conditions:
+      - type: craft
+        items: [mineinabyss:piton, mineinabyss:rope]
+
+  - id: tgp/remembering_home
+    name: "Remembering Home"
+    description: "Craft a depth meter"
+    requires: [tgp/glow_in_the_dark]
+    conditions:
+      - type: craft
+        items: [mineinabyss:depth_meter]
+
+  - id: tgp/forest_of_temptation
+    name: "Forest of Temptation"
+    description: "Enter the 2nd layer of the Abyss"
+    requires: [tgp/relic_hunter, tgp/respawn_checkpoints, tgp/gear_upgrades, tgp/glow_in_the_dark]
+    conditions:
+      - type: visit
+        regions: [layer2]
+
+  - id: tgp/ghost_seek
+    name: "Ghost Seek"
+    description: "Craft ghost seek"
+    requires: [tgp/forest_of_temptation]
+    conditions:
+      - type: craft
+        items: [mineinabyss:ghost_seek]
+
+  - id: tgp/band_aid_fix
+    name: "Band-Aid Fix"
+    description: "Use a bandage to heal"
+    requires: [tgp/forest_of_temptation]
+    conditions:
+      - type: geary_action
+        id: bandage
+        text: "Use a bandage"
+
+  - id: tgp/from_afar
+    name: "From Afar"
+    description: "Craft a spyglass"
+    requires: [tgp/remembering_home]
+    conditions:
+      - type: craft
+        items: [minecraft:spyglass]
+
+  - id: tgp/tour_the_abyss
+    name: "Tour the Abyss"
+    description: "Use Ghost Seek to find 3 corpses"
+    requires: [tgp/ghost_seek]
+    conditions:
+      - type: find_corpses
+        items: [mineinabyss:ghost_seek, mineinabyss:ghost_seek_2, mineinabyss:ghost_seek_3, mineinabyss:ghost_seek_4]
+        amount: 3
+
+  - id: tgp/inverted_forest
+    name: "Inverted Forest"
+    description: "Enter the Inverted Forest at the bottom of the 2nd layer."
+    requires: [tgp/forest_of_temptation]
+    conditions:
+      - type: visit
+        regions: [l2s2]
+
+  - id: tgp/seeker_camp
+    name: "Seeker Camp"
+    description: "Visit Seeker Camp in the Inverted Forest"
+    requires: [tgp/inverted_forest]
+    conditions:
+      - type: visit
+        regions: [poi_l2_seeker_camp]
+
+  - id: tgp/the_great_fault
+    name: "The Great Fault"
+    description: "Enter the 3rd layer of the Abyss"
+    requires: [tgp/inverted_forest]
+    conditions:
+      - type: visit
+        regions: [layer3]
+
+  - id: tgp/through_the_cracks
+    name: "Through the Cracks"
+    description: "Enter a cave in the 3rd layer"
+    requires: [tgp/the_great_fault]
+    conditions:
+      - type: visit
+        amount: 1
+        regions: [l3s1_water_cave_barren, l3s1_mushroom_cave, l3s1_amakagame_cave, l3s1_ancientship_cave, l3s1_icecube_cave_a, l3s1_icecube_cave_b, l3s2_water_cave_lush, l3s2_grave_cave, l3s3_lava_cave, l3s3_jungle_cave]
+
+  - id: tgp/embedded
+    name: "Embedded"
+    description: "Use the repair & upgrade menu in the inventory to transfer an enchantment from a mob drop to a piece of equipment."
+    requires: [tgp/the_great_fault]
+    conditions:
+      - type: placeholder # Waiting for enchantment transfer
+
+  - id: tgp/packed_with_power
+    name: "Packed with Power"
+    description: "Use the crafting menu in the inventory to combine mob drops with enchantments."
+    requires: [tgp/embedded]
+    conditions:
+      - type: placeholder # Waiting for enchanted mob drops
+
+  - id: tgp/granules_of_charred_remains
+    name: "Granules of Charred Remains"
+    description: "Find raw charcoal sand"
+    requires: [tgp/through_the_cracks]
+    conditions:
+      - type: pickup
+        item: mineinabyss:charcoal_sand_raw
+
+  - id: tgp/the_weight_we_carry
+    name: "The weight we carry"
+    description: "Craft a backpack"
+    requires: [tgp/through_the_cracks]
+    conditions:
+      - type: craft
+        items: [minecraft:gray_shulker_box]
+
+  - id: tgp/in_search_of_life
+    name: "In search of life"
+    description: "Explore multiple caverns in the 3rd layer"
+    requires: [tgp/through_the_cracks]
+    conditions:
+      - type: visit
+        amount: 6
+        regions: [l3s1_water_cave_barren, l3s1_mushroom_cave, l3s1_amakagame_cave, l3s1_ancientship_cave, l3s1_icecube_cave_a, l3s1_icecube_cave_b, l3s2_water_cave_lush, l3s2_grave_cave, l3s3_lava_cave, l3s3_jungle_cave]
+
+  - id: tgp/heavy_delving
+    name: "Heavy Delving"
+    description: "Craft heavy delving armor upgrades, and use them to upgrade your armor"
+    requires: [tgp/forest_of_temptation]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:heavy_helmet, mineinabyss:heavy_chestplate, mineinabyss:heavy_leggings, mineinabyss:heavy_boots]
+
+  - id: tgp/ranged_combat
+    name: "Ranged Combat"
+    description: "Stun a mob by shooting a Sun Sphere at it with a Slingshot"
+    requires: [tgp/the_great_fault]
+    conditions:
+      - type: placeholder # Waiting for the slingshot
+
+  - id: tgp/remote_detonation
+    name: "Remote Detonation"
+    description: "Blow up a mob with an explosive projectile"
+    requires: [tgp/ranged_combat]
+    conditions:
+      - type: placeholder # Waiting for a weapon to be picked
+
+  - id: tgp/to_the_ceiling
+    name: "To the Ceiling"
+    description: "Shoot a fuse piton while carrying a rope in your inventory"
+    requires: [tgp/remote_detonation]
+    conditions:
+      - type: throw_piton
+
+  - id: tgp/goblets_of_giants
+    name: "Goblets of Giants"
+    description: "Enter the 4th layer of the Abyss"
+    requires: [tgp/tour_the_abyss, tgp/granules_of_charred_remains, tgp/heavy_delving]
+    conditions:
+      - type: visit
+        regions: [layer4]
+
+  - id: tgp/charcoal_sand_armor
+    name: "Charcoal Sand Armor"
+    description: "Craft charcoal sand armor upgrades, and use them to upgrade your armor"
+    requires: [tgp/granules_of_charred_remains]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:charcoal_sand_helmet, mineinabyss:charcoal_sand_chestplate, mineinabyss:charcoal_sand_leggings, mineinabyss:charcoal_sand_boots]
+
+  - id: tgp/utility_or_futility
+    name: "Utility or Futility?"
+    description: "Craft a Scaled Umbrella or another relic tool"
+    requires: [tgp/granules_of_charred_remains]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:scaled_umbrella, mineinabyss:flamethrower, mineinabyss:grapplehook, mineinabyss:star_compass, mineinabyss:spined_targe, mineinabyss:night_vision_goggles]
+
+  - id: tgp/gear_repair
+    name: "Gear Repair"
+    description: "Use an armor repair kit in the repair & upgrade menu in the inventory to repair a piece of armor"
+    requires: [tgp/heavy_delving]
+    conditions:
+      - type: geary_action
+        id: gear_repair
+        text: "Repair a piece of armor"
+
+  - id: tgp/futile_exterminator
+    name: "Futile Exterminator"
+    description: "Use a flamethrower in the eternal fortune fields of the 4th layer to kill Kuongatari"
+    requires: [tgp/goblets_of_giants]
+    conditions:
+      - type: kill
+        mobs: ["mm:kuongatari"]
+        weapons: [mineinabyss:flamethrower]
+        regions: [l4s3_fortune_field]
+
+  - id: tgp/walking_the_tightrope
+    name: "Walking the Tightrope"
+    description: "Stay in the presence of an Orb Piercer without dying for 40 seconds"
+    requires: [tgp/goblets_of_giants]
+    conditions:
+      - type: survive_near
+        mobs: ["mm:orbpiercer"]
+        seconds: 40
+
+  - id: tgp/sea_of_corpses
+    name: "Sea of Corpses"
+    description: "Enter the 5th layer of the Abyss"
+    requires: [tgp/goblets_of_giants]
+    conditions:
+      - type: visit
+        regions: [layer5]
+
+  - id: tgp/netherite_armor
+    name: "Netherite Armor"
+    description: "Craft netherite armor upgrades, and use them to upgrade your armor"
+    requires: [tgp/charcoal_sand_armor]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:netherite_helmet, mineinabyss:netherite_chestplate, mineinabyss:netherite_leggings, mineinabyss:netherite_boots]
+
+  - id: tgp/serious_dedication
+    name: "Serious dedication"
+    description: "Craft a netherite sickle"
+    requires: [tgp/netherite_armor]
+    conditions:
+      - type: placeholder # Waiting for the netherite sickle item
+
+  - id: tgp/enter_sandman
+    name: "Enter Sandman"
+    description: "Find a Stingerhead nest"
+    requires: [tgp/netherite_armor]
+    conditions:
+      - type: visit
+        amount: 1
+        regions: [l5s1_nest_stingerhead_reddesert, l5s2_nest_stingerhead_icecave, l5s3_nest_stingerhead_idodesert, l5s3_nest_stingerhead_snowcave]
+
+  - id: tgp/stingerhead_armor
+    name: "Stingerhead Armor"
+    description: "Craft stingerhead armor upgrades, and use them to upgrade your armor"
+    requires: [tgp/enter_sandman]
+    conditions:
+      - type: craft_any
+        items: [mineinabyss:stingerhead_helmet, mineinabyss:stingerhead_chestplate, mineinabyss:stingerhead_leggings, mineinabyss:stingerhead_boots]
+
+  - id: tgp/forever_lost
+    name: "Forever Lost"
+    description: "Visit the Altar of the Absolute Boundary at the center of Ido Front"
+    requires: [tgp/sea_of_corpses]
+    conditions:
+      - type: visit
+        regions: [poi_l5_idofront]
+
+  - id: tgp/return_to_sender
+    name: "Return to Sender"
+    description: "Kill a tachikatana with the projectiles from its own claw"
+    requires: [tgp/sea_of_corpses]
+    conditions:
+      - type: kill
+        mobs: ["mm:tachikatana"]
+        weapons: [mineinabyss:tachikatana_claw]
+
+  - id: tgp/tomorrow
+    name: "Tomorrow"
+    description: "Sell a relic from the 4th or 5th layer in Orth"
+    requires: [tgp/stingerhead_armor, tgp/forever_lost, tgp/return_to_sender]
+    conditions:
+      - type: sell
+        category: relic_l4_l5
+        regions: [layer0]
+
+
+itemCategories:
+  - categoryName: bonfire_ingredient
+    items:
+      - minecraft:stick
+      - minecraft:campfire
+      - minecraft:flint_and_steel
+  - categoryName: ore
+    items:
+      - minecraft:coal
+      - minecraft:raw_iron
+      - minecraft:raw_copper
+      - minecraft:raw_gold
+      - minecraft:redstone
+      - minecraft:lapis_lazuli
+      - minecraft:emerald
+      - minecraft:diamond
+      - minecraft:quartz
+      - mineinabyss:charcoal_sand_raw
+      - mineinabyss:glowstone
+  - categoryName: sunsphere
+    items:
+      - mineinabyss:sunsphere_l1
+      - mineinabyss:sunsphere_l2
+      - mineinabyss:sunsphere_l3
+      - mineinabyss:sunsphere_l4
+      - mineinabyss:sunsphere_l5
+  - categoryName: relic
+    items:
+      - mineinabyss:after_image_arrow
+      - mineinabyss:arcstaff
+      - mineinabyss:atlas_dignitas
+      - mineinabyss:ball_lightning
+      - mineinabyss:biofibers
+      - mineinabyss:black_flask
+      - mineinabyss:blaze_reap
+      - mineinabyss:breeze_piercer
+      - mineinabyss:buddstone_tap
+      - mineinabyss:capillary_blade
+      - mineinabyss:cradle_of_fertility
+      - mineinabyss:cradle_of_tranquility
+      - mineinabyss:crescent_hatchet
+      - mineinabyss:detector_type_i
+      - mineinabyss:dew_cress_knots
+      - mineinabyss:fear_flight
+      - mineinabyss:fog_weave
+      - mineinabyss:fox_bone
+      - mineinabyss:frayed_murmur
+      - mineinabyss:fruitful_orb
+      - mineinabyss:gambit_incense
+      - mineinabyss:gold_mending_wedge
+      - mineinabyss:gust_shot
+      - mineinabyss:hard_scrub
+      - mineinabyss:heatstone
+      - mineinabyss:laments_thread
+      - mineinabyss:mawsac
+      - mineinabyss:maze_twine
+      - mineinabyss:mermaid_burp
+      - mineinabyss:mermaid_thread
+      - mineinabyss:missile
+      - mineinabyss:mockwater_fluid
+      - mineinabyss:morinaut_shell
+      - mineinabyss:muscle_dress
+      - mineinabyss:necrometallic_blade
+      - mineinabyss:necrometallic_sledge
+      - mineinabyss:nerve_tuned_fibers
+      - mineinabyss:nerve_tuned_threads
+      - mineinabyss:nil_spout
+      - mineinabyss:offering
+      - mineinabyss:panchuki_flute
+      - mineinabyss:petrifying_stone
+      - mineinabyss:princess_bosom
+      - mineinabyss:princess_bottom
+      - mineinabyss:pulse_root
+      - mineinabyss:ray_healing_plate
+      - mineinabyss:reverberating_edge
+      - mineinabyss:ripe_thing
+      - mineinabyss:rock_top
+      - mineinabyss:scaled_umbrella
+      - mineinabyss:shifting_pike
+      - mineinabyss:shirbiri_maku
+      - mineinabyss:shiver_mist
+      - mineinabyss:sin_spiral
+      - mineinabyss:soul_aiming_light
+      - mineinabyss:spined_targe
+      - mineinabyss:star_compass
+      - mineinabyss:subtle_pull
+      - mineinabyss:sudden_pinch
+      - mineinabyss:symbiotic_water_shrooms
+      - mineinabyss:tactile_roots
+      - mineinabyss:tidal_spout
+      - mineinabyss:tranquil_pierce
+      - mineinabyss:treble_winds
+      - mineinabyss:undying_wisp
+      - mineinabyss:untearable_paper
+      - mineinabyss:wanabushi
+      - mineinabyss:weight_of_the_world
+      - mineinabyss:yukonokage
+  # relics with layer 4 or 5 in their lore
+  - categoryName: relic_l4_l5
+    items:
+      - mineinabyss:arcstaff
+      - mineinabyss:ball_lightning
+      - mineinabyss:blaze_reap
+      - mineinabyss:buddstone_tap
+      - mineinabyss:detector_type_i
+      - mineinabyss:dew_cress_knots
+      - mineinabyss:mawsac
+      - mineinabyss:missile
+      - mineinabyss:morinaut_shell
+      - mineinabyss:nerve_tuned_fibers
+      - mineinabyss:nerve_tuned_threads
+      - mineinabyss:panchuki_flute
+      - mineinabyss:pulse_root
+      - mineinabyss:reverberating_edge
+      - mineinabyss:shiver_mist
+      - mineinabyss:soul_aiming_light
+      - mineinabyss:subtle_pull
+      - mineinabyss:symbiotic_water_shrooms
+      - mineinabyss:tidal_spout
+      - mineinabyss:tranquil_pierce
+      - mineinabyss:undying_wisp
+      - mineinabyss:weight_of_the_world
+      - mineinabyss:yukonokage
