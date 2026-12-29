@@ -1,0 +1,78 @@
+# Spawn Template:
+l5s12_air:
+  regions: [ls1, l5s2]
+  position: AIR
+  conditions:
+    - gap: 8..600
+    - gapBelow: 12..600
+l5s12_wtr:
+  regions: [ls1, l5s2]
+  position: WATER
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l5s12_gnd_pas:
+  regions: [ls1, l5s2]
+  position: GROUND
+  amount: 1-3
+  spread: 7
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 5
+    - blockBelow:
+        allow: ["#dirt", "moss_carpet", "green_terracotta", "lime_terracotta", "lime_concrete", "lime_concrete_powder" ]
+l5s12_gnd_hos:
+  regions: [ls1, l5s2]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "deepslate", "cobbled_deepslate" ]
+
+# AIR
+l5s12_air_onitsuchi: { inherit: l5s12_air_hos, type: mm:onitsuchi, priority: 2 }
+l5s12_air_hashofu: { inherit: l5s12_air_pas, type: mm:hashofu, priority: 2 }
+l5s12_air_pupacarrier_glow:
+  inherit: l5s12_air_pas
+  type: mm:pupacarrier_glow
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l5s12_air_stinger: { inherit: l5s12_air_pas, type: mm:stinger, priority: 2 }
+
+# WTR
+l5s12_wtr_tenkoume: { inherit: l5s12_wtr_pas, type: mm:tenkoume, priority: 2 }
+l5s12_wtr_abyssstrider: { inherit: l5s12_wtr_hos, type: mm:abyssstrider, priority: 2 }
+l5s12_wtr_makihige: { inherit: l5s12_wtr_pas, type: mm:makihige, priority: 2 }
+l5s12_wtr_hisomukuro: { inherit: l5s12_wtr_hos, type: mm:hisomukuro, priority: 2 }
+l5s12_wtr_edusan:
+  inherit: l5s12_wtr_pas
+  type: mm:edusan
+  priority: 1
+  amount: 1
+l5s12_wtr_fukaiasai: { inherit: l5s12_wtr_pas, type: mm:fukaiasai, priority: 2 }
+
+# GND
+l5s12_gnd_horncrier: { inherit: l5s12_gnd_hos, type: mm:horncrier, priority: 2 }
+l5s12_gnd_swarmshocker: { inherit: l5s12_gnd_hos, type: mm:swarmshocker, priority: 2 }
+l5s12_gnd_swarmhoarder: { inherit: l5s12_gnd_hos, type: mm:swarmhoarder, priority: 1 }
+l5s12_gnd_uibuta: { inherit: l5s12_gnd_hos, type: mm:uibuta, priority: 2 }
+l5s12_gnd_chikyuoebi: { inherit: l5s12_gnd_hos, type: mm:chikyuoebi, priority: 2 }
+l5s12_gnd_titanjaw: { inherit: l5s12_gnd_pas, type: mm:titanjaw, priority: 1 }
+l5s12_gnd_abyssal_snail: { inherit: l5s12_gnd_pas, type: mm:abyssal_snail, priority: 2 }
+l5s12_gnd_spikewalker: { inherit: l5s12_gnd_pas, type: mm:spikewalker, priority: 2 }
+l5s12_gnd_tachikatana:
+  inherit: l5s12_gnd_hos
+  type: mm:tachikatana
+  priority: 1
+  amount: 1

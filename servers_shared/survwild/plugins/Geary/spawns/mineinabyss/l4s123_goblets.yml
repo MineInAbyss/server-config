@@ -1,0 +1,40 @@
+# Spawn Template:
+l4s123_goblets_air:
+  regions: [l4s1_goblets, l4s2_goblets, l4s3_goblets]
+  position: AIR
+  conditions:
+    - gap: 10..600
+    - maxNearby:
+        amount: 3
+    - gapBelow: 16..600
+l4s123_goblets_wtr:
+  regions: [l4s1_goblets, l4s2_goblets, l4s3_goblets]
+  position: WATER
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l4s123_goblets_gnd_pas:
+  regions: [l4s1_goblets, l4s2_goblets, l4s3_goblets]
+l4s123_goblets_gnd_hos:
+  regions: [l4s1_goblets, l4s2_goblets, l4s3_goblets]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 3
+
+# AIR
+
+# WTR
+l4s123_goblets_wtr_kazura: { inherit: l4s123_goblets_wtr_pas, type: mm:kazura, priority: 2 }
+
+# GND
+l4s123_goblets_gnd_orbpiercer:
+  inherit: l4s123_goblets_gnd_hos
+  type: mm:orbpiercer
+  priority: 1
+  amount: 1

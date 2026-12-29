@@ -1,0 +1,51 @@
+# Spawn Template:
+l2s2_center_air:
+  regions: [l2s2_floor_center]
+  position: AIR
+  conditions:
+    - gap: 7..600
+    - maxNearby:
+        amount: 3
+    - gapBelow: 10..600
+l2s2_center_wtr:
+  regions: [l2s2_floor_center]
+l2s2_center_gnd_pas:
+  regions: [l2s2_floor_center]
+  position: GROUND
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - blockBelow:
+        allow: ["#sculk_replaceable", “#concrete”]
+l2s2_center_gnd_hos:
+  regions: [l2s2_floor_center]
+  position: GROUND
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - blockBelow:
+        allow: ["#sculk_replaceable", “#concrete”]
+
+# AIR
+l2s2_center_air_hammerbeak: { inherit: l2s2_center_air_hos, type: mm:hammerbeak, priority: 1 }
+l2s2_center_air_hammerbeakLarge: { inherit: l2s2_center_air_hos, type: mm:hammerbeakLarge, priority: 2 }
+l2s2_center_air_corpse_weeper: { inherit: l2s2_center_air_hos, type: mm:corpse_weeper, priority: 1 }
+l2s2_center_air_cyatoria: { inherit: l2s2_center_air_hos, type: mm:cyatoria, priority: 2 }
+l2s2_center_air_dosetori: { inherit: l2s2_center_air_hos, type: mm:dosetori, priority: 2 }
+l2s2_center_air_splitjaw:
+  inherit: l2s2_center_air_hos
+  type: mm:splitjaw
+  priority: 1
+  amount: 1
+
+# WTR
+
+# GND
+l2s2_center_gnd_chimokami: { inherit: l2s2_center_gnd_pas, type: mm:chimokami, priority: 1 }
+l2s2_center_gnd_neritantan: { inherit: l2s2_center_gnd_pas, type: mm:neritantan, priority: 2 }
+l2s2_center_gnd_hisoishi: { inherit: l2s2_center_gnd_pas, type: mm:hisoishi, priority: 2 }
+l2s2_center_gnd_rockwalker: { inherit: l2s2_center_gnd_pas, type: mm:rockwalker, priority: 2 }

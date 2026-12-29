@@ -1,0 +1,57 @@
+# Spawn Template:
+l1s01_air:
+  regions: [l1s0, l1s1]
+  position: AIR
+  conditions:
+    - gap: 7..600
+    - maxNearby:
+        amount: 3
+    - gapBelow: 10..600
+l1s01_wtr:
+  regions: [l1s0, l1s1]
+  position: WATER
+  amount: 1-2
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 3
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l1s01_gnd_pas:
+  regions: [l1s0, l1s1]
+  position: GROUND
+  amount: 1-2
+  spread: 5
+  ySpread: 1
+  conditions:
+    - blockBelow:
+        allow: ["#sniffer_diggable_block", moss_carpet]
+l1s01_gnd_hos:
+  regions: [l1s0, l1s1]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 3
+    - blockBelow:
+        allow: ["#sculk_replaceable_world_gen", "cobblestone", "moss_carpet" ]
+
+# AIR
+l1s01_air_hammerbeak: { inherit: l1s01_air_hos, type: mm:hammerbeak, priority: 2 }
+l1s01_air_hammerbeakLarge: { inherit: l1s01_air_hos, type: mm:hammerbeakLarge, priority: 0.02 }
+l1s01_air_splitjaw:
+  inherit: l1s01_air_hos
+  type: mm:splitjaw
+  priority: 0.01
+  amount: 1
+
+# WTR
+l1s01_wtr_demonfish: { inherit: l1s01_wtr_pas, type: mm:demonfish, priority: 1 }
+l1s01_wtr_spiralsquid: { inherit: l1s01_wtr_pas, type: mm:spiralsquid, priority: 1 }
+
+# GND
+l1s01_gnd_vinepoofer: { inherit: l1s01_gnd_hos, type: mm:vinepoofer, priority: 1 }
+l1s01_gnd_mantoyer: { inherit: l1s01_gnd_hos, type: mm:mantoyer, priority: 1 }
+l1s01_gnd_fuwagi: { inherit: l1s01_gnd_pas, type: mm:fuwagi, priority: 2 }
+l1s01_gnd_okibo: { inherit: l1s01_gnd_pas, type: mm:okibo, priority: 2 }
+l1s01_gnd_beniguma: { inherit: l1s01_gnd_pas, type: mm:beniguma, priority: 2 }

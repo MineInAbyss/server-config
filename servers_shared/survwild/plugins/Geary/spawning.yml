@@ -1,16 +1,15 @@
 # Default per player spawn cap limit when not explicitly set in playerCaps
 defaultCap: 10
-# The maximum number of mobs around each palyer per spawn category.
+# The maximum number of mobs around each player per spawn category.
 playerCaps:
-  air_hostile: 4
+  air_hostile: 5
   air_passive: 4
-  air_swarm: 7
-  air_miniboss: 2
+  air_swarm: 6
   water_hostile: 4
   water_passive: 5
   ground_hostile: 4
   ground_passive: 8
-  ground_miniboss: 2
+  ground_miniboss: 6 # only stingerheads
 # Options about the spawn range of mobs around each player
 range:
   maxDistance: 58

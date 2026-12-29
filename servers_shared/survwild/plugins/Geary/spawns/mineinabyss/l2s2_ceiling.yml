@@ -1,0 +1,58 @@
+# Spawn Template:
+l2s2_ceiling_air:
+  regions: [l2s2_ceiling]
+  position: AIR
+  conditions:
+    - gap: 7..600
+    - maxNearby:
+        amount: 3
+    - gapBelow: 10..600
+l2s2_ceiling_wtr:
+  regions: [l2s2_ceiling]
+l2s2_ceiling_gnd_pas:
+  regions: [l2s2_ceiling]
+  position: GROUND
+  amount: 1-3
+  spread: 3
+  conditions:
+    - maxNearby:
+        amount: 5
+l2s2_ceiling_gnd_hos:
+  regions: [l2s2_ceiling]
+  position: GROUND
+  amount: 1-6
+  spread: 3
+  conditions:
+    - maxNearby:
+        amount: 5
+
+# AIR
+l2s2_ceiling_air_hammerbeak: { inherit: l2s2_ceiling_air_hos, type: mm:hammerbeak, priority: 2 }
+l2s2_ceiling_air_hammerbeakLarge: { inherit: l2s2_ceiling_air_hos, type: mm:hammerbeakLarge, priority: 1 }
+l2s2_ceiling_air_corpse_weeper: { inherit: l2s2_ceiling_air_hos, type: mm:corpse_weeper, priority: 1 }
+l2s2_ceiling_air_cyatoria: { inherit: l2s2_ceiling_air_hos, type: mm:cyatoria, priority: 2 }
+l2s2_ceiling_air_splitjaw:
+  inherit: l2s2_ceiling_air_hos
+  type: mm:splitjaw
+  priority: 0.05
+  amount: 1
+l2s2_ceiling_air_pupacarrier_base: { inherit: l2s2_ceiling_air_pas, type: mm:pupacarrier_base, priority: 2 }
+l2s2_ceiling_air_pupacarrier_glow:
+  inherit: l2s2_ceiling_air_pas
+  type: mm:pupacarrier_glow
+  priority: 2
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l2s2_ceiling_air_stinger: { inherit: l2s2_ceiling_air_pas, type: mm:stinger, priority: 2 }
+
+# WTR
+
+# GND
+l2s2_ceiling_gnd_vinebinder: { inherit: l2s2_ceiling_gnd_hos, type: mm:vinebinder, priority: 2 }
+l2s2_ceiling_gnd_vineblaster: { inherit: l2s2_ceiling_gnd_hos, type: mm:vineblaster, priority: 2 }
+l2s2_ceiling_gnd_vinepoofer: { inherit: l2s2_ceiling_gnd_hos, type: mm:vinepoofer, priority: 2 }
+l2s2_ceiling_gnd_inbyo: { inherit: l2s2_ceiling_gnd_hos, type: mm:inbyo, priority: 2 }
+l2s2_ceiling_gnd_tesuchi: { inherit: l2s2_ceiling_gnd_pas, type: mm:tesuchi, priority: 1 }

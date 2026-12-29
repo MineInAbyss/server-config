@@ -1,0 +1,65 @@
+# Spawn Template:
+l2s01_air:
+  regions: [l2s0, l2s1]
+  position: AIR
+  conditions:
+    - gap: 15..600
+    - maxNearby:
+        amount: 2
+    - gapBelow: 16..600
+l2s01_wtr:
+  regions: [l2s0, l2s1]
+  position: WATER
+  amount: 1-2
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 3
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l2s01_gnd_pas:
+  regions: [l2s0, l2s1]
+  position: GROUND
+  amount: 1-2
+  spread: 7
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 3
+    - blockBelow:
+        allow: ["#dirt", moss_carpet]
+l2s01_gnd_hos:
+  regions: [l2s0, l2s1]
+  position: GROUND
+  spread: 15
+  conditions:
+    - blockBelow:
+        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite" ]
+
+# AIR
+l2s01_air_hammerbeak: { inherit: l2s01_air_hos, type: mm:hammerbeak, priority: 2 }
+l2s01_air_hammerbeakLarge: { inherit: l2s01_air_hos, type: mm:hammerbeakLarge, priority: 0.5 }
+l2s01_air_corpse_weeper: { inherit: l2s01_air_hos, type: mm:corpse_weeper, priority: 1 }
+l2s01_air_cyatoria: { inherit: l2s01_air_hos, type: mm:cyatoria, priority: 2 }
+l2s01_air_splitjaw:
+  inherit: l2s01_air_hos
+  type: mm:splitjaw
+  priority: 0.01
+  amount: 1
+
+# WTR
+l2s01_wtr_demonfish: { inherit: l2s01_wtr_pas, type: mm:demonfish, priority: 1 }
+
+# GND
+l2s01_gnd_vinebinder: { inherit: l2s01_gnd_hos, type: mm:vinebinder, priority: 2 }
+l2s01_gnd_vineblaster: { inherit: l2s01_gnd_hos, type: mm:vineblaster, priority: 2 }
+l2s01_gnd_vinepoofer: { inherit: l2s01_gnd_hos, type: mm:vinepoofer, priority: 2 }
+l2s01_gnd_spittleshrub: { inherit: l2s01_gnd_hos, type: mm:spittleshrub, priority: 2 }
+l2s01_gnd_silkfang:
+  inherit: l2s01_gnd_hos
+  type: mm:silkfang
+  priority: 1
+  amount: 1
+l2s01_gnd_woodcrier: { inherit: l2s01_gnd_hos, type: mm:woodcrier, priority: 2 }
+l2s01_gnd_fuwagi: { inherit: l2s01_gnd_pas, type: mm:fuwagi, priority: 2 }
+l2s01_gnd_chimokami: { inherit: l2s01_gnd_pas, type: mm:chimokami, priority: 2 }

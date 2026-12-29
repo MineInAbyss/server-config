@@ -1,0 +1,92 @@
+# Spawn Template:
+l4s345_air:
+  regions: [l4s3, l4s4, l4s5]
+  position: AIR
+  conditions:
+    - gap: 10..600
+    - maxNearby:
+        amount: 3
+    - gapBelow: 16..600
+l4s345_wtr:
+  regions: [l4s3, l4s4, l4s5]
+  position: WATER
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l4s345_gnd_pas:
+  regions: [l4s3, l4s4, l4s5]
+  position: GROUND
+  amount: 1-2
+  spread: 5
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 5
+    - blockBelow:
+        allow: ["#dirt", "moss_carpet", "green_terracotta", "green_concrete", "green_concrete_powder", "lime_terracotta", "lime_concrete", "lime_concrete_powder" ]
+l4s345_gnd_hos:
+  regions: [l4s3, l4s4, l4s5]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 3
+
+# AIR
+l4s345_air_hammerbeakLarge: { inherit: l4s345_air_hos, type: mm:hammerbeakLarge, priority: 1 }
+l4s345_air_onitsuchi: { inherit: l4s345_air_hos, type: mm:onitsuchi, priority: 2 }
+l4s345_air_hashofu: { inherit: l4s345_air_pas, type: mm:hashofu, priority: 1 }
+l4s345_air_rohana:
+  inherit: l4s345_air_pas
+  type: mm:rohana
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [water]
+l4s345_air_pupacarrier_glow:
+  inherit: l4s345_air_pas
+  type: mm:pupacarrier_glow
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l4s345_air_pupacarrier_poison: { inherit: l4s345_air_pas, type: mm:pupacarrier_poison, priority: 1 }
+l4s345_air_stinger: { inherit: l4s345_air_pas, type: mm:stinger, priority: 2 }
+
+# WTR
+l4s345_wtr_demonfish: { inherit: l4s345_wtr_pas, type: mm:demonfish, priority: 1 }
+l4s345_wtr_ikenosuke: { inherit: l4s345_wtr_pas, type: mm:ikenosuke, priority: 2 }
+l4s345_wtr_spiralsquid: { inherit: l4s345_wtr_pas, type: mm:spiralsquid, priority: 2 }
+l4s345_wtr_hagamizukin: { inherit: l4s345_wtr_hos, type: mm:hagamizukin, priority: 2 }
+l4s345_wtr_kazura: { inherit: l4s345_wtr_pas, type: mm:kazura, priority: 1 }
+l4s345_wtr_makihige: { inherit: l4s345_wtr_pas, type: mm:makihige, priority: 2 }
+l4s345_wtr_fukaiasai: { inherit: l4s345_wtr_pas, type: mm:fukaiasai, priority: 1 }
+
+# GND
+l4s345_gnd_spittleshrub: { inherit: l4s345_gnd_hos, type: mm:spittleshrub, priority: 1 }
+l4s345_gnd_croaker_blue:
+  inherit: l4s345_gnd_hos
+  type: mm:croaker_blue
+  priority: 2
+  amount: 1
+l4s345_gnd_horncrier: { inherit: l4s345_gnd_hos, type: mm:horncrier, priority: 2 }
+l4s345_gnd_swarmshocker: { inherit: l4s345_gnd_hos, type: mm:swarmshocker, priority: 2 }
+l4s345_gnd_shroombear: { inherit: l4s345_gnd_pas, type: mm:shroombear, priority: 2 }
+l4s345_gnd_orbpiercer:
+  inherit: l4s345_gnd_hos
+  type: mm:orbpiercer
+  priority: 1
+  amount: 1
+l4s345_gnd_tachikatana:
+  inherit: l4s345_gnd_hos
+  type: mm:tachikatana
+  priority: 0.05
+  amount: 1

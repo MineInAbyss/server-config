@@ -1,0 +1,63 @@
+# Spawn Template:
+l3s1_air:
+  regions: [l3s1]
+  position: AIR
+  conditions:
+    - gap: 6..600
+    - gapBelow: 8..600
+l3s1_wtr:
+  regions: [l3s1]
+  position: WATER
+  amount: 1-2
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 7
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l3s1_gnd_pas:
+  regions: [l3s1]
+  position: GROUND
+  amount: 1-3
+  spread: 10
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 3
+    - blockBelow:
+        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "obsidian", "coal_block", "black_concrete" ]
+l3s1_gnd_hos:
+  regions: [l3s1]
+  position: GROUND
+  spread: 20
+  conditions:
+    - maxNearby:
+        amount: 2
+
+# AIR
+l3s1_air_hammerbeakLarge: { inherit: l3s1_air_hos, type: mm:hammerbeakLarge, priority: 1 }
+l3s1_air_dosetori: { inherit: l3s1_air_hos, type: mm:dosetori, priority: 1 }
+l3s1_air_madokajack: { inherit: l3s1_air_hos, type: mm:madokajack, priority: 1 }
+l3s1_air_splitjaw:
+  inherit: l3s1_air_hos
+  type: mm:splitjaw
+  priority: 1
+  amount: 1
+l3s1_air_buroguro: { inherit: l3s1_air_pas, type: mm:buroguro, priority: 1 }
+
+# WTR
+l3s1_wtr_demonfish: { inherit: l3s1_wtr_pas, type: mm:demonfish, priority: 2 }
+l3s1_wtr_ikenosuke: { inherit: l3s1_wtr_pas, type: mm:ikenosuke, priority: 2 }
+l3s1_wtr_tenkoume: { inherit: l3s1_wtr_pas, type: mm:tenkoume, priority: 2 }
+
+# GND
+l3s1_gnd_croaker_green:
+  inherit: l3s1_gnd_hos
+  type: mm:croaker_green
+  priority: 2
+  amount: 1
+l3s1_gnd_neritantan: { inherit: l3s1_gnd_pas, type: mm:neritantan, priority: 3 }
+l3s1_gnd_rinsipede: { inherit: l3s1_gnd_pas, type: mm:rinsipede, priority: 1 }
+l3s1_gnd_sakuranbo: { inherit: l3s1_gnd_pas, type: mm:sakuranbo, priority: 1 }
+l3s1_gnd_daikonchu: { inherit: l3s1_gnd_pas, type: mm:daikonchu, priority: 2 }
+l3s1_gnd_kakatsumuri: { inherit: l3s1_gnd_pas, type: mm:kakatsumuri, priority: 2 }
