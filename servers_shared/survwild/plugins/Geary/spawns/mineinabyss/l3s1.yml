@@ -35,20 +35,20 @@ l3s1_gnd_hos:
         amount: 2
 
 # AIR
-l3s1_air_hammerbeakLarge: { inherit: l3s1_air_hos, type: mm:hammerbeakLarge, priority: 1 }
-l3s1_air_dosetori: { inherit: l3s1_air_hos, type: mm:dosetori, priority: 1 }
-l3s1_air_madokajack: { inherit: l3s1_air_hos, type: mm:madokajack, priority: 1 }
+l3s1_air_hammerbeakLarge: { inherit: l3s1_air, type: mm:hammerbeakLarge, priority: 1 }
+l3s1_air_dosetori: { inherit: l3s1_air, type: mm:dosetori, priority: 1 }
+l3s1_air_madokajack: { inherit: l3s1_air, type: mm:madokajack, priority: 1 }
 l3s1_air_splitjaw:
-  inherit: l3s1_air_hos
+  inherit: l3s1_air
   type: mm:splitjaw
   priority: 1
   amount: 1
-l3s1_air_buroguro: { inherit: l3s1_air_pas, type: mm:buroguro, priority: 1 }
+l3s1_air_buroguro: { inherit: l3s1_air, type: mm:buroguro, priority: 1 }
 
 # WTR
-l3s1_wtr_demonfish: { inherit: l3s1_wtr_pas, type: mm:demonfish, priority: 2 }
-l3s1_wtr_ikenosuke: { inherit: l3s1_wtr_pas, type: mm:ikenosuke, priority: 2 }
-l3s1_wtr_tenkoume: { inherit: l3s1_wtr_pas, type: mm:tenkoume, priority: 2 }
+l3s1_wtr_demonfish: { inherit: l3s1_wtr, type: mm:demonfish, priority: 2 }
+l3s1_wtr_ikenosuke: { inherit: l3s1_wtr, type: mm:ikenosuke, priority: 2 }
+l3s1_wtr_tenkoume: { inherit: l3s1_wtr, type: mm:tenkoume, priority: 2 }
 
 # GND
 l3s1_gnd_croaker_green:

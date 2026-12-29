@@ -13,16 +13,16 @@ l3s0_center_gnd_hos:
   regions: [l3s0_center, l3s1_center]
 
 # AIR
-l3s0_center_air_hammerbeakLarge: { inherit: l3s0_center_air_hos, type: mm:hammerbeakLarge, priority: 2 }
-l3s0_center_air_corpse_weeper: { inherit: l3s0_center_air_hos, type: mm:corpse_weeper, priority: 1 }
-l3s0_center_air_dosetori: { inherit: l3s0_center_air_hos, type: mm:dosetori, priority: 2 }
-l3s0_center_air_madokajack: { inherit: l3s0_center_air_hos, type: mm:madokajack, priority: 1 }
+l3s0_center_air_hammerbeakLarge: { inherit: l3s0_center_air, type: mm:hammerbeakLarge, priority: 2 }
+l3s0_center_air_corpse_weeper: { inherit: l3s0_center_air, type: mm:corpse_weeper, priority: 1 }
+l3s0_center_air_dosetori: { inherit: l3s0_center_air, type: mm:dosetori, priority: 2 }
+l3s0_center_air_madokajack: { inherit: l3s0_center_air, type: mm:madokajack, priority: 1 }
 l3s0_center_air_splitjaw:
-  inherit: l3s0_center_air_hos
+  inherit: l3s0_center_air
   type: mm:splitjaw
   priority: 1
   amount: 1
-l3s0_center_air_kazuraelder: { inherit: l3s0_center_air_pas, type: mm:kazuraelder, priority: 1 }
+l3s0_center_air_kazuraelder: { inherit: l3s0_center_air, type: mm:kazuraelder, priority: 1 }
 
 # WTR
 

@@ -31,13 +31,13 @@ l2s2_center_gnd_hos:
         allow: ["#sculk_replaceable", “#concrete”]
 
 # AIR
-l2s2_center_air_hammerbeak: { inherit: l2s2_center_air_hos, type: mm:hammerbeak, priority: 1 }
-l2s2_center_air_hammerbeakLarge: { inherit: l2s2_center_air_hos, type: mm:hammerbeakLarge, priority: 2 }
-l2s2_center_air_corpse_weeper: { inherit: l2s2_center_air_hos, type: mm:corpse_weeper, priority: 1 }
-l2s2_center_air_cyatoria: { inherit: l2s2_center_air_hos, type: mm:cyatoria, priority: 2 }
-l2s2_center_air_dosetori: { inherit: l2s2_center_air_hos, type: mm:dosetori, priority: 2 }
+l2s2_center_air_hammerbeak: { inherit: l2s2_center_air, type: mm:hammerbeak, priority: 1 }
+l2s2_center_air_hammerbeakLarge: { inherit: l2s2_center_air, type: mm:hammerbeakLarge, priority: 2 }
+l2s2_center_air_corpse_weeper: { inherit: l2s2_center_air, type: mm:corpse_weeper, priority: 1 }
+l2s2_center_air_cyatoria: { inherit: l2s2_center_air, type: mm:cyatoria, priority: 2 }
+l2s2_center_air_dosetori: { inherit: l2s2_center_air, type: mm:dosetori, priority: 2 }
 l2s2_center_air_splitjaw:
-  inherit: l2s2_center_air_hos
+  inherit: l2s2_center_air
   type: mm:splitjaw
   priority: 1
   amount: 1

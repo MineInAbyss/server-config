@@ -13,14 +13,14 @@ l3s123_center_gnd_hos:
   regions: [l3s2_center, l3s3_center]
 
 # AIR
-l3s123_center_air_dosetori: { inherit: l3s123_center_air_hos, type: mm:dosetori, priority: 2 }
-l3s123_center_air_madokajack: { inherit: l3s123_center_air_hos, type: mm:madokajack, priority: 2 }
+l3s123_center_air_dosetori: { inherit: l3s123_center_air, type: mm:dosetori, priority: 2 }
+l3s123_center_air_madokajack: { inherit: l3s123_center_air, type: mm:madokajack, priority: 2 }
 l3s123_center_air_splitjaw:
-  inherit: l3s123_center_air_hos
+  inherit: l3s123_center_air
   type: mm:splitjaw
   priority: 2
   amount: 1
-l3s123_center_air_kazuraelder: { inherit: l3s123_center_air_pas, type: mm:kazuraelder, priority: 1 }
+l3s123_center_air_kazuraelder: { inherit: l3s123_center_air, type: mm:kazuraelder, priority: 1 }
 
 # WTR
 

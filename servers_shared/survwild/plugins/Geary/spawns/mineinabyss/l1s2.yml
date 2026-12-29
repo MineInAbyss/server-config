@@ -37,18 +37,18 @@ l1s2_gnd_hos:
         allow: ["#sculk_replaceable_world_gen", "cobblestone", "moss_carpet" ]
 
 # AIR
-l1s2_air_hammerbeak: { inherit: l1s2_air_hos, type: mm:hammerbeak, priority: 2 }
-l1s2_air_hammerbeakLarge: { inherit: l1s2_air_hos, type: mm:hammerbeakLarge, priority: 0.02 }
-l1s2_air_cyatoria: { inherit: l1s2_air_hos, type: mm:cyatoria, priority: 2 }
+l1s2_air_hammerbeak: { inherit: l1s2_air, type: mm:hammerbeak, priority: 2 }
+l1s2_air_hammerbeakLarge: { inherit: l1s2_air, type: mm:hammerbeakLarge, priority: 0.02 }
+l1s2_air_cyatoria: { inherit: l1s2_air, type: mm:cyatoria, priority: 2 }
 l1s2_air_splitjaw:
-  inherit: l1s2_air_hos
+  inherit: l1s2_air
   type: mm:splitjaw
   priority: 0.01
   amount: 1
 
 # WTR
-l1s2_wtr_demonfish: { inherit: l1s2_wtr_pas, type: mm:demonfish, priority: 1 }
-l1s2_wtr_spiralsquid: { inherit: l1s2_wtr_pas, type: mm:spiralsquid, priority: 1 }
+l1s2_wtr_demonfish: { inherit: l1s2_wtr, type: mm:demonfish, priority: 1 }
+l1s2_wtr_spiralsquid: { inherit: l1s2_wtr, type: mm:spiralsquid, priority: 1 }
 
 # GND
 l1s2_gnd_vinebinder: { inherit: l1s2_gnd_hos, type: mm:vinebinder, priority: 1 }

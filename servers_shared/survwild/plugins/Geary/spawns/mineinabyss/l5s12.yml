@@ -37,10 +37,10 @@ l5s12_gnd_hos:
         allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "deepslate", "cobbled_deepslate" ]
 
 # AIR
-l5s12_air_onitsuchi: { inherit: l5s12_air_hos, type: mm:onitsuchi, priority: 2 }
-l5s12_air_hashofu: { inherit: l5s12_air_pas, type: mm:hashofu, priority: 2 }
+l5s12_air_onitsuchi: { inherit: l5s12_air, type: mm:onitsuchi, priority: 2 }
+l5s12_air_hashofu: { inherit: l5s12_air, type: mm:hashofu, priority: 2 }
 l5s12_air_pupacarrier_glow:
-  inherit: l5s12_air_pas
+  inherit: l5s12_air
   type: mm:pupacarrier_glow
   priority: 1
   conditions:
@@ -48,19 +48,19 @@ l5s12_air_pupacarrier_glow:
     - $remove blockBelow
     - blockBelow:
         allow: [glowstone]
-l5s12_air_stinger: { inherit: l5s12_air_pas, type: mm:stinger, priority: 2 }
+l5s12_air_stinger: { inherit: l5s12_air, type: mm:stinger, priority: 2 }
 
 # WTR
-l5s12_wtr_tenkoume: { inherit: l5s12_wtr_pas, type: mm:tenkoume, priority: 2 }
-l5s12_wtr_abyssstrider: { inherit: l5s12_wtr_hos, type: mm:abyssstrider, priority: 2 }
-l5s12_wtr_makihige: { inherit: l5s12_wtr_pas, type: mm:makihige, priority: 2 }
-l5s12_wtr_hisomukuro: { inherit: l5s12_wtr_hos, type: mm:hisomukuro, priority: 2 }
+l5s12_wtr_tenkoume: { inherit: l5s12_wtr, type: mm:tenkoume, priority: 2 }
+l5s12_wtr_abyssstrider: { inherit: l5s12_wtr, type: mm:abyssstrider, priority: 2 }
+l5s12_wtr_makihige: { inherit: l5s12_wtr, type: mm:makihige, priority: 2 }
+l5s12_wtr_hisomukuro: { inherit: l5s12_wtr, type: mm:hisomukuro, priority: 2 }
 l5s12_wtr_edusan:
-  inherit: l5s12_wtr_pas
+  inherit: l5s12_wtr
   type: mm:edusan
   priority: 1
   amount: 1
-l5s12_wtr_fukaiasai: { inherit: l5s12_wtr_pas, type: mm:fukaiasai, priority: 2 }
+l5s12_wtr_fukaiasai: { inherit: l5s12_wtr, type: mm:fukaiasai, priority: 2 }
 
 # GND
 l5s12_gnd_horncrier: { inherit: l5s12_gnd_hos, type: mm:horncrier, priority: 2 }

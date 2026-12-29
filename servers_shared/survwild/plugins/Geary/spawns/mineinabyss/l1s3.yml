@@ -32,19 +32,19 @@ l1s3_gnd_hos:
         amount: 3
 
 # AIR
-l1s3_air_hammerbeak: { inherit: l1s3_air_hos, type: mm:hammerbeak, priority: 2 }
-l1s3_air_hammerbeakLarge: { inherit: l1s3_air_hos, type: mm:hammerbeakLarge, priority: 0.02 }
-l1s3_air_cyatoria: { inherit: l1s3_air_hos, type: mm:cyatoria, priority: 2 }
+l1s3_air_hammerbeak: { inherit: l1s3_air, type: mm:hammerbeak, priority: 2 }
+l1s3_air_hammerbeakLarge: { inherit: l1s3_air, type: mm:hammerbeakLarge, priority: 0.02 }
+l1s3_air_cyatoria: { inherit: l1s3_air, type: mm:cyatoria, priority: 2 }
 l1s3_air_splitjaw:
-  inherit: l1s3_air_hos
+  inherit: l1s3_air
   type: mm:splitjaw
   priority: 0.01
   amount: 1
-l1s3_air_bugswarm: { inherit: l1s3_air_pas, type: mm:bugswarm, priority: 2 }
+l1s3_air_bugswarm: { inherit: l1s3_air, type: mm:bugswarm, priority: 2 }
 
 # WTR
-l1s3_wtr_demonfish: { inherit: l1s3_wtr_pas, type: mm:demonfish, priority: 1 }
-l1s3_wtr_spiralsquid: { inherit: l1s3_wtr_pas, type: mm:spiralsquid, priority: 1 }
+l1s3_wtr_demonfish: { inherit: l1s3_wtr, type: mm:demonfish, priority: 1 }
+l1s3_wtr_spiralsquid: { inherit: l1s3_wtr, type: mm:spiralsquid, priority: 1 }
 
 # GND
 l1s3_gnd_vinebinder: { inherit: l1s3_gnd_hos, type: mm:vinebinder, priority: 2 }

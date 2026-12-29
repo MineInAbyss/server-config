@@ -27,18 +27,18 @@ l2s2_ceiling_gnd_hos:
         amount: 5
 
 # AIR
-l2s2_ceiling_air_hammerbeak: { inherit: l2s2_ceiling_air_hos, type: mm:hammerbeak, priority: 2 }
-l2s2_ceiling_air_hammerbeakLarge: { inherit: l2s2_ceiling_air_hos, type: mm:hammerbeakLarge, priority: 1 }
-l2s2_ceiling_air_corpse_weeper: { inherit: l2s2_ceiling_air_hos, type: mm:corpse_weeper, priority: 1 }
-l2s2_ceiling_air_cyatoria: { inherit: l2s2_ceiling_air_hos, type: mm:cyatoria, priority: 2 }
+l2s2_ceiling_air_hammerbeak: { inherit: l2s2_ceiling_air, type: mm:hammerbeak, priority: 2 }
+l2s2_ceiling_air_hammerbeakLarge: { inherit: l2s2_ceiling_air, type: mm:hammerbeakLarge, priority: 1 }
+l2s2_ceiling_air_corpse_weeper: { inherit: l2s2_ceiling_air, type: mm:corpse_weeper, priority: 1 }
+l2s2_ceiling_air_cyatoria: { inherit: l2s2_ceiling_air, type: mm:cyatoria, priority: 2 }
 l2s2_ceiling_air_splitjaw:
-  inherit: l2s2_ceiling_air_hos
+  inherit: l2s2_ceiling_air
   type: mm:splitjaw
   priority: 0.05
   amount: 1
-l2s2_ceiling_air_pupacarrier_base: { inherit: l2s2_ceiling_air_pas, type: mm:pupacarrier_base, priority: 2 }
+l2s2_ceiling_air_pupacarrier_base: { inherit: l2s2_ceiling_air, type: mm:pupacarrier_base, priority: 2 }
 l2s2_ceiling_air_pupacarrier_glow:
-  inherit: l2s2_ceiling_air_pas
+  inherit: l2s2_ceiling_air
   type: mm:pupacarrier_glow
   priority: 2
   conditions:
@@ -46,7 +46,7 @@ l2s2_ceiling_air_pupacarrier_glow:
     - $remove blockBelow
     - blockBelow:
         allow: [glowstone]
-l2s2_ceiling_air_stinger: { inherit: l2s2_ceiling_air_pas, type: mm:stinger, priority: 2 }
+l2s2_ceiling_air_stinger: { inherit: l2s2_ceiling_air, type: mm:stinger, priority: 2 }
 
 # WTR
 

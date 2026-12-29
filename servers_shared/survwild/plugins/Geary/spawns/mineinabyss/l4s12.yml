@@ -37,12 +37,12 @@ l4s12_gnd_hos:
         amount: 3
 
 # AIR
-l4s12_air_hammerbeakLarge: { inherit: l4s12_air_hos, type: mm:hammerbeakLarge, priority: 2 }
-l4s12_air_onitsuchi: { inherit: l4s12_air_hos, type: mm:onitsuchi, priority: 1 }
-l4s12_air_hashofu: { inherit: l4s12_air_pas, type: mm:hashofu, priority: 1 }
-l4s12_air_kazuraelder: { inherit: l4s12_air_pas, type: mm:kazuraelder, priority: 1 }
+l4s12_air_hammerbeakLarge: { inherit: l4s12_air, type: mm:hammerbeakLarge, priority: 2 }
+l4s12_air_onitsuchi: { inherit: l4s12_air, type: mm:onitsuchi, priority: 1 }
+l4s12_air_hashofu: { inherit: l4s12_air, type: mm:hashofu, priority: 1 }
+l4s12_air_kazuraelder: { inherit: l4s12_air, type: mm:kazuraelder, priority: 1 }
 l4s12_air_rohana:
-  inherit: l4s12_air_pas
+  inherit: l4s12_air
   type: mm:rohana
   priority: 1
   conditions:
@@ -51,7 +51,7 @@ l4s12_air_rohana:
     - blockBelow:
         allow: [water]
 l4s12_air_pupacarrier_glow:
-  inherit: l4s12_air_pas
+  inherit: l4s12_air
   type: mm:pupacarrier_glow
   priority: 1
   conditions:
@@ -59,16 +59,16 @@ l4s12_air_pupacarrier_glow:
     - $remove blockBelow
     - blockBelow:
         allow: [glowstone]
-l4s12_air_pupacarrier_poison: { inherit: l4s12_air_pas, type: mm:pupacarrier_poison, priority: 1 }
-l4s12_air_stinger: { inherit: l4s12_air_pas, type: mm:stinger, priority: 2 }
+l4s12_air_pupacarrier_poison: { inherit: l4s12_air, type: mm:pupacarrier_poison, priority: 1 }
+l4s12_air_stinger: { inherit: l4s12_air, type: mm:stinger, priority: 2 }
 
 # WTR
-l4s12_wtr_demonfish: { inherit: l4s12_wtr_pas, type: mm:demonfish, priority: 1 }
-l4s12_wtr_ikenosuke: { inherit: l4s12_wtr_pas, type: mm:ikenosuke, priority: 2 }
-l4s12_wtr_spiralsquid: { inherit: l4s12_wtr_pas, type: mm:spiralsquid, priority: 2 }
-l4s12_wtr_hagamizukin: { inherit: l4s12_wtr_hos, type: mm:hagamizukin, priority: 1 }
-l4s12_wtr_kazura: { inherit: l4s12_wtr_pas, type: mm:kazura, priority: 3 }
-l4s12_wtr_makihige: { inherit: l4s12_wtr_pas, type: mm:makihige, priority: 1 }
+l4s12_wtr_demonfish: { inherit: l4s12_wtr, type: mm:demonfish, priority: 1 }
+l4s12_wtr_ikenosuke: { inherit: l4s12_wtr, type: mm:ikenosuke, priority: 2 }
+l4s12_wtr_spiralsquid: { inherit: l4s12_wtr, type: mm:spiralsquid, priority: 2 }
+l4s12_wtr_hagamizukin: { inherit: l4s12_wtr, type: mm:hagamizukin, priority: 1 }
+l4s12_wtr_kazura: { inherit: l4s12_wtr, type: mm:kazura, priority: 3 }
+l4s12_wtr_makihige: { inherit: l4s12_wtr, type: mm:makihige, priority: 1 }
 
 # GND
 l4s12_gnd_spittleshrub: { inherit: l4s12_gnd_hos, type: mm:spittleshrub, priority: 2 }
