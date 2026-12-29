@@ -29,6 +29,7 @@ performance:
   # Reuses the registry packets built for the previous player who joined
   cacheRegistrySync: true
   fastChunkPacketWrite: true
+  shareEncodedChunkSections: true
   lazyPacketSends: true
   indexInventoryChangeTriggers: true
   disableRaids: true
@@ -85,3 +86,4 @@ performance:
     minEntities: 64
     mainThreadWorks: true
     staggerVisibility: true
+    batchSends: true
