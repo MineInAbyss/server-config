@@ -27,7 +27,7 @@ l4s12_gnd_pas:
     - maxNearby:
         amount: 5
     - blockBelow:
-        allow: ["#dirt", "moss_carpet", "green_terracotta", "green_concrete", "green_concrete_powder", "lime_terracotta", "lime_concrete", "lime_concrete_powder" ]
+        allow: ["#sculk_replaceable"]
 l4s12_gnd_hos:
   regions: [l4s1, l4s2]
   position: GROUND
@@ -35,9 +35,15 @@ l4s12_gnd_hos:
   conditions:
     - maxNearby:
         amount: 3
+    - blockBelow:
+        allow: ["#sculk_replaceable", moss_carpet]
 
 # AIR
-l4s12_air_hammerbeakLarge: { inherit: l4s12_air, type: mm:hammerbeakLarge, priority: 2 }
+l4s12_air_hammerbeakLarge:
+  inherit: l4s12_air
+  type: mm:hammerbeakLarge
+  priority: 1.5
+  amount: 1
 l4s12_air_onitsuchi: { inherit: l4s12_air, type: mm:onitsuchi, priority: 1 }
 l4s12_air_hashofu: { inherit: l4s12_air, type: mm:hashofu, priority: 1 }
 l4s12_air_kazuraelder: { inherit: l4s12_air, type: mm:kazuraelder, priority: 1 }
@@ -50,17 +56,6 @@ l4s12_air_rohana:
     - $remove blockBelow
     - blockBelow:
         allow: [water]
-l4s12_air_pupacarrier_glow:
-  inherit: l4s12_air
-  type: mm:pupacarrier_glow
-  priority: 1
-  conditions:
-    - $inherit
-    - $remove blockBelow
-    - blockBelow:
-        allow: [glowstone]
-l4s12_air_pupacarrier_poison: { inherit: l4s12_air, type: mm:pupacarrier_poison, priority: 1 }
-l4s12_air_stinger: { inherit: l4s12_air, type: mm:stinger, priority: 2 }
 
 # WTR
 l4s12_wtr_demonfish: { inherit: l4s12_wtr, type: mm:demonfish, priority: 1 }
@@ -71,9 +66,29 @@ l4s12_wtr_kazura: { inherit: l4s12_wtr, type: mm:kazura, priority: 3 }
 l4s12_wtr_makihige: { inherit: l4s12_wtr, type: mm:makihige, priority: 1 }
 
 # GND
-l4s12_gnd_spittleshrub: { inherit: l4s12_gnd_hos, type: mm:spittleshrub, priority: 2 }
+l4s12_gnd_spittleshrub:
+  inherit: l4s12_gnd_hos
+  type: mm:spittleshrub
+  priority: 2
+  amount: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [“#substrate_overworld”]
 l4s12_gnd_horncrier: { inherit: l4s12_gnd_hos, type: mm:horncrier, priority: 1 }
 l4s12_gnd_swarmshocker: { inherit: l4s12_gnd_hos, type: mm:swarmshocker, priority: 1 }
+l4s12_gnd_pupacarrier_glow:
+  inherit: l4s12_gnd_hos
+  type: mm:pupacarrier_glow
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l4s12_gnd_pupacarrier_poison: { inherit: l4s12_gnd_hos, type: mm:pupacarrier_poison, priority: 1 }
+l4s12_gnd_stinger: { inherit: l4s12_gnd_hos, type: mm:stinger, priority: 2 }
 l4s12_gnd_shroombear: { inherit: l4s12_gnd_pas, type: mm:shroombear, priority: 2 }
 l4s12_gnd_orbpiercer:
   inherit: l4s12_gnd_hos

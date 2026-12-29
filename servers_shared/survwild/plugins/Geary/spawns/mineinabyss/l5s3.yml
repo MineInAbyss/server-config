@@ -25,7 +25,7 @@ l5s3_gnd_pas:
     - maxNearby:
         amount: 5
     - blockBelow:
-        allow: ["#dirt", "moss_carpet", "green_terracotta", "lime_terracotta", "lime_concrete", "lime_concrete_powder" ]
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
 l5s3_gnd_hos:
   regions: [l5s3]
   position: GROUND
@@ -34,20 +34,11 @@ l5s3_gnd_hos:
     - maxNearby:
         amount: 4
     - blockBelow:
-        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "deepslate", "cobbled_deepslate" ]
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
 
 # AIR
 l5s3_air_onitsuchi: { inherit: l5s3_air, type: mm:onitsuchi, priority: 2 }
 l5s3_air_hashofu: { inherit: l5s3_air, type: mm:hashofu, priority: 2 }
-l5s3_air_pupacarrier_glow:
-  inherit: l5s3_air
-  type: mm:pupacarrier_glow
-  priority: 1
-  conditions:
-    - $inherit
-    - $remove blockBelow
-    - blockBelow:
-        allow: [glowstone]
 
 # WTR
 l5s3_wtr_tenkoume: { inherit: l5s3_wtr, type: mm:tenkoume, priority: 2 }
@@ -66,6 +57,15 @@ l5s3_gnd_horncrier: { inherit: l5s3_gnd_hos, type: mm:horncrier, priority: 2 }
 l5s3_gnd_swarmshocker: { inherit: l5s3_gnd_hos, type: mm:swarmshocker, priority: 2 }
 l5s3_gnd_swarmhoarder: { inherit: l5s3_gnd_hos, type: mm:swarmhoarder, priority: 2 }
 l5s3_gnd_chikyuoebi: { inherit: l5s3_gnd_hos, type: mm:chikyuoebi, priority: 2 }
+l5s3_gnd_pupacarrier_glow:
+  inherit: l5s3_gnd_hos
+  type: mm:pupacarrier_glow
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
 l5s3_gnd_titanjaw: { inherit: l5s3_gnd_pas, type: mm:titanjaw, priority: 2 }
 l5s3_gnd_abyssal_snail: { inherit: l5s3_gnd_pas, type: mm:abyssal_snail, priority: 2 }
 l5s3_gnd_spikewalker: { inherit: l5s3_gnd_pas, type: mm:spikewalker, priority: 2 }

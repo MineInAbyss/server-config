@@ -34,13 +34,17 @@ l2s2_jungle_gnd_hos:
   spread: 5
   conditions:
     - maxNearby:
-        amount: 5
+        amount: 3
     - blockBelow:
-        allow: ["#sculk_replaceable" ]
+        allow: ["#sculk_replaceable", moss_carpet]
 
 # AIR
 l2s2_jungle_air_hammerbeak: { inherit: l2s2_jungle_air, type: mm:hammerbeak, priority: 1 }
-l2s2_jungle_air_hammerbeakLarge: { inherit: l2s2_jungle_air, type: mm:hammerbeakLarge, priority: 2 }
+l2s2_jungle_air_hammerbeakLarge:
+  inherit: l2s2_jungle_air
+  type: mm:hammerbeakLarge
+  priority: 2
+  amount: 1
 l2s2_jungle_air_corpse_weeper: { inherit: l2s2_jungle_air, type: mm:corpse_weeper, priority: 1 }
 l2s2_jungle_air_cyatoria: { inherit: l2s2_jungle_air, type: mm:cyatoria, priority: 2 }
 l2s2_jungle_air_splitjaw:
@@ -57,18 +61,6 @@ l2s2_jungle_air_rohana:
     - $remove blockBelow
     - blockBelow:
         allow: [water]
-l2s2_jungle_air_bugswarm: { inherit: l2s2_jungle_air, type: mm:bugswarm, priority: 2 }
-l2s2_jungle_air_pupacarrier_base: { inherit: l2s2_jungle_air, type: mm:pupacarrier_base, priority: 2 }
-l2s2_jungle_air_pupacarrier_glow:
-  inherit: l2s2_jungle_air
-  type: mm:pupacarrier_glow
-  priority: 2
-  conditions:
-    - $inherit
-    - $remove blockBelow
-    - blockBelow:
-        allow: [glowstone]
-l2s2_jungle_air_stinger: { inherit: l2s2_jungle_air, type: mm:stinger, priority: 2 }
 
 # WTR
 l2s2_jungle_wtr_demonfish: { inherit: l2s2_jungle_wtr, type: mm:demonfish, priority: 2 }
@@ -76,10 +68,31 @@ l2s2_jungle_wtr_ikenosuke: { inherit: l2s2_jungle_wtr, type: mm:ikenosuke, prior
 l2s2_jungle_wtr_amanojaku: { inherit: l2s2_jungle_wtr, type: mm:amanojaku, priority: 2 }
 
 # GND
-l2s2_jungle_gnd_vinebinder: { inherit: l2s2_jungle_gnd_hos, type: mm:vinebinder, priority: 3 }
-l2s2_jungle_gnd_vineblaster: { inherit: l2s2_jungle_gnd_hos, type: mm:vineblaster, priority: 3 }
-l2s2_jungle_gnd_vinepoofer: { inherit: l2s2_jungle_gnd_hos, type: mm:vinepoofer, priority: 3 }
-l2s2_jungle_gnd_spittleshrub: { inherit: l2s2_jungle_gnd_hos, type: mm:spittleshrub, priority: 3 }
+l2s2_jungle_gnd_vinebinder:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:vinebinder
+  priority: 3
+  amount: 1
+l2s2_jungle_gnd_vineblaster:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:vineblaster
+  priority: 3
+  amount: 1
+l2s2_jungle_gnd_vinepoofer:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:vinepoofer
+  priority: 3
+  amount: 1
+l2s2_jungle_gnd_spittleshrub:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:spittleshrub
+  priority: 3
+  amount: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [“#substrate_overworld”]
 l2s2_jungle_gnd_silkfang:
   inherit: l2s2_jungle_gnd_hos
   type: mm:silkfang
@@ -96,6 +109,18 @@ l2s2_jungle_gnd_ottobas:
   type: mm:ottobas
   priority: 2
   amount: 1
+l2s2_jungle_gnd_bugswarm: { inherit: l2s2_jungle_gnd_hos, type: mm:bugswarm, priority: 2 }
+l2s2_jungle_gnd_pupacarrier_base: { inherit: l2s2_jungle_gnd_hos, type: mm:pupacarrier_base, priority: 2 }
+l2s2_jungle_gnd_pupacarrier_glow:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:pupacarrier_glow
+  priority: 2
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l2s2_jungle_gnd_stinger: { inherit: l2s2_jungle_gnd_hos, type: mm:stinger, priority: 2 }
 l2s2_jungle_gnd_fuwagi: { inherit: l2s2_jungle_gnd_pas, type: mm:fuwagi, priority: 2 }
 l2s2_jungle_gnd_chimokami: { inherit: l2s2_jungle_gnd_pas, type: mm:chimokami, priority: 1 }
 l2s2_jungle_gnd_tesuchi: { inherit: l2s2_jungle_gnd_pas, type: mm:tesuchi, priority: 2 }

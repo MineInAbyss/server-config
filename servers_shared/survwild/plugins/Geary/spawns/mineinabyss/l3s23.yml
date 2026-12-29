@@ -2,6 +2,8 @@
 l3s23_air:
   regions: [l3s2, l3s3]
   position: AIR
+  spread: 15
+  ySpread: 15
   conditions:
     - gap: 6..600
     - gapBelow: 8..600
@@ -25,7 +27,7 @@ l3s23_gnd_pas:
     - maxNearby:
         amount: 3
     - blockBelow:
-        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "obsidian", "coal_block", "black_concrete" ]
+        allow: ["#sculk_replaceable", “#concrete”]
 l3s23_gnd_hos:
   regions: [l3s2, l3s3]
   position: GROUND
@@ -33,9 +35,15 @@ l3s23_gnd_hos:
   conditions:
     - maxNearby:
         amount: 2
+    - blockBelow:
+        allow: ["#sculk_replaceable", “#concrete”]
 
 # AIR
-l3s23_air_hammerbeakLarge: { inherit: l3s23_air, type: mm:hammerbeakLarge, priority: 1 }
+l3s23_air_hammerbeakLarge:
+  inherit: l3s23_air
+  type: mm:hammerbeakLarge
+  priority: 0.3
+  amount: 1
 l3s23_air_madokajack: { inherit: l3s23_air, type: mm:madokajack, priority: 1 }
 l3s23_air_squidfly: { inherit: l3s23_air, type: mm:squidfly, priority: 2 }
 l3s23_air_splitjaw:

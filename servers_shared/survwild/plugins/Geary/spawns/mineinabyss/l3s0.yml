@@ -2,6 +2,8 @@
 l3s0_air:
   regions: [l3s0]
   position: AIR
+  spread: 15
+  ySpread: 15
   conditions:
     - gap: 6..600
     - gapBelow: 8..600
@@ -25,7 +27,7 @@ l3s0_gnd_pas:
     - maxNearby:
         amount: 3
     - blockBelow:
-        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "obsidian", "coal_block", "black_concrete" ]
+        allow: ["#sculk_replaceable", “#concrete”]
 l3s0_gnd_hos:
   regions: [l3s0]
   position: GROUND
@@ -33,10 +35,16 @@ l3s0_gnd_hos:
   conditions:
     - maxNearby:
         amount: 2
+    - blockBelow:
+        allow: ["#sculk_replaceable", “#concrete”]
 
 # AIR
-l3s0_air_hammerbeak: { inherit: l3s0_air, type: mm:hammerbeak, priority: 1 }
-l3s0_air_hammerbeakLarge: { inherit: l3s0_air, type: mm:hammerbeakLarge, priority: 2 }
+l3s0_air_hammerbeak: { inherit: l3s0_air, type: mm:hammerbeak, priority: 0.3 }
+l3s0_air_hammerbeakLarge:
+  inherit: l3s0_air
+  type: mm:hammerbeakLarge
+  priority: 0.6
+  amount: 1
 l3s0_air_dosetori: { inherit: l3s0_air, type: mm:dosetori, priority: 1 }
 l3s0_air_squidfly: { inherit: l3s0_air, type: mm:squidfly, priority: 2 }
 l3s0_air_splitjaw:
@@ -51,7 +59,11 @@ l3s0_wtr_ikenosuke: { inherit: l3s0_wtr, type: mm:ikenosuke, priority: 1 }
 l3s0_wtr_tenkoume: { inherit: l3s0_wtr, type: mm:tenkoume, priority: 1 }
 
 # GND
-l3s0_gnd_yomotsubi: { inherit: l3s0_gnd_hos, type: mm:yomotsubi, priority: 2 }
+l3s0_gnd_yomotsubi:
+  inherit: l3s0_gnd_hos
+  type: mm:yomotsubi
+  priority: 2
+  amount: 1
 l3s0_gnd_neritantan: { inherit: l3s0_gnd_pas, type: mm:neritantan, priority: 2 }
 l3s0_gnd_rinsipede: { inherit: l3s0_gnd_pas, type: mm:rinsipede, priority: 2 }
 l3s0_gnd_sakuranbo: { inherit: l3s0_gnd_pas, type: mm:sakuranbo, priority: 2 }

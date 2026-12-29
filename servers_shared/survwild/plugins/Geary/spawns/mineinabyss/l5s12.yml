@@ -25,7 +25,7 @@ l5s12_gnd_pas:
     - maxNearby:
         amount: 5
     - blockBelow:
-        allow: ["#dirt", "moss_carpet", "green_terracotta", "lime_terracotta", "lime_concrete", "lime_concrete_powder" ]
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
 l5s12_gnd_hos:
   regions: [ls1, l5s2]
   position: GROUND
@@ -34,21 +34,11 @@ l5s12_gnd_hos:
     - maxNearby:
         amount: 4
     - blockBelow:
-        allow: ["#base_stone_overworld", "cobblestone", "#dirt", "moss_carpet", "cyan_terracotta", "white_concrete", "calcite", "deepslate", "cobbled_deepslate" ]
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
 
 # AIR
 l5s12_air_onitsuchi: { inherit: l5s12_air, type: mm:onitsuchi, priority: 2 }
 l5s12_air_hashofu: { inherit: l5s12_air, type: mm:hashofu, priority: 2 }
-l5s12_air_pupacarrier_glow:
-  inherit: l5s12_air
-  type: mm:pupacarrier_glow
-  priority: 1
-  conditions:
-    - $inherit
-    - $remove blockBelow
-    - blockBelow:
-        allow: [glowstone]
-l5s12_air_stinger: { inherit: l5s12_air, type: mm:stinger, priority: 2 }
 
 # WTR
 l5s12_wtr_tenkoume: { inherit: l5s12_wtr, type: mm:tenkoume, priority: 2 }
@@ -68,6 +58,16 @@ l5s12_gnd_swarmshocker: { inherit: l5s12_gnd_hos, type: mm:swarmshocker, priorit
 l5s12_gnd_swarmhoarder: { inherit: l5s12_gnd_hos, type: mm:swarmhoarder, priority: 1 }
 l5s12_gnd_uibuta: { inherit: l5s12_gnd_hos, type: mm:uibuta, priority: 2 }
 l5s12_gnd_chikyuoebi: { inherit: l5s12_gnd_hos, type: mm:chikyuoebi, priority: 2 }
+l5s12_gnd_pupacarrier_glow:
+  inherit: l5s12_gnd_hos
+  type: mm:pupacarrier_glow
+  priority: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [glowstone]
+l5s12_gnd_stinger: { inherit: l5s12_gnd_hos, type: mm:stinger, priority: 2 }
 l5s12_gnd_titanjaw: { inherit: l5s12_gnd_pas, type: mm:titanjaw, priority: 1 }
 l5s12_gnd_abyssal_snail: { inherit: l5s12_gnd_pas, type: mm:abyssal_snail, priority: 2 }
 l5s12_gnd_spikewalker: { inherit: l5s12_gnd_pas, type: mm:spikewalker, priority: 2 }

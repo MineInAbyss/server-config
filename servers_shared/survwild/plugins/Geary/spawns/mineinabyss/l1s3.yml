@@ -33,24 +33,48 @@ l1s3_gnd_hos:
 
 # AIR
 l1s3_air_hammerbeak: { inherit: l1s3_air, type: mm:hammerbeak, priority: 2 }
-l1s3_air_hammerbeakLarge: { inherit: l1s3_air, type: mm:hammerbeakLarge, priority: 0.02 }
+l1s3_air_hammerbeakLarge:
+  inherit: l1s3_air
+  type: mm:hammerbeakLarge
+  priority: 0.02
+  amount: 1
 l1s3_air_cyatoria: { inherit: l1s3_air, type: mm:cyatoria, priority: 2 }
 l1s3_air_splitjaw:
   inherit: l1s3_air
   type: mm:splitjaw
   priority: 0.01
   amount: 1
-l1s3_air_bugswarm: { inherit: l1s3_air, type: mm:bugswarm, priority: 2 }
 
 # WTR
 l1s3_wtr_demonfish: { inherit: l1s3_wtr, type: mm:demonfish, priority: 1 }
 l1s3_wtr_spiralsquid: { inherit: l1s3_wtr, type: mm:spiralsquid, priority: 1 }
 
 # GND
-l1s3_gnd_vinebinder: { inherit: l1s3_gnd_hos, type: mm:vinebinder, priority: 2 }
-l1s3_gnd_vineblaster: { inherit: l1s3_gnd_hos, type: mm:vineblaster, priority: 2 }
-l1s3_gnd_vinepoofer: { inherit: l1s3_gnd_hos, type: mm:vinepoofer, priority: 2 }
-l1s3_gnd_spittleshrub: { inherit: l1s3_gnd_hos, type: mm:spittleshrub, priority: 1 }
+l1s3_gnd_vinebinder:
+  inherit: l1s3_gnd_hos
+  type: mm:vinebinder
+  priority: 2
+  amount: 1
+l1s3_gnd_vineblaster:
+  inherit: l1s3_gnd_hos
+  type: mm:vineblaster
+  priority: 2
+  amount: 1
+l1s3_gnd_vinepoofer:
+  inherit: l1s3_gnd_hos
+  type: mm:vinepoofer
+  priority: 2
+  amount: 1
+l1s3_gnd_spittleshrub:
+  inherit: l1s3_gnd_hos
+  type: mm:spittleshrub
+  priority: 1
+  amount: 1
+  conditions:
+    - $inherit
+    - $remove blockBelow
+    - blockBelow:
+        allow: [“#substrate_overworld”]
 l1s3_gnd_mantoyer: { inherit: l1s3_gnd_hos, type: mm:mantoyer, priority: 2 }
 l1s3_gnd_silkfang:
   inherit: l1s3_gnd_hos
@@ -58,5 +82,6 @@ l1s3_gnd_silkfang:
   priority: 2
   amount: 1
 l1s3_gnd_woodcrier: { inherit: l1s3_gnd_hos, type: mm:woodcrier, priority: 1 }
+l1s3_gnd_bugswarm: { inherit: l1s3_gnd_hos, type: mm:bugswarm, priority: 2 }
 l1s3_gnd_fuwagi: { inherit: l1s3_gnd_pas, type: mm:fuwagi, priority: 2 }
 l1s3_gnd_beniguma: { inherit: l1s3_gnd_pas, type: mm:beniguma, priority: 2 }

@@ -38,7 +38,11 @@ l1s01_gnd_hos:
 
 # AIR
 l1s01_air_hammerbeak: { inherit: l1s01_air, type: mm:hammerbeak, priority: 2 }
-l1s01_air_hammerbeakLarge: { inherit: l1s01_air, type: mm:hammerbeakLarge, priority: 0.02 }
+l1s01_air_hammerbeakLarge:
+  inherit: l1s01_air
+  type: mm:hammerbeakLarge
+  priority: 0.02
+  amount: 1
 l1s01_air_splitjaw:
   inherit: l1s01_air
   type: mm:splitjaw
@@ -50,8 +54,16 @@ l1s01_wtr_demonfish: { inherit: l1s01_wtr, type: mm:demonfish, priority: 1 }
 l1s01_wtr_spiralsquid: { inherit: l1s01_wtr, type: mm:spiralsquid, priority: 1 }
 
 # GND
-l1s01_gnd_vinepoofer: { inherit: l1s01_gnd_hos, type: mm:vinepoofer, priority: 1 }
+l1s01_gnd_vinepoofer:
+  inherit: l1s01_gnd_hos
+  type: mm:vinepoofer
+  priority: 1
+  amount: 1
 l1s01_gnd_mantoyer: { inherit: l1s01_gnd_hos, type: mm:mantoyer, priority: 1 }
 l1s01_gnd_fuwagi: { inherit: l1s01_gnd_pas, type: mm:fuwagi, priority: 2 }
-l1s01_gnd_okibo: { inherit: l1s01_gnd_pas, type: mm:okibo, priority: 2 }
+l1s01_gnd_okibo:
+  inherit: l1s01_gnd_pas
+  type: mm:okibo
+  priority: 2
+  amount: 1
 l1s01_gnd_beniguma: { inherit: l1s01_gnd_pas, type: mm:beniguma, priority: 2 }

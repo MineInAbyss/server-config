@@ -20,7 +20,7 @@ l2s2_ceiling_gnd_pas:
 l2s2_ceiling_gnd_hos:
   regions: [l2s2_ceiling]
   position: GROUND
-  amount: 1-6
+  amount: 1-3
   spread: 3
   conditions:
     - maxNearby:
@@ -28,7 +28,11 @@ l2s2_ceiling_gnd_hos:
 
 # AIR
 l2s2_ceiling_air_hammerbeak: { inherit: l2s2_ceiling_air, type: mm:hammerbeak, priority: 2 }
-l2s2_ceiling_air_hammerbeakLarge: { inherit: l2s2_ceiling_air, type: mm:hammerbeakLarge, priority: 1 }
+l2s2_ceiling_air_hammerbeakLarge:
+  inherit: l2s2_ceiling_air
+  type: mm:hammerbeakLarge
+  priority: 1
+  amount: 1
 l2s2_ceiling_air_corpse_weeper: { inherit: l2s2_ceiling_air, type: mm:corpse_weeper, priority: 1 }
 l2s2_ceiling_air_cyatoria: { inherit: l2s2_ceiling_air, type: mm:cyatoria, priority: 2 }
 l2s2_ceiling_air_splitjaw:
@@ -36,9 +40,29 @@ l2s2_ceiling_air_splitjaw:
   type: mm:splitjaw
   priority: 0.05
   amount: 1
-l2s2_ceiling_air_pupacarrier_base: { inherit: l2s2_ceiling_air, type: mm:pupacarrier_base, priority: 2 }
-l2s2_ceiling_air_pupacarrier_glow:
-  inherit: l2s2_ceiling_air
+
+# WTR
+
+# GND
+l2s2_ceiling_gnd_vinebinder:
+  inherit: l2s2_ceiling_gnd_hos
+  type: mm:vinebinder
+  priority: 2
+  amount: 1
+l2s2_ceiling_gnd_vineblaster:
+  inherit: l2s2_ceiling_gnd_hos
+  type: mm:vineblaster
+  priority: 2
+  amount: 1
+l2s2_ceiling_gnd_vinepoofer:
+  inherit: l2s2_ceiling_gnd_hos
+  type: mm:vinepoofer
+  priority: 2
+  amount: 1
+l2s2_ceiling_gnd_inbyo: { inherit: l2s2_ceiling_gnd_hos, type: mm:inbyo, priority: 2 }
+l2s2_ceiling_gnd_pupacarrier_base: { inherit: l2s2_ceiling_gnd_hos, type: mm:pupacarrier_base, priority: 2 }
+l2s2_ceiling_gnd_pupacarrier_glow:
+  inherit: l2s2_ceiling_gnd_hos
   type: mm:pupacarrier_glow
   priority: 2
   conditions:
@@ -46,13 +70,5 @@ l2s2_ceiling_air_pupacarrier_glow:
     - $remove blockBelow
     - blockBelow:
         allow: [glowstone]
-l2s2_ceiling_air_stinger: { inherit: l2s2_ceiling_air, type: mm:stinger, priority: 2 }
-
-# WTR
-
-# GND
-l2s2_ceiling_gnd_vinebinder: { inherit: l2s2_ceiling_gnd_hos, type: mm:vinebinder, priority: 2 }
-l2s2_ceiling_gnd_vineblaster: { inherit: l2s2_ceiling_gnd_hos, type: mm:vineblaster, priority: 2 }
-l2s2_ceiling_gnd_vinepoofer: { inherit: l2s2_ceiling_gnd_hos, type: mm:vinepoofer, priority: 2 }
-l2s2_ceiling_gnd_inbyo: { inherit: l2s2_ceiling_gnd_hos, type: mm:inbyo, priority: 2 }
+l2s2_ceiling_gnd_stinger: { inherit: l2s2_ceiling_gnd_hos, type: mm:stinger, priority: 2 }
 l2s2_ceiling_gnd_tesuchi: { inherit: l2s2_ceiling_gnd_pas, type: mm:tesuchi, priority: 1 }

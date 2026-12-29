@@ -13,7 +13,7 @@ l2s2_center_gnd_pas:
   regions: [l2s2_floor_center]
   position: GROUND
   amount: 1-3
-  spread: 5
+  spread: 10
   conditions:
     - maxNearby:
         amount: 5
@@ -22,7 +22,7 @@ l2s2_center_gnd_pas:
 l2s2_center_gnd_hos:
   regions: [l2s2_floor_center]
   position: GROUND
-  amount: 1-3
+  amount: 1-2
   spread: 5
   conditions:
     - maxNearby:
@@ -32,7 +32,11 @@ l2s2_center_gnd_hos:
 
 # AIR
 l2s2_center_air_hammerbeak: { inherit: l2s2_center_air, type: mm:hammerbeak, priority: 1 }
-l2s2_center_air_hammerbeakLarge: { inherit: l2s2_center_air, type: mm:hammerbeakLarge, priority: 2 }
+l2s2_center_air_hammerbeakLarge:
+  inherit: l2s2_center_air
+  type: mm:hammerbeakLarge
+  priority: 2
+  amount: 1
 l2s2_center_air_corpse_weeper: { inherit: l2s2_center_air, type: mm:corpse_weeper, priority: 1 }
 l2s2_center_air_cyatoria: { inherit: l2s2_center_air, type: mm:cyatoria, priority: 2 }
 l2s2_center_air_dosetori: { inherit: l2s2_center_air, type: mm:dosetori, priority: 2 }
