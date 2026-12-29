@@ -6,7 +6,7 @@ shroombear:
     ThreatTable: true
   AIGoalSelectors:
     - clear
-    - fleeConditional{distance=10;speed=1.2;safespeed=1;mconditions=[ - varInRange{var=caster.shrooms;val=<4} true ]}
+    - fleeConditional{distance=15;speed=1.2;safespeed=1;mconditions=[ - varInRange{var=caster.shrooms;val=<4} true ]}
     - panicWhenOnFire
     - randomstroll
     - lookatplayers{r=2}
@@ -29,6 +29,12 @@ shroombear:
     Adult: true
   Variables:
     shrooms: int/6
+    shroom_1: int/1
+    shroom_2: int/1
+    shroom_3: int/1
+    shroom_4: int/1
+    shroom_5: int/1
+    shroom_6: int/1
   Model:
     Id: shroombear
     ViewRadius: 48
@@ -44,20 +50,21 @@ shroombear:
   Skills:
     ####### Misc
     - defaultstate{t=walk;s=walk;sp=2.0} @self ~onSpawnOrLoad
-    - skill{s=shroombear_heal} @self ~onTimer:10 ?healthpercent{p=<95%}
-    - skill{s=shroombear_panicandagony} @self ~onInteract ?varInRange{var=caster.shrooms;val=<3} ?~holding{m=SHEARS}
-    - skill{s=shroombear_agonyandeath} @self ~onInteract ?varInRange{var=caster.shrooms;val=<1} ?~holding{m=SHEARS}
+    - aura{auraName=shroomeffect;onTick=shroombear_heal;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
+    - auraremove{aura=shroomeffect} @self ~onDropCombat
+    - skill{s=shroombear_panicandagony} @self ~onInteract ?varInRange{var=caster.shrooms;val=2} ?~holding{m=SHEARS}
+    - skill{s=shroombear_agonyanddeath} @self ~onInteract ?varInRange{var=caster.shrooms;val=0} ?~holding{m=SHEARS}
 
     ####### Water-shroom interactions
-    - skill{s=shroombear_shroom_shear;shroom_number=1} ~onInteract ?hitbox{h=b_shroom1} ?!hasaura{a=shroombearshroomshear1} ?~holding{m=SHEARS}
-    - skill{s=shroombear_shroom_shear;shroom_number=2} ~onInteract ?hitbox{h=b_shroom2} ?!hasaura{a=shroombearshroomshear2} ?~holding{m=SHEARS}
-    - skill{s=shroombear_shroom_shear;shroom_number=3} ~onInteract ?hitbox{h=b_shroom3} ?!hasaura{a=shroombearshroomshear3} ?~holding{m=SHEARS}
-    - skill{s=shroombear_shroom_shear;shroom_number=4} ~onInteract ?hitbox{h=b_shroom4} ?!hasaura{a=shroombearshroomshear4} ?~holding{m=SHEARS}
-    - skill{s=shroombear_shroom_shear;shroom_number=5} ~onInteract ?hitbox{h=b_shroom5} ?!hasaura{a=shroombearshroomshear5} ?~holding{m=SHEARS}
-    - skill{s=shroombear_shroom_shear;shroom_number=6} ~onInteract ?hitbox{h=b_shroom6} ?!hasaura{a=shroombearshroomshear6} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=1} ~onInteract ?hitbox{h=b_shroom1} ?variableInRange{var=caster.shroom_1;value=>0} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=2} ~onInteract ?hitbox{h=b_shroom2} ?variableInRange{var=caster.shroom_2;value=>0} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=3} ~onInteract ?hitbox{h=b_shroom3} ?variableInRange{var=caster.shroom_3;value=>0} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=4} ~onInteract ?hitbox{h=b_shroom4} ?variableInRange{var=caster.shroom_4;value=>0} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=5} ~onInteract ?hitbox{h=b_shroom5} ?variableInRange{var=caster.shroom_5;value=>0} ?~holding{m=SHEARS}
+    - skill{s=shroombear_shroom_shear;shroom_number=6} ~onInteract ?hitbox{h=b_shroom6} ?variableInRange{var=caster.shroom_6;value=>0} ?~holding{m=SHEARS}
 
     ####### Variable mob drops
-    - dropitem{i=geary mineinabyss:parasitic_watershrooms <caster.var.shrooms>;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shrooms;value=>0}
+    - dropitem{i=ShroombearShroomDrop;dynamic=true;repeat=<caster.var.shrooms>-1;repeatInterval=1} @self ~onDeath ?variableInRange{var=caster.shrooms;value=>0}
 
     ####### Sound
     - skill{s=shroombear_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33
