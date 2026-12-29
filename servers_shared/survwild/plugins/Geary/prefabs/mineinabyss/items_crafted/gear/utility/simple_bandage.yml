@@ -110,10 +110,10 @@ passive:
   run:
   - become: parent
   - ensure:
-      hasConsumable:
-        type: mineinabyss:simple_bandage
       mythicConditions:
       - hasaurastacks{n=consumedbandage} true
+      hasConsumable:
+        type: mineinabyss:simple_bandage
   - consumeItem:
       type: mineinabyss:simple_bandage
   - mythicSkills:
