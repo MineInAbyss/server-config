@@ -169,11 +169,11 @@ feat/survival-mobs:
   copyPaths:
     - source: servers/survival/plugins/MythicMobs
       dest:   plugins/MythicMobs
-    - source: servers/survival/plugins/Geary/spawns
+    - source: servers_shared/survwild/plugins/Geary/spawns
       dest:   plugins/Geary/spawns
-    - source: servers/survival/plugins/Geary/spawning.yml
+    - source: servers_shared/survwild/plugins/Geary/spawning.yml
       dest:   plugins/Geary/
-    - source: servers/survival/plugins/Geary/spread_config.yml
+    - source: servers_shared/survwild/plugins/Geary/spread_config.yml
       dest:   plugins/Geary/
 
 feat/survival-orespawns:
