@@ -5,6 +5,7 @@ regions:
       build: deny
       blockBreak: deny
       blockPlace: deny
+      damageAnimals: allow
       interact: deny
       chestAccess: deny
       useAnvil: deny
@@ -24,9 +25,7 @@ regions:
       moistureChange: deny
       vineGrowth: deny
       denySpawn: [] # e.g. chicken
-  template_nest:
-    inherit: template_protected
-    flags:
-      damageAnimals: allow
     settings:
       spawnOverride: true
+  template_nest:
+    inherit: template_protected
