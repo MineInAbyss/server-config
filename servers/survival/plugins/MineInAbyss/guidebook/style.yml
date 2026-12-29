@@ -123,7 +123,7 @@ map:
   w: 0.3721
   h: 0.8
   # Where each of the 7 bands starts and the last one ends, from 0 at the top of the texture to 1 at its bottom
-  edges: [0.0, 0.0735, 0.1645, 0.252, 0.546, 0.8694, 0.9328, 1.0]
+  edges: [0.0, 0.11, 0.18, 0.29, 0.5, 0.76, 0.9, 1.0]
 # Every png in textures other than page and map is an image a page can show by its file name
 # Sprite sheets are listed here, frames run left to right from the top
 animations: {}
