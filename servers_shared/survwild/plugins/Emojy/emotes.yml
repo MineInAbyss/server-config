@@ -319,26 +319,6 @@ emotes:
     template: roles
     texture: mineinabyss:ui/prefixes/role/srdev.png
   # gui: mineinabyss player profile feature
-  - id: player_profile_armor_visible
-    font: mineinabyss:mia_playerprofile
-    texture: mineinabyss:ui/mia_playerprofile/player_profile_armor_visible.png
-    height: 224
-    ascent: 15
-  - id: player_profile_patreon_armor_visible
-    font: mineinabyss:mia_playerprofile
-    texture: mineinabyss:ui/mia_playerprofile/player_profile_patreon_armor_visible.png
-    height: 224
-    ascent: 15
-  - id: player_profile_armor_hidden
-    font: mineinabyss:mia_playerprofile
-    texture: mineinabyss:ui/mia_playerprofile/player_profile_armor_hidden.png
-    height: 224
-    ascent: 15
-  - id: player_profile_patreon_armor_hidden
-    font: mineinabyss:mia_playerprofile
-    texture: mineinabyss:ui/mia_playerprofile/player_profile_patreon_armor_hidden.png
-    height: 224
-    ascent: 15
   - id: orth_background
     template: mia_playerprofile_background
     texture: mineinabyss:ui/mia_playerprofile/orth_background.png
@@ -791,3 +771,47 @@ emotes:
   - id: guidebook_button_kofi
     template: mia_guidebook_button
     texture: mineinabyss:ui/mia_guidebook/guidebook_button_kofi.png
+  - id: guidebook_button_help
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/mia_guidebook/guidebook_button_help.png
+  - id: guidebook_button_settings
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/hmccosmetics/buttons/cosmetic_offhand_button.png
+  - id: guidebook_button_stats
+    template: mia_guidebook_button
+    texture: mineinabyss:ui/hmccosmetics/buttons/cosmetic_effect_button.png
+  - id: guidebook_nameplate
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_nameplate.png
+    height: 19
+    ascent: 19
+  - id: guidebook_frame
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_frame.png
+    height: 44
+    ascent: 44
+  - id: guidebook_frame_used
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_frame_used.png
+    height: 44
+    ascent: 44
+  - id: guidebook_locked
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_locked.png
+    height: 14
+    ascent: 14
+  - id: guidebook_scrollbar_top
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_scrollbar_top.png
+    height: 198
+    ascent: 198
+  - id: guidebook_scrollbar_bottom
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_scrollbar_bottom.png
+    height: 198
+    ascent: 198
+  - id: guidebook_scrollbar_thumb
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_scrollbar_thumb.png
+    height: 15
+    ascent: 15

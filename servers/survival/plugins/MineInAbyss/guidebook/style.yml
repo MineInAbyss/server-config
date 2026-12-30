@@ -13,6 +13,7 @@ scales:
   whistleHover: 1.6
   compact: 0.3
   button: 0.45
+  name: 0.44
 colors:
   ink: "#2a2a2a"
   title: "#4a2a10"
@@ -46,22 +47,38 @@ layout:
   columnGap: 0.02
   tabSpacing: 0.03
   tabOverlap: 0.03
-  columnHeaderTop: 0.225
-  profileTop: 0.3
-  profileBottom: 0.78
-  # Height, the width follows the spread's aspect, as does whistleSize
-  slotSize: 0.08
   slotGap: 0.01
-  whistleSize: 0.1
-  # Space above the figure for hats and other headwear
-  figureHeadroom: 0.04
-  settingRowH: 0.046
-  linkColumns: 3
   mobsPerPage: 6
   placesTop: 0.1
   scrollMargin: 0.01
-  # Share of its slot an equipment item covers
-  itemFill: 0.9
+  profile:
+    # The background, painted on the paper and cut to this shape
+    picture: { x: 0.05, y: 0.055, w: 0.415, h: 0.885 }
+    # The name sits centred above the figure on the nameplate, until it gets too long for that
+    nameplate: { x: 0.069, y: 0.1, w: 0.377, h: 0.0855 }
+    nameplatePadding: 0.024
+    # Heights, the widths follow the textures
+    whistleSize: 0.058
+    rankSize: 0.038
+    figure: { x: 0.1216, y: 0.265, w: 0.18, h: 0.515 }
+    # The first of the four equipment slots, the others follow below it
+    slot: { x: 0.389, y: 0.205, w: 0.045, h: 0.09 }
+    slotGap: 0.008
+    # Share of its slot an equipment item covers
+    itemFill: 0.65
+    # The coins start here on the left and the buttons end here on the right
+    bottom: { x: 0.081, y: 0.818, w: 0.353, h: 0.09 }
+    # The help and settings buttons end at the right edge of the right page
+    cornerTop: 0.085
+    cornerSize: 0.086
+    titleTop: 0.099
+    contentTop: 0.185
+    rowHeight: 0.05
+    sectionGap: 0.02
+    gallery: { x: 0.535, y: 0.18, w: 0.38, h: 0.75 }
+    galleryColumns: 3
+    galleryGap: 0.011
+    scrollbar: { x: 0.928, y: 0.108, w: 0.02, h: 0.787 }
   # Where a card image sits, its height follows the texture
   card:
     x: 0.515

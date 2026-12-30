@@ -313,6 +313,7 @@ dev:
   copyPaths: [ servers/survival ]
   variables:
     chatty:
+      enableHover: true
       serverPrefix: ":test:"
       patreonEmote: "%mineinabyss_patreon_emote%"
       localChatRadius: 0

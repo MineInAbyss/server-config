@@ -26,6 +26,7 @@ layout(std140) uniform OverlayConfig {
     float Cutoff;
     float NearCutoff;
     vec2 Clip;
+    vec2 RightClip;
     float MarkerWidth;
     float MarkerRate;
     vec4 Rect;
@@ -38,14 +39,50 @@ layout(std140) uniform OverlayConfig {
     float FogDepthSpan;
     float BehindPage;
     float CoverWidth;
+    float Painted;
 };
 
 layout(location = 0) in vec2 texCoord;
 
 layout(location = 0) out vec4 fragColor;
 
+// In page heights
+const float WEAR_CELL = 0.0061;
+
 bool isMarker(vec3 c) {
     return c.r > 0.8 && c.g < 0.2 && c.b > 0.8;
+}
+
+float random(vec2 cell) {
+    return fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float noise(vec2 at) {
+    vec2 cell = floor(at);
+    vec2 t = smoothstep(0.0, 1.0, fract(at));
+    float top = mix(random(cell), random(cell + vec2(1.0, 0.0)), t.x);
+    float bottom = mix(random(cell + vec2(0.0, 1.0)), random(cell + vec2(1.0, 1.0)), t.x);
+    return mix(top, bottom, t.y);
+}
+
+// How much of a painting is left on the paper, its edge is worn off in square cells
+float wear(vec2 at, vec2 size) {
+    vec2 cell = floor(at / WEAR_CELL);
+    vec2 last = floor(size / WEAR_CELL);
+    vec2 inside = min(cell, last - cell);
+    float left = min(inside.x, inside.y) - noise(cell / 5.0) * 7.0;
+    return clamp((left + 1.0 + random(cell + 0.5) * 1.6) * 0.35, 0.0, 1.0);
+}
+
+vec3 paint(vec3 paper, vec2 local) {
+    vec2 size = Rect.zw * vec2(PageSize.x / PageSize.y, 1.0);
+    float wide = (ImageSize.x / ImageSize.y) / (size.x / size.y);
+    vec2 shown = vec2(min(1.0, 1.0 / wide), min(1.0, wide));
+    vec3 image = texture(ImageSampler, (local - 0.5) * shown + 0.5).rgb;
+    float light = min(1.0, dot(paper, vec3(0.299, 0.587, 0.114)) * 1.32);
+    vec3 painted = image * light;
+    painted = mix(painted, painted * paper, 0.35);
+    return mix(paper, painted, wear(local * size, size));
 }
 
 void main() {
@@ -76,9 +113,13 @@ void main() {
     vec4 base = texture(BlurSampler, texCoord);
     vec4 parchment = (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) ? vec4(0.0) : texture(PageSampler, page);
     vec3 color = mix(base.rgb, parchment.rgb, parchment.a);
-    if (Rect.z > 0.0) {
+    vec2 clip = page.x < 0.5 ? Clip : RightClip;
+    if (Painted > 0.5) {
+        vec2 local = (page - Rect.xy) / Rect.zw;
+        if (local == clamp(local, 0.0, 1.0)) color = paint(color, local);
+    } else if (Rect.z > 0.0) {
         vec2 local = (page - vec2(Rect.x, Rect.y + offset)) / Rect.zw;
-        if (local.x >= 0.0 && local.x <= 1.0 && local.y >= 0.0 && local.y <= 1.0 && page.y >= Clip.x && page.y <= Clip.y) {
+        if (local.x >= 0.0 && local.x <= 1.0 && local.y >= 0.0 && local.y <= 1.0 && page.y >= clip.x && page.y <= clip.y) {
             float ticks = GameTime * 24000.0;
             float frame = Frames > 1.0 ? mod(floor(ticks * Fps / 20.0), Frames) : 0.0;
             vec2 cell = vec2(mod(frame, Grid.x), floor(frame / Grid.x));
@@ -88,7 +129,7 @@ void main() {
         }
     }
     bool behindPage = dist > BehindPage * k && page.x > CoverWidth && page.x < 1.0 - CoverWidth;
-    if (element && !behindPage && page.y >= Clip.x && page.y <= Clip.y) {
+    if (element && !behindPage && page.y >= clip.x && page.y <= clip.y) {
         fragColor = vec4(raw, 1.0);
         return;
     }
