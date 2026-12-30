@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Fang of the Careful Cut
+  itemModel: mineinabyss:item_base/mobdrops/generic/silk
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/silk
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

@@ -33,7 +33,8 @@ abyssstrider:
         speed: 1.0
         chance: 1
   Drops:
-    - DRIED_KELP 1-3 0.7
+    - GRASS_BLOCK 1 1
+
   Skills:
     ####### Misc
     - look{immediately=true} @targetLocation ~onTimer:10

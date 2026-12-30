@@ -35,8 +35,8 @@ virinsipede:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - geary mineinabyss:virinsipede_segments 4-10 1
-    - geary mineinabyss:virinsipede_antlers 1-2 1
+    - geary mineinabyss:virinsipede_antler 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -52,4 +52,3 @@ virinsipede:
     - skill{s=virinsipede_ambient;delay=<random.0to8>} @self ~onTimer:95 0.33
     - skill{s=virinsipede_hurt} @self ~onHurt
     - skill{s=virinsipede_death} @self ~onDeath
-

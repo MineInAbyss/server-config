@@ -33,9 +33,10 @@ hammerbeak:
   DamageModifiers:
     - FALL 0.01
   Drops:
-    - geary mineinabyss:hammerbeak_wing_raw 1-2 1
-    - geary mineinabyss:hammerbeak_beak 1-1 1
-    - geary mineinabyss:hammerbeak_feather 2-3 1
+    - geary mineinabyss:egg 1 0.2
+    - geary mineinabyss:feather 1 1
+    - geary mineinabyss:meat_bird 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -68,11 +69,9 @@ hammerbeak:
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}
 
-
-
 hammerbeakLarge:
   Type: VINDICATOR
-  SpawnCategory: uncommon
+  SpawnCategory: air_hostile
   Display: '<#613F0C>Giant Hammerbeak'
   Modules:
     ThreatTable: true
@@ -100,11 +99,10 @@ hammerbeakLarge:
     - FALL 0.01
     - PROJECTILE 0.5
   Drops:
-    - exp 25-45
-    - geary mineinabyss:hammerbeak_wing_raw 1-3
-    - geary mineinabyss:hammerbeak_beak 1 0.6
-    - geary mineinabyss:hammerbeak_feather 1-3 0.7
-    - geary mineinabyss:hammerbeak_egg 1-2 0.5
+    - geary mineinabyss:egg 1 0.2
+    - geary mineinabyss:feather 1 1
+    - geary mineinabyss:meat_bird 1 1
+
   Model:
     Id: hammerbeak
     Scale: 1

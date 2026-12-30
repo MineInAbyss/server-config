@@ -23,9 +23,8 @@ demonfish:
     KnockbackResistance: 0.0
     PreventOtherDrops: true
   Drops:
-    - geary mineinabyss:demonfish_raw 1-1 1
-    - prismarine_shard 1-8 0.9 
-
+    - geary mineinabyss:tooth 1 0.5
+    - geary mineinabyss:meat_fish 1 1
 
   Geary:
     mineinabyss:mob_health_bar:

@@ -37,8 +37,9 @@ l5s12_gnd_hos:
         allow: ["#sculk_replaceable_world_gen", moss_carpet]
 
 # AIR
-l5s12_air_onitsuchi: { inherit: l5s12_air, type: mm:onitsuchi, priority: 2 }
-l5s12_air_hashofu: { inherit: l5s12_air, type: mm:hashofu, priority: 2 }
+l5s12_air_onitsuchi: { inherit: l5s12_air, type: mm:onitsuchi, priority: 1.5 }
+l5s12_air_kagi_tachikiri: { inherit: l5s12_air, type: mm:kagi_tachikiri, priority: 1 }
+l5s12_air_hashofu: { inherit: l5s12_air, type: mm:hashofu, priority: 1.5 }
 
 # WTR
 l5s12_wtr_tenkoume: { inherit: l5s12_wtr, type: mm:tenkoume, priority: 2 }

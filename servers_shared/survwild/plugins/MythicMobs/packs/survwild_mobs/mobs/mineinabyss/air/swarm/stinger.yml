@@ -32,9 +32,7 @@ stinger:
     Drive: false
     DamageTint: true
   Drops:
-    - geary mineinabyss:stinger_wing 1-2 1
-    - geary mineinabyss:stinger_horn 1-1 1
-
+    - GRASS_BLOCK 1 1
 
   Geary:
     mineinabyss:mob_health_bar:
@@ -53,7 +51,6 @@ stinger:
     - sound{s=entity.bee.pollinate;sc=master;p=<random.float.1.5to1.6>;v=0.25} @self ~onTimer:1
     - skill{s=stingerHurt} @self ~onHurt
     - skill{s=stingerDeath} @self ~onDeath
-
 
 stinger2:
   Type: BEE
@@ -89,9 +86,8 @@ stinger2:
     Drive: false
     DamageTint: true
   Drops:
-    - exp 5-15
-    - geary mineinabyss:stinger_wing 1 0.5
-    - geary mineinabyss:stinger_horn 1 0.2
+    - GRASS_BLOCK 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default

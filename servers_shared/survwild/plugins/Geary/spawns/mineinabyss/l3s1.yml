@@ -64,6 +64,7 @@ l3s1_gnd_croaker_green:
   type: mm:croaker_green
   priority: 2
   amount: 1
+l3s1_gnd_pupacarrier_base: { inherit: l3s1_gnd_hos, type: mm:pupacarrier_base, priority: 1 }
 l3s1_gnd_neritantan: { inherit: l3s1_gnd_pas, type: mm:neritantan, priority: 3 }
 l3s1_gnd_rinsipede: { inherit: l3s1_gnd_pas, type: mm:rinsipede, priority: 1 }
 l3s1_gnd_sakuranbo: { inherit: l3s1_gnd_pas, type: mm:sakuranbo, priority: 1 }

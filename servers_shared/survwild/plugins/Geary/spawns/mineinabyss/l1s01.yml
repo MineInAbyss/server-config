@@ -60,10 +60,14 @@ l1s01_gnd_vinepoofer:
   priority: 1
   amount: 1
 l1s01_gnd_mantoyer: { inherit: l1s01_gnd_hos, type: mm:mantoyer, priority: 1 }
-l1s01_gnd_fuwagi: { inherit: l1s01_gnd_pas, type: mm:fuwagi, priority: 2 }
+l1s01_gnd_fuwagi:
+  inherit: l1s01_gnd_pas
+  type: mm:fuwagi
+  priority: 3
+  amount: 2-3
 l1s01_gnd_okibo:
   inherit: l1s01_gnd_pas
   type: mm:okibo
-  priority: 2
+  priority: 0.5
   amount: 1
 l1s01_gnd_beniguma: { inherit: l1s01_gnd_pas, type: mm:beniguma, priority: 2 }

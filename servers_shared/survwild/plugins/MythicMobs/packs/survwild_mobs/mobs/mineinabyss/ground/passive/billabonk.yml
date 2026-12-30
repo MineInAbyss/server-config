@@ -15,8 +15,9 @@ billabonk:
   AITargetSelectors:
     - clear
   Drops:
-    - geary mineinabyss:billabonk_leg_raw 1-2 1
-    - lily_pad 1-2 0.4
+    - geary mineinabyss:undye 1 0.2
+    - geary mineinabyss:meat 1 1
+
   Health: 20 # change this
   Damage: 0
   Options:

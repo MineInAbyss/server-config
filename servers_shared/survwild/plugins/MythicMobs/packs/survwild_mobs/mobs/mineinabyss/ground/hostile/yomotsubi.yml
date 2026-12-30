@@ -35,8 +35,8 @@ yomotsubi:
     DamageTint: true
     Scale: 3
   Drops:
-    - geary mineinabyss:yomotsubi_wing 1-2 1
-    - geary mineinabyss:yomotsubi_abdomen_raw 1-2 1
+    - geary mineinabyss:meat 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -93,8 +93,8 @@ shiratsubi:
     DamageTint: true
     Scale: 3
   Drops:
-    - geary mineinabyss:shiratsubi_wing 1-2 1
-    - geary mineinabyss:yomotsubi_abdomen_raw 1-2 1
+    - geary mineinabyss:meat 1 0.35
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default

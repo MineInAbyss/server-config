@@ -82,6 +82,10 @@ l1s3_gnd_silkfang:
   priority: 2
   amount: 1
 l1s3_gnd_woodcrier: { inherit: l1s3_gnd_hos, type: mm:woodcrier, priority: 1 }
-l1s3_gnd_bugswarm: { inherit: l1s3_gnd_hos, type: mm:bugswarm, priority: 2 }
-l1s3_gnd_fuwagi: { inherit: l1s3_gnd_pas, type: mm:fuwagi, priority: 2 }
+l1s3_gnd_bugswarm: { inherit: l1s3_gnd_hos, type: mm:bugswarm, priority: 1.3 }
+l1s3_gnd_fuwagi:
+  inherit: l1s3_gnd_pas
+  type: mm:fuwagi
+  priority: 2
+  amount: 2-3
 l1s3_gnd_beniguma: { inherit: l1s3_gnd_pas, type: mm:beniguma, priority: 2 }

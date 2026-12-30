@@ -45,6 +45,7 @@ l2s2_center_air_splitjaw:
   type: mm:splitjaw
   priority: 1
   amount: 1
+l2s2_center_air_kazuraelder: { inherit: l2s2_center_air, type: mm:kazuraelder, priority: 1.5 }
 
 # WTR
 

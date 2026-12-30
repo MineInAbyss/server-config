@@ -19,6 +19,9 @@ fukaiasai:
     MovementSpeed: 0.25
     KnockbackResistance: 0.0
     PreventOtherDrops: true
+  Drops:
+    - GRASS_BLOCK 1 1
+
   Geary:
     pathfinders:
       - type: RandomSwimmingGoal

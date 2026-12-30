@@ -45,7 +45,11 @@ l3s23_air_hammerbeakLarge:
   priority: 0.3
   amount: 1
 l3s23_air_madokajack: { inherit: l3s23_air, type: mm:madokajack, priority: 1 }
-l3s23_air_squidfly: { inherit: l3s23_air, type: mm:squidfly, priority: 2 }
+l3s23_air_squidfly:
+  inherit: l3s23_air
+  type: mm:squidfly
+  priority: 2
+  amount: 2-3
 l3s23_air_splitjaw:
   inherit: l3s23_air
   type: mm:splitjaw

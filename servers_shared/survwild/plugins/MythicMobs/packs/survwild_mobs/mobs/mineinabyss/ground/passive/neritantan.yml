@@ -25,12 +25,8 @@ neritantan:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - geary mineinabyss:neritantan_meat_raw 1-2 1
-    - beetroot_seeds 1-2 0.3
-    - melon_seeds 1-2 0.3
-    - pumpkin_seeds 1-2 0.3
-    - sweet_berries 1-2 0.3
-
+    - geary mineinabyss:hide_small 1 1
+    - geary mineinabyss:meat 1 1
 
   Geary:
     mineinabyss:mob_health_bar:

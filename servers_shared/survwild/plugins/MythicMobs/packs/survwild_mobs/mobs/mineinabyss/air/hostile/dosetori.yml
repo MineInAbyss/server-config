@@ -30,9 +30,10 @@ dosetori:
     DamageTint: true
     Scale: 1.4
   Drops:
-    - geary mineinabyss:dosetori_meat_raw 1-2 1
-    - geary mineinabyss:dosetori_wing 1-2 1
-    - geary mineinabyss:dosetori_bone 2-4 1
+    - geary mineinabyss:bone 1 1
+    - geary mineinabyss:hide 1 1
+    - geary mineinabyss:meat_bird 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default

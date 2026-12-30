@@ -28,7 +28,8 @@ swarmshocker:
     PreventOtherDrops: true
     PreventJockeyMounts: true
   Drops:
-    - geary mineinabyss:swarmshocker_charged_powder 1-2 1
+    - geary mineinabyss:undye 1 1
+
   Model:
     Id: swarmshocker
     ViewRadius: 48
@@ -81,9 +82,9 @@ swarmhoarder:
   Equipment:
     - DIAMOND_BOOTS{enchants=DEPTH_STRIDER:3} FEET
   Drops:
-    - geary mineinabyss:swarmshocker_charged_powder 1-2 1
-    - geary mineinabyss:swarmshocker_jelly 1-2 1
-    - SOUL_SAND 1 1
+    - geary mineinabyss:parasite 1 1
+    - geary mineinabyss:undye 1 1
+
   Model:
     Id: swarmhoarder
     ViewRadius: 48

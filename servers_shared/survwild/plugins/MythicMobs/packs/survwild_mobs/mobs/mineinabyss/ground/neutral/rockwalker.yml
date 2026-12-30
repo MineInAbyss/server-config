@@ -29,7 +29,9 @@ rockwalker:
     Drive: false
     DamageTint: true
   Drops:
-    - geary mineinabyss:rockwalker_mandible 1-4 1
+    - geary mineinabyss:meat 1 1
+    - geary mineinabyss:rockwalker_mandible 1 0.08
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default

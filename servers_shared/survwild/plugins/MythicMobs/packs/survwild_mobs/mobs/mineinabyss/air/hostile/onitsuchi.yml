@@ -29,10 +29,9 @@ onitsuchi:
     Drive: false
     DamageTint: true
   Drops:
-    - geary mineinabyss:onitsuchi_wing_raw 1-2 1
-    - geary mineinabyss:onitsuchi_skull 1-1 1
-    - geary mineinabyss:onitsuchi_feather 2-4 1
-    - geary mineinabyss:onitsuchi_egg 1-2 0.1
+    - geary mineinabyss:egg 1 0.2
+    - geary mineinabyss:feather 1 1
+    - geary mineinabyss:meat_bird 1 1
 
   Geary:
     mineinabyss:mob_health_bar:

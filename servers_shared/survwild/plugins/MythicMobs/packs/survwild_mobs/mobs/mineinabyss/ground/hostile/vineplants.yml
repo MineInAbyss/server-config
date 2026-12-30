@@ -30,8 +30,8 @@ vinebinder:
     DamageTint: true
     Scale: 1
   Drops:
-    - geary mineinabyss:plant_matter 1-2 1
-    - RareSaplingDrops
+    - geary mineinabyss:fibers 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -72,8 +72,8 @@ vineblaster:
     DamageTint: true
     Scale: 1
   Drops:
-    - geary mineinabyss:plant_matter 1-2 1
-    - RareSaplingDrops
+    - geary mineinabyss:fibers 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -156,9 +156,7 @@ vinepoofer:
     DamageTint: true
     Scale: 1
   Drops:
-    - exp 10-15
-    - geary mineinabyss:plant_matter 1-2 0.6
-    - RareSaplingDrops
+    - geary mineinabyss:fibers 1 1
 
   Geary:
     mineinabyss:mob_health_bar:
@@ -168,4 +166,3 @@ vinepoofer:
     ####### Combat
     - skill:vinepoofer_attack @Self ~onTimer:30
     # - skill{s=vinebinderwave} @target ~onTimer:20
-

@@ -39,9 +39,8 @@ tachikatana:
     - PROJECTILE 0.50
     - SUFFOCATION 0
   Drops:
-    - geary mineinabyss:tachikatana_leg 1-4 1
-    - geary mineinabyss:tachikatana_claw 1-2 1
-    - geary mineinabyss:tachikatana_scale 2-5 1
+    - geary mineinabyss:tachikatana_claw 1 0.2
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -62,4 +61,3 @@ tachikatana:
     ####### Sounds
     - skill{s=tachiAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
     - skill{s=tachiHurt} @self ~onHurt
-

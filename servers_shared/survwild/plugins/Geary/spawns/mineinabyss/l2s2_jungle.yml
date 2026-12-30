@@ -98,7 +98,11 @@ l2s2_jungle_gnd_silkfang:
   type: mm:silkfang
   priority: 1
   amount: 1
-l2s2_jungle_gnd_inbyo: { inherit: l2s2_jungle_gnd_hos, type: mm:inbyo, priority: 2 }
+l2s2_jungle_gnd_inbyo:
+  inherit: l2s2_jungle_gnd_hos
+  type: mm:inbyo
+  priority: 2
+  amount: 2-3
 l2s2_jungle_gnd_croaker_green:
   inherit: l2s2_jungle_gnd_hos
   type: mm:croaker_green
@@ -121,7 +125,11 @@ l2s2_jungle_gnd_pupacarrier_glow:
     - blockBelow:
         allow: [glowstone]
 l2s2_jungle_gnd_stinger: { inherit: l2s2_jungle_gnd_hos, type: mm:stinger, priority: 2 }
-l2s2_jungle_gnd_fuwagi: { inherit: l2s2_jungle_gnd_pas, type: mm:fuwagi, priority: 2 }
+l2s2_jungle_gnd_fuwagi:
+  inherit: l2s2_jungle_gnd_pas
+  type: mm:fuwagi
+  priority: 2
+  amount: 2-3
 l2s2_jungle_gnd_chimokami: { inherit: l2s2_jungle_gnd_pas, type: mm:chimokami, priority: 1 }
 l2s2_jungle_gnd_tesuchi: { inherit: l2s2_jungle_gnd_pas, type: mm:tesuchi, priority: 2 }
 l2s2_jungle_gnd_billabonk: { inherit: l2s2_jungle_gnd_pas, type: mm:billabonk, priority: 3 }

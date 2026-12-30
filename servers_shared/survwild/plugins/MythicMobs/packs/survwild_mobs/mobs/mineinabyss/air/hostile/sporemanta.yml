@@ -30,9 +30,7 @@ sporemanta:
     Drive: false
     DamageTint: true
   Drops:
-    - geary mineinabyss:sporemanta_wing 1-2 1
-    - geary mineinabyss:sporemanta_powder 3-6 1
-
+    - GRASS_BLOCK 1 1
 
   Geary:
     mineinabyss:mob_health_bar:
@@ -47,4 +45,3 @@ sporemanta:
     - skill{s=sporemantaHurt} @self ~onHurt
     - skill{s=sporemantaDeath} @self ~onDeath
     - skill{s=sporemantaAmbient} @self ~onDeath
-

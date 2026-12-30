@@ -83,8 +83,12 @@ l2s01_gnd_spittleshrub:
 l2s01_gnd_silkfang:
   inherit: l2s01_gnd_hos
   type: mm:silkfang
-  priority: 1
+  priority: 1.5
   amount: 1
 l2s01_gnd_woodcrier: { inherit: l2s01_gnd_hos, type: mm:woodcrier, priority: 2 }
-l2s01_gnd_fuwagi: { inherit: l2s01_gnd_pas, type: mm:fuwagi, priority: 2 }
+l2s01_gnd_fuwagi:
+  inherit: l2s01_gnd_pas
+  type: mm:fuwagi
+  priority: 2
+  amount: 2-3
 l2s01_gnd_chimokami: { inherit: l2s01_gnd_pas, type: mm:chimokami, priority: 2 }

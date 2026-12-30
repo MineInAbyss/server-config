@@ -27,9 +27,9 @@ ashimite:
     milkable: int/3
     saddled: int/0
   Drops:
-    - geary mineinabyss:ashimite_meat_raw 1-1 1
-    - geary mineinabyss:ashimite_hoof 1-2 0.3
-    - geary mineinabyss:ashimite_antlers 1 0.3
+    - geary mineinabyss:bone 1 1
+    - geary mineinabyss:meat 1 1
+
   Model:
     Id: ashimite
     Drive: true

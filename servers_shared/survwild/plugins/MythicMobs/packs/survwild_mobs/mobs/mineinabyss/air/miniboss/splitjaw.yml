@@ -36,11 +36,8 @@ splitjaw:
   DamageModifiers:
     - PROJECTILE 0.3
   Drops:
-    - geary mineinabyss:splitjaw_scales 1-3 1
-    - geary mineinabyss:splitjaw_gunk 2-3 1
-    - DIAMOND 1 0.1
-    - GOLD_INGOT 1 0.15
-    - EMERALD 1 0.1
+    - geary mineinabyss:meat_large 1 1
+    - geary mineinabyss:splitjaw_scales 1 0.2
 
   Geary:
     mineinabyss:mob_health_bar:
@@ -58,7 +55,6 @@ splitjaw:
     - skill{s=sj_roar} @target ~onTimer:80
     - skill{s=SJ_dash} @target ~onTimer:20
     - skill{s=SJ_Attack} @self ~onAttack
-
 
     - skill{s=splitjawHurt} @self ~onHurt
     - effect:sound{s=mineinabyss:entity.splitjaw.ambient;v=1.5;p=0.8} @self ~onAmbient 0.6

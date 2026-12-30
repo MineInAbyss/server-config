@@ -37,9 +37,8 @@ chikyuoebi:
   DamageModifiers:
     - PROJECTILE 0.5
   Drops:
-    - geary mineinabyss:chikyuoebi_raw 1-2 1
-    - SOUL_SAND 2-4 0.6
-    - DIAMOND 1 0.05
+    - geary mineinabyss:roots 1 0.7
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
@@ -64,6 +63,3 @@ chikyuoebi:
     # - skill{s=hcAmbient;delay=<random.0to10>} @self ~onTimer:95 0.33
     - skill{s=hcHurt} @self ~onHurt
     #    - skill{s=hcDeath} @self ~onDeath
-
-
-

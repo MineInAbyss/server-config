@@ -29,9 +29,9 @@ fuwagi:
     ViewRadius: 48
     DamageTint: true
   Drops:
-    - geary mineinabyss:fuwagi_meat_raw 1-2 1
-    - geary mineinabyss:fuwagi_foot 1-1 0.1
-    - geary mineinabyss:fuwagi_hide 1-1 1
+    - geary mineinabyss:hide_small 1 1
+    - geary mineinabyss:meat 1 1
+
   Geary:
     mineinabyss:mob_health_bar:
       style: default
