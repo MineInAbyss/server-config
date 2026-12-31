@@ -15,6 +15,16 @@ regions:
             to: "131075,-208,895"
             settings:
               spawnOverride: true
+          l4s1_nanachi_garden:
+            from: "130661,7,-216"
+            to: "130310,-110,-521"
+            settings:
+              spawnOverride: true
+            children:
+              poi_l4_mitty_crater:
+                from: "130557,-91,-459"
+                to: "130575,-104,-477"
+                inherit: template_protected
           poi_l4_nanachi_hut:
             from: "130746,-64,-388"
             to: "130639,-130,-468"
