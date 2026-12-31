@@ -1,0 +1,27 @@
+set.item:
+  type: minecraft:elytra
+  itemName: <#c9ae74><b>Wings of Daedalus
+  lore:
+  - 'Grade I Relic'
+  - <#d4be90>Crafted by Daedalus to give flight to humans.
+  - <#d4be90>Just make sure to not fly too close to the sun.
+  - <font:small_bottom><gray><shadow:#00000000>Chest slot. Equip and be free, use the last 7 days and explore the map.
+  maxDamage: 300
+  enchantable: 0
+  enchantmentGlintOverride: false
+  unsetComponents:
+    - repairable
+set.recipes:
+  discoverRecipes: true
+  removeRecipes:
+    - "minecraft:elytra"
+  recipes:
+  - type: shaped
+    items:
+      S: { prefab: mineinabyss:stingerhead_scale }
+      F: { prefab: mineinabyss:hammerbeak_feather }
+      H: { type: minecraft:honey_bottle }
+    shape:
+      - " S "
+      - "FHF"
+      - "FFF"

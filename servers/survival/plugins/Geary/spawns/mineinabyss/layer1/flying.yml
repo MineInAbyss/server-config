@@ -19,3 +19,9 @@ l1_splitjaw:
   type: mm:splitjaw
   priority: 0.5
   chance: 0.04
+
+l12345_happyghast:
+  inherit: l1_flying
+  regions: [ orth, layerone, layertwo, layerthree, layerfour, layerfive ]
+  type: mm:happyghast
+  priority: 0.3

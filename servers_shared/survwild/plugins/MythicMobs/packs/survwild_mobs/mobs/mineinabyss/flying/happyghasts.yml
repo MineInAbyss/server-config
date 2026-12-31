@@ -1,0 +1,17 @@
+happyghast:
+  Type: HAPPY_GHAST
+  Display: "<#6C19BF>Happy Ghast"
+  SpawnCategory: flying
+  Health: 60
+  AIGoalSelectors:
+    - clear
+    - float
+    - randomFly
+    - randomlookaround
+  Options:
+    KnockbackResistance: 1
+    Collidable: true
+    Silent: true
+    FollowRange: 17
+    PreventOtherDrops: true
+    FlyingSpeed: 0.1
