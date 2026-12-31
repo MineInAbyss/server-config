@@ -248,7 +248,7 @@ advancements:
         item: mineinabyss:charcoal_sand_raw
 
   - id: tgp/the_weight_we_carry
-    name: "The weight we carry"
+    name: "The Weight we Carry"
     description: "Craft a backpack"
     requires: [tgp/through_the_cracks]
     conditions:
@@ -265,7 +265,7 @@ advancements:
         regions: [l3s1_water_cave_barren, l3s1_mushroom_cave, l3s1_amakagame_cave, l3s1_ancientship_cave, l3s1_icecube_cave_a, l3s1_icecube_cave_b, l3s2_water_cave_lush, l3s2_grave_cave, l3s3_lava_cave, l3s3_jungle_cave]
 
   - id: tgp/heavy_delving
-    name: "Heavy Delving"
+    name: "Heavy Delving Gear"
     description: "Craft heavy delving armor upgrades, and use them to upgrade your armor"
     requires: [tgp/forest_of_temptation]
     conditions:
@@ -369,7 +369,7 @@ advancements:
       - type: placeholder # Waiting for the netherite sickle item
 
   - id: tgp/enter_sandman
-    name: "Enter Sandman"
+    name: "Watch your Feet"
     description: "Find a Stingerhead nest"
     requires: [tgp/netherite_armor]
     conditions:

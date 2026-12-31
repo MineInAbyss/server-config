@@ -7,7 +7,7 @@ pages:
     cuts: [0.4669, 1.0113, 1.8775]
     # Depth marks along the left side, by whole thousands up to 9000
     depths: {0: 0.409, 1000: 0.79, 2000: 1.11, 3000: 1.33, 4000: 1.445, 5000: 1.558, 6000: 1.67, 7000: 1.7836, 8000: 1.853, 9000: 1.922}
-    # frame: BASE, SKILL, TANGENT for side ones, SPECIAL in purple or MILESTONE in rainbow for the whistles. item: a minecraft item or a Geary prefab
+    # frame: BASE, SKILL, TANGENT for side ones, SPECIAL in rainbow or MILESTONE in purple for the whistles. item: a minecraft item or a Geary prefab
     # tags:
     #   ORIGIN: always shown
     #   SECRET: hidden until completed
@@ -41,7 +41,7 @@ pages:
       tgp/tour_the_abyss: {x: 0.5302, y: 1.1781, item: "minecraft:skeleton_skull"}
       tgp/inverted_forest: {x: 0.4118, y: 1.1781, item: "minecraft:birch_leaves"}
       tgp/seeker_camp: {x: 0.3023, y: 1.1781, item: "minecraft:spyglass", frame: TANGENT}
-      tgp/the_great_fault: {x: 0.4118, y: 1.2875, item: "minecraft:calcite", frame: SPECIAL}
+      tgp/the_great_fault: {x: 0.4118, y: 1.2875, item: "minecraft:calcite"}
       tgp/through_the_cracks: {x: 0.4118, y: 1.4011, item: "minecraft:barrier"}
       tgp/embedded: {x: 0.2534, y: 1.4011, item: "minecraft:barrier", frame: TANGENT}
       tgp/packed_with_power: {x: 0.1302, y: 1.4011, item: "minecraft:barrier", frame: TANGENT}
@@ -58,7 +58,7 @@ pages:
       tgp/gear_repair: {x: 0.6781, y: 1.7148, item: "mineinabyss:repair_kit_armor", frame: SKILL}
       tgp/futile_exterminator: {x: 0.7533, y: 1.9393, item: "mineinabyss:flamethrower", frame: TANGENT}
       tgp/walking_the_tightrope: {x: 0.6501, y: 2.0149, item: "mineinabyss:orb_piercer_spike", frame: TANGENT}
-      tgp/sea_of_corpses: {x: 0.5302, y: 2.1296, item: "minecraft:water_bucket", frame: SPECIAL}
+      tgp/sea_of_corpses: {x: 0.5302, y: 2.1296, item: "minecraft:water_bucket"}
       tgp/netherite_armor: {x: 0.4118, y: 1.9472, item: "mineinabyss:netherite_chestplate"}
       tgp/serious_dedication: {x: 0.2534, y: 2.1185, item: "minecraft:netherite_hoe", frame: TANGENT}
       tgp/enter_sandman: {x: 0.4118, y: 2.1185, item: {type: "minecraft:paper", itemModel: "mineinabyss:ui/advancements/stingerhead_claw"}}
