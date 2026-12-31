@@ -1,5 +1,7 @@
 mineinabyss:l5_default:
   parent: plains
+  attributes:
+    minecraft:visual/ambient_light_color: "#0a0a0a"
 
 mineinabyss:l5_idofront:
   parent: mineinabyss:l5_default

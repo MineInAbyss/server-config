@@ -1,5 +1,7 @@
 mineinabyss:l2_default:
   parent: plains
+  attributes:
+    minecraft:visual/ambient_light_color: "#0a0a0a"
 
 mineinabyss:l2_invforest_ceiling:
   parent: plains
