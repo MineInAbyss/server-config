@@ -234,11 +234,7 @@ layers:
   hasPvpDefault: true
   liquidFlowLimit: -1
   equipWhistleCosmetic: false
-  blockBlacklist:
-  - "RAIL"
-  - "POWERED_RAIL"
-  - "DETECTOR_RAIL"
-  - "ACTIVATOR_RAIL"
+  blockBlacklist: []
   songs: []
   sections:
   - "l4s1"
