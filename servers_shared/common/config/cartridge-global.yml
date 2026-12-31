@@ -21,6 +21,18 @@ combat:
   playerIFrames:
     # Poison, wither and other magic damage
     fromEffects: 0.5s
+# Sky light in worlds where strips along the x axis are stacked sections of one deep hole
+# Needs a map of the world, made with /cartridge light scan and made again after big changes to it
+stripLighting:
+  # Strips cast shadows on the ones below, which fade back to full daylight further down
+  # Change it live with /cartridge light on and off
+  enabled: true
+  worlds:
+  - world
+  # Sky light of open air in full shadow, 0 to 15
+  shadowLight: 0
+  # Blocks the fade takes to get from shadowLight at the top of a strip back to 15
+  fadeBlocks: 240
 performance:
   # Unlocks all recipes of a joining player in one pass instead of checking every advancement once per recipe
   batchRecipeUnlockTriggers: true
