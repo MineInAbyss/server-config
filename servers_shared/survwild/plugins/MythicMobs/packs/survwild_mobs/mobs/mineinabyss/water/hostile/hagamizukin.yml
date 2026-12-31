@@ -33,7 +33,8 @@ hagamizukin:
         speed: 1.0
         chance: 1
   Drops:
-    - geary mineinabyss:meat_fish 1 1
+    - geary mineinabyss:tooth 1 0.35
+    - geary mineinabyss:meat_fish_raw 1 1
 
   Skills:
     - state{mid=hagamizukin;s=attack} @self ~onAttack

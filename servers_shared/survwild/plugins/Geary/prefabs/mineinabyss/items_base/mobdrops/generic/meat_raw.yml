@@ -1,0 +1,10 @@
+set.item:
+  type: minecraft:clock
+  itemName: Raw Meat
+  itemModel: mineinabyss:item_base/mobdrops/generic/meat_raw
+  maxStackSize: 64
+itemModel:
+  texture: mineinabyss:item_base/mobdrops/generic/meat_raw
+creative_tab:
+  category: Materials
+  vanilla_tab: minecraft:ingredients

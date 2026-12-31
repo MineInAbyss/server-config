@@ -38,7 +38,6 @@ l5s3_gnd_hos:
 
 # AIR
 l5s3_air_onitsuchi: { inherit: l5s3_air, type: mm:onitsuchi, priority: 0.5 }
-l5s3_air_kagi_tachikiri: { inherit: l5s3_air, type: mm:kagi_tachikiri, priority: 1 }
 l5s3_air_hashofu: { inherit: l5s3_air, type: mm:hashofu, priority: 2 }
 
 # WTR
@@ -67,6 +66,7 @@ l5s3_gnd_pupacarrier_glow:
     - $remove blockBelow
     - blockBelow:
         allow: [glowstone]
+l5s3_gnd_kagi_tachikiri: { inherit: l5s3_gnd_hos, type: mm:kagi_tachikiri, priority: 1 }
 l5s3_gnd_titanjaw: { inherit: l5s3_gnd_pas, type: mm:titanjaw, priority: 2 }
 l5s3_gnd_abyssal_snail: { inherit: l5s3_gnd_pas, type: mm:abyssal_snail, priority: 2 }
 l5s3_gnd_spikewalker: { inherit: l5s3_gnd_pas, type: mm:spikewalker, priority: 2 }

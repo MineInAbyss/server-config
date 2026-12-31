@@ -1,22 +1,25 @@
 respawns:
   - id: l1_gondola_camp
     depth: 40
-    location: -423,-42,284 -120,0
-  - id: l1_basecamp
-    depth: 1400
+    location: -437,-45.75,273.50 -90,0
+  - id: l1_basecamp_top
+    depth: 1240
+    location: 49252,147,184.5 -210,0
+  - id: l1_basecamp_btm
+    depth: 1360
     location: 49252,147,184.5 -210,0
   - id: l2_seekercamp_top
     depth: 2300
-    location: 82638.5,166.25,-62.5 -270,0
-  - id: l2_seekercamp_bottom
-    depth: 2400
-    location: 82638.5,166.25,-62.5 -270,0
+    location: 82493.5,179,103.50 -270,0
+  - id: l2_seekercamp_btm
+    depth: 2480
+    location: 82493.5,179,103.50 -270,0
   - id: l4_nanachi_hut
     depth: 4000
     location: 130685.5,-104.5,-415 45,0
   - id: l4_lower
-    depth: 5000
-    location: 163852.5,-221,-307 -15,0
+    depth: 4830
+    location: 164182.5,5,0 -270,0
   - id: l5_umbra_outpost
-    depth: 6500
-    location: 213377,-196,975.5 165,0
+    depth: 5900
+    location: 194550.5,-135,538.5 0,0
