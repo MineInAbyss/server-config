@@ -1,0 +1,43 @@
+# Changes need a restart
+
+# Hex secret shared with the Voxy pack builder (config/voxy/lodlock-secret.txt), anyone holding it can unlock every region
+secret: "{{ env.LODUNLOCKER_SECRET }}"
+# Id the pack was built with, /voxy lodlock build <pack-id>
+pack-id: "mia-r256-20261230b"
+# hybrid: players get the keys of regions within radius of them.
+# full: players get every region listed in regions-file, wherever they are.
+# Players with the lodunlocker.bypass permission always get full
+mode: hybrid
+# Blocks from the player to a region before each locked lod level unlocks in hybrid mode, lod 0 first.
+# Each level has its own keys, so the block accurate lod 0 can stay close while lod 1 reaches further.
+# At default quality and fov 70 Voxy shows lod 0 out to about 1000 blocks at 1080p, 1350 at 1440p and 2000 at 4K, and lod 1 out to twice that.
+# Beyond a radius players see the next coarser level instead.
+radii:
+  - 1024
+  - 2304
+# Limits how many regions a player can unlock for the first time, so the map cannot be collected by teleporting or flying through it.
+# Every value is per lod level, lod 0 first. A region costs one the first time a player gets it and is free from then on, the nearest regions go first.
+# With these values collecting all of lod 0 takes about 35 hours online and all of lod 1 about 26, about as long as walking the map with a chunk downloader.
+# What each player owns is kept in the ledgers folder, per pack id
+budget:
+  enabled: true
+  # What a new player starts with
+  start: [300, 600]
+  # The most that can be saved up
+  max: [400, 1000]
+  # Gained while online
+  per-hour: [100, 120]
+  # Regions this close always unlock, even with nothing left
+  always-radius: 96
+# Appends every key grant to grants.log in this folder, with the player, their position and the number of keys.
+# Nothing acts on it, it is there to trace a leaked key list back to an account
+audit-log: true
+# Region list written next to the pack by the builder (lodlock-regions.txt), relative to this plugin's folder.
+# Required, a region it does not list holds nothing in the pack
+regions-file: lodlock-regions.txt
+# Worlds whose players receive keys, empty for all
+worlds:
+  - world
+# Mine in Abyss layer stacking, must match the pack
+abyss-stacking: true
+interval-ticks: 20

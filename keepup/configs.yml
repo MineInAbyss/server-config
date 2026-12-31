@@ -246,6 +246,7 @@ minecraft-common:
       SERVER_NAME: "{{ SERVER_NAME | default('') }}"
       PACKY_PUBLIC_ADDRESS: "{{ PACKY_PUBLIC_ADDRESS | default('') }}"
       DISCORD_BOT_TOKEN: "{{ DISCORD_BOT_TOKEN | default('') }}"
+      LODUNLOCKER_SECRET: "{{ LODUNLOCKER_SECRET | default('') }}"
     velocity_forward_secret: "{{ VELOCITY_FORWARDING_SECRET  | default('') }}"
   include:
     - feat/common-chat
