@@ -129,9 +129,23 @@ misc:
     prefabs: {}
     # Vanilla block data like minecraft:poppy, mapped to their weight
     vanilla:
-      "spore_blossom": 0.05
-      "wither_rose": 0.05
-      "white_tulip": 0.7
+      "short_grass": 4
+      "fern": 2
+      "bush": 2
+      "lily_of_the_valley": 1
+      "azure_bluet": 1
+      "oxeye_daisy": 1
+      "eyeblossom": 1
+      "wither_rose": 0.02
+      "poppy": 0.5
+      "red_tulip": 0.5
+      "orange_tulip": 1
+      "torch_flower": 0.2
+      "dandelion": 1
+      "blue_orchid": 1
+      "cornflower": 1
+      "allium": 1
+      "pink_tulip": 1
 music:
   enabled: true
 npcs:
