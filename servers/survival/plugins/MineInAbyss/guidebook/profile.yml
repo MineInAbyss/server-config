@@ -83,6 +83,8 @@ stats:
         value: "{since_death}h"
       - label: Deepest layer
         value: "{deepest_layer}"
+      - label: Creatures recorded
+        value: "{creatures} of {creatures_total}"
       - label: Discord
         value: "<#4a5ac0>{discord}"
   advancements:

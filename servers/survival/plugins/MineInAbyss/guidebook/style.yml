@@ -117,8 +117,8 @@ text:
   next: "Next"
   previousGlyph: "▲"
   nextGlyph: "▼"
-  checked: ":guidebook_slot_checked:"
-  unchecked: ":guidebook_slot:"
+  checked: ":guidebook_checkbox_checked:"
+  unchecked: ":guidebook_checkbox:"
   unknown: ":guidebook_slot_unknown:"
   # Empty to hide, object glyphs like heads are tinted by the text colour
   hereMarker: "<white><head:{player}>"
