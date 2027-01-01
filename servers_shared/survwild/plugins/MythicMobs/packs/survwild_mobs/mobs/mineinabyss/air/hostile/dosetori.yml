@@ -23,6 +23,9 @@ dosetori:
     PreventOtherDrops: true
     MovementSpeed: 0.32
     Silent: true
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: dosetori
     ViewRadius: 48
@@ -48,6 +51,6 @@ dosetori:
     - effect:sound{s=mineinabyss:entity.dosetori.death;v=4;p=0.8} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.dosetori.hurt;v=4;p=0.8} @self ~onDamaged
     
-    # HeadshotStun #
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

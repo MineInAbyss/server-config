@@ -23,6 +23,9 @@ onitsuchi:
     PreventOtherDrops: true
     Silent: true
     MovementSpeed: 0.39
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: onitsuchi
     ViewRadius: 48
@@ -43,6 +46,6 @@ onitsuchi:
     #- setspeed{type=flying;speed=1.2} @self ~onSpawnOrLoad
     - state{mid=onitsuchi;s=attack} @self ~onAttack
     
-    # HeadshotStun #
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

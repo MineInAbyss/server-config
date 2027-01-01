@@ -33,6 +33,9 @@ inbyo:
     - FALL 0.2
     - DROWNING 0.001
     - SUFFOCATE 0.001
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: inbyo
     ViewRadius: 48
@@ -56,6 +59,10 @@ inbyo:
     - aura{auraName=inbyothrow;onTick=inbyo_throw_tick;duration=999999999;i=65;c=1;maxStacks=1;cotd=false;cod=true;rd=true;mergeAll=true;delay=<random.0to8>} @self
     - auraremove{n=inbyothrow} @self ~onDamaged ?lastdamagecause{c=ENTITY_ATTACK}
     - auraremove{n=inbyothrow} @self ~onDropCombat
+
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
+    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
 
     ####### Sounds
      #- effect:sound{s=mineinabyss:entity.inbyo.ambient;sc=hostile;v=0.67;p=0.8} @self ~onTimer:170 0.35 #terrible ambient sound

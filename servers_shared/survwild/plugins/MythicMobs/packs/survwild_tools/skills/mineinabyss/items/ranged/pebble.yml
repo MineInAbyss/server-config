@@ -9,4 +9,4 @@ pebbleimpact:
     - effect:particles{particle=Electric_Spark;amount=10;hS=1;vS=1;y=.5}
     - damage{a=3}
     - sound{s=entity.snow_golem.hurt;sc=hostile;p=1;v=0.6}
-    - aura{auraName=pebblehit;duration=20;cotd=false;i=5;cod=true} @ENO{r=2} #for mobs to check what they have been hit by
+    - aura{auraName=pebblehit;duration=20;c=1;ms=1;cotd=false;cod=true;mergeAll=true;rd=false} @ENO{r=2} #for mobs to check what they have been hit by

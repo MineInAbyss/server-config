@@ -24,6 +24,9 @@ sporemanta:
     KnockbackResistance: 0.0
     PreventSunburn: true
     PreventJockeyMounts: true
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: sporemanta
     ViewRadius: 48
@@ -45,3 +48,7 @@ sporemanta:
     - skill{s=sporemantaHurt} @self ~onHurt
     - skill{s=sporemantaDeath} @self ~onDeath
     - skill{s=sporemantaAmbient} @self ~onDeath
+
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
+    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}

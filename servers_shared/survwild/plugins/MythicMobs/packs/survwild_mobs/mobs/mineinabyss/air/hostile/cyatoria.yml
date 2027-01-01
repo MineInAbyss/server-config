@@ -23,6 +23,9 @@ cyatoria:
     PreventOtherDrops: true
     Silent: true
     MovementSpeed: 0.38
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: cyatoria
     ViewRadius: 48
@@ -44,6 +47,6 @@ cyatoria:
     #- setspeed{type=flying;speed=1.1} @self ~onSpawnOrLoad
     - state{mid=cyatoria;s=attack} @self ~onAttack
     
-    # HeadshotStun #
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

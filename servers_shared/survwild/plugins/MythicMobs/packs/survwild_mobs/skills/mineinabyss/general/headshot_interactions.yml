@@ -1,0 +1,24 @@
+headshot_pebble_impact:
+  Cooldown: 0.1
+  Conditions:
+    - hasaura{n=pebblehit} true
+  Skills:
+    - variablesubtract{var=caster.impacts_to_stun_counter;amount=1} @self
+    - delay 1
+    - auraremove{aura=pebblehit} @self
+    - skill{s=headshot_stun_weak} #skill applying the stun effect
+
+headshot_stun_weak:
+  Cooldown: 1
+  Conditions:
+    - variableInRange{var=caster.impacts_to_stun_counter;value=<1} true
+    - varEquals{var=caster.stunnable_amount;value=0} false
+  Skills:
+    - setAI{ai=false} @self
+    - aura{d=60;components=[ - stun{f=false} ]} @self
+    - potion{t=SLOW_FALLING;d=60;p=false} @self
+    - particleorbital{r=0.8;points=16;t=60;i=1;particle=Electric_Spark;oy=2.3} @ModelPart{pid=b_head}
+    - delay 60
+    - setAI{ai=true} @self
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self
+    - variablesubtract{var=caster.stunnable_amount;amount=1} @self

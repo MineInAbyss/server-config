@@ -23,6 +23,9 @@ corpse_weeper:
     PreventOtherDrops: true
     Silent: true
     MovementSpeed: 0.53
+  Variables:
+    impacts_to_stun: int/5
+    stunnable_amount: int/2
   Model:
     Id: corpse_weeper
     ViewRadius: 48
@@ -47,6 +50,6 @@ corpse_weeper:
     - effect:sound{s=mineinabyss:entity.corpseweeper.death;v=4;p=0.8} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.corpseweeper.cry;v=4;p=0.8} @self ~onCry
 
-    # HeadshotStun #
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

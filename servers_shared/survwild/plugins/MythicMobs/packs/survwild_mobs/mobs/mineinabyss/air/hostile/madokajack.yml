@@ -23,6 +23,9 @@ madokajack:
     PreventOtherDrops: true
     Silent: true
     MovementSpeed: 0.35
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: madokajack
     ViewRadius: 48
@@ -46,7 +49,7 @@ madokajack:
     - effect:sound{s=mineinabyss:entity.madokajack.ambient;v=4;p=0.8} @self ~onAmbient
     - effect:sound{s=mineinabyss:entity.madokajack.death;v=4;p=0.8} @self ~onDeath
     - effect:sound{s=mineinabyss:entity.madokajack.hurt;v=4;p=0.8} @self ~onDamaged
-    
-    # HeadshotStun #
+
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

@@ -24,6 +24,9 @@ chimokami:
     MovementSpeed: 0.3
     DigOutOfGround: true
     PreventOtherDrops: true
+  Variables:
+    impacts_to_stun: int/2
+    stunnable_amount: int/3
   Model:
     Id: chimokami
     ViewRadius: 48
@@ -39,6 +42,10 @@ chimokami:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack
     - skill{s=chimokami_attack} @self ~onTimer:30 ?incombat ?targetwithin{d=3}
+
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
+    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
 
     ####### Sounds
     - skill{s=chimokami_ambient;delay=<random.0to10>} @self ~onTimer:95 0.5

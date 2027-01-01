@@ -23,6 +23,9 @@ squidfly:
     PreventOtherDrops: true
     Silent: true
     MovementSpeed: 0.7
+  Variables:
+    impacts_to_stun: int/3
+    stunnable_amount: int/3
   Model:
     Id: squidfly
     ViewRadius: 48
@@ -42,6 +45,6 @@ squidfly:
     #- setspeed{type=flying;speed=1.5} @self ~onSpawnOrLoad
     - state{mid=squidfly;s=attack} @self ~onAttack
     
-    # HeadshotStun #
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
     - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
-    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=ob_head}

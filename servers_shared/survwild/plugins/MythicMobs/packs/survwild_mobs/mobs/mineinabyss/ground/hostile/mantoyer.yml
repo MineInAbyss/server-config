@@ -24,6 +24,9 @@ mantoyer:
     MovementSpeed: 0.3
     DigOutOfGround: true
     PreventOtherDrops: true
+  Variables:
+    impacts_to_stun: int/2
+    stunnable_amount: int/3
   Model:
     Id: mantoyer
     ViewRadius: 48
@@ -39,6 +42,11 @@ mantoyer:
       style: default
       scale: 1
   Skills:
+    ####### Combat
     - cancelevent{sync=true} @self ~onAttack
     - aura{auraName=basicattack;onTick=mantoyer_attack;duration=999999999;i=10;cotd=false;rd=true;ma=true;delay=<random.0to8>} @self ~onEnterCombat
     - auraremove{aura=basicattack} @self ~onDropCombat
+
+    ####### Headshot interactions
+    - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad
+    - skill{s=headshot_pebble_impact;delay=2} ~onDamaged ?hitbox{h=b_head}
