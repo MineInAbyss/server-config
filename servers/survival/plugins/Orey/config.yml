@@ -1,422 +1,456 @@
 alerts:
   enabled: true
-  prefix: "<gold>You found a hidden vein!"
-
+  prefix: <gold>You found a hidden vein!
 tables:
-  layerone_default:
+  layer1_default:
     mode: WEIGHTED
     drops:
-      - item: minecraft:coal_ore
-        chance: 0.01
-        amount: 3..10
-        place: true
-      - item: minecraft:iron_ore
-        chance: 0.015
-        amount: 1..4
-        place: true
-      - item: minecraft:gravel
-        chance: 0.005
-        amount: 3..12
-  layerone_deepslate:
+    - item: mineinabyss:sunsphere_l1
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.006
+      amount: 1..3
+      place: false
+    - item: iron_ore
+      chance: 0.005
+      amount: 1..7
+      place: true
+    - item: coal_ore
+      chance: 0.01
+      amount: 3..7
+      place: true
+  layer1_deepslate:
     mode: WEIGHTED
     drops:
-      - item: minecraft:deepslate_coal_ore
-        chance: 0.01
-        amount: 3..10
-        place: true
-      - item: minecraft:deepslate_iron_ore
-        chance: 0.015
-        amount: 1..4
-        place: true
-  layertwo_default:
+    - item: mineinabyss:sunsphere_l1
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.006
+      amount: 1..3
+      place: false
+    - item: deepslate_iron_ore
+      chance: 0.005
+      amount: 1..7
+      place: true
+    - item: deepslate_coal_ore
+      chance: 0.01
+      amount: 3..7
+      place: true
+  layer2_default:
     mode: WEIGHTED
     drops:
-      - item: minecraft:coal_ore
-        chance: 0.01
-        amount: 3..10
-        place: true
-      - item: minecraft:iron_ore
-        chance: 0.01
-        amount: 1..7
-        place: true
-      - item: minecraft:gold_ore
-        chance: 0.001
-        amount: 1..3
-        place: true
-      - item: minecraft:emerald_ore
-        chance: 0.004
-        amount: 1..4
-        place: true
-      - item: minecraft:copper_ore
-        chance: 0.015
-        amount: 1..6
-        place: true
-      - item: minecraft:gravel
-        chance: 0.005
-        amount: 3..12
-      - item: minecraft:sand
-        chance: 0.005
-        amount: 3..12
-  layertwo_deepslate:
+    - item: mineinabyss:sunsphere_l2
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.006
+      amount: 1..3
+      place: false
+    - item: iron_ore
+      chance: 0.01
+      amount: 1..7
+      place: true
+    - item: coal_ore
+      chance: 0.01
+      amount: 3..7
+      place: true
+    - item: copper_ore
+      chance: 0.015
+      amount: 2..6
+      place: true
+    - item: gold_ore
+      chance: 0.001
+      amount: 1..3
+      place: true
+    - item: emerald_ore
+      chance: 0.004
+      amount: 1..4
+      place: true
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+    - item: sand
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer2_deepslate:
     mode: WEIGHTED
     drops:
-      - item: minecraft:deepslate_coal_ore
-        chance: 0.01
-        amount: 3..10
-        place: true
-      - item: minecraft:deepslate_iron_ore
-        chance: 0.01
-        amount: 1..7
-        place: true
-      - item: minecraft:deepslate_gold_ore
-        chance: 0.001
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_emerald_ore
-        chance: 0.004
-        amount: 1..4
-        place: true
-      - item: minecraft:deepslate_copper_ore
-        chance: 0.015
-        amount: 1..6
-        place: true
-  layertwo_blackstone:
+    - item: mineinabyss:sunsphere_l2
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.006
+      amount: 1..3
+      place: false
+    - item: deepslate_iron_ore
+      chance: 0.01
+      amount: 1..7
+      place: true
+    - item: deepslate_coal_ore
+      chance: 0.01
+      amount: 3..7
+      place: true
+    - item: deepslate_copper_ore
+      chance: 0.015
+      amount: 2..6
+      place: true
+    - item: deepslate_gold_ore
+      chance: 0.001
+      amount: 1..3
+      place: true
+    - item: deepslate_emerald_ore
+      chance: 0.004
+      amount: 1..4
+      place: true
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+    - item: sand
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer2_blackstone:
     mode: WEIGHTED
     drops:
-      - item: minecraft:gilded_blackstone
-        chance: 0.001
-        amount: 1..3
-        place: true
-  layertwo_netherrack:
+    - item: gilded_blackstone
+      chance: 0.001
+      amount: 1..3
+      place: true
+  layer2_netherrack:
     mode: WEIGHTED
     drops:
-      - item: minecraft:nether_gold_ore
-        chance: 0.001
-        amount: 1..3
-        place: true
-  layerthree_default:
+    - item: nether_gold_ore
+      chance: 0.001
+      amount: 1..3
+      place: true
+  layer3_default:
     mode: WEIGHTED
     drops:
-      - item: minecraft:coal_ore
-        chance: 0.02
-        amount: 3..10
-        place: true
-      - item: minecraft:iron_ore
-        chance: 0.02
-        amount: 1..7
-        place: true
-      - item: minecraft:gold_ore
-        chance: 0.002
-        amount: 1..3
-        place: true
-      - item: minecraft:diamond_ore
-        chance: 0.0005
-        amount: 1..3
-        place: true
-      - item: minecraft:redstone_ore
-        chance: 0.001
-        amount: 1..4
-        place: true
-      - item: minecraft:lapis_ore
-        chance: 0.006
-        amount: 1..3
-        place: true
-      - item: minecraft:amethyst_shard
-        chance: 0.005
-        amount: 2..5
-        place: false
-      - item: minecraft:quartz
-        chance: 0.0015
-        amount: 1..4
-        place: false
-      - item: minecraft:gravel
-        chance: 0.005
-        amount: 3..12
-  layerthree_deepslate:
+    - item: mineinabyss:sunsphere_l3
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.004
+      amount: 1..3
+      place: false
+    - item: iron_ore
+      chance: 0.02
+      amount: 1..7
+      place: true
+    - item: mineinabyss:charcoal_sand_ore
+      chance: 0.003
+      amount: 1..3
+      place: true
+    - item: coal_ore
+      chance: 0.02
+      amount: 3..7
+      place: true
+    - item: gold_ore
+      chance: 0.002
+      amount: 1..3
+      place: true
+    - item: diamond_ore
+      chance: 0.0005
+      amount: 1..3
+      place: true
+    - item: redstone_ore
+      chance: 0.001
+      amount: 2..4
+      place: true
+    - item: lapis_lazuli_ore
+      chance: 0.006
+      amount: 1..3
+      place: true
+    - item: amethyst
+      chance: 0.005
+      amount: 2..5
+      place: false
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer3_deepslate:
     mode: WEIGHTED
     drops:
-      - item: minecraft:deepslate_coal_ore
-        chance: 0.02
-        amount: 3..10
-        place: true
-      - item: minecraft:deepslate_iron_ore
-        chance: 0.02
-        amount: 1..7
-        place: true
-      - item: minecraft:deepslate_gold_ore
-        chance: 0.002
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_diamond_ore
-        chance: 0.0005
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_redstone_ore
-        chance: 0.001
-        amount: 1..4
-        place: true
-      - item: minecraft:deepslate_lapis_ore
-        chance: 0.006
-        amount: 1..3
-        place: true
-  layerthree_blackstone:
+    - item: mineinabyss:sunsphere_l3
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.004
+      amount: 1..3
+      place: false
+    - item: deepslate_iron_ore
+      chance: 0.02
+      amount: 1..7
+      place: true
+    - item: mineinabyss:charcoal_sand_ore
+      chance: 0.003
+      amount: 1..3
+      place: true
+    - item: deepslate_coal_ore
+      chance: 0.02
+      amount: 3..7
+      place: true
+    - item: deepslate_gold_ore
+      chance: 0.002
+      amount: 1..3
+      place: true
+    - item: deepslate_diamond_ore
+      chance: 0.0005
+      amount: 1..3
+      place: true
+    - item: deepslate_redstone_ore
+      chance: 0.001
+      amount: 2..4
+      place: true
+    - item: deepslate_lapis_lazuli_ore
+      chance: 0.006
+      amount: 1..3
+      place: true
+    - item: amethyst
+      chance: 0.005
+      amount: 2..5
+      place: false
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer3_blackstone:
     mode: WEIGHTED
     drops:
-      - item: minecraft:gilded_blackstone
-        chance: 0.002
-        amount: 1..3
-        place: true
-  layerthree_netherrack:
+    - item: gilded_blackstone
+      chance: 0.002
+      amount: 1..3
+      place: true
+  layer3_netherrack:
     mode: WEIGHTED
     drops:
-      - item: minecraft:nether_gold_ore
-        chance: 0.002
-        amount: 1..3
-        place: true
-      - item: minecraft:nether_quartz_ore
-        chance: 0.0015
-        amount: 1..4
-        place: true
-  layerfour_default:
+    - item: nether_gold_ore
+      chance: 0.002
+      amount: 1..3
+      place: true
+    - item: nether_quartz_ore
+      chance: 0.01
+      amount: 1..4
+      place: true
+  layer4_default:
     mode: WEIGHTED
     drops:
-      - item: minecraft:coal_ore
-        chance: 0.02
-        amount: 3..10
-        place: true
-      - item: minecraft:iron_ore
-        chance: 0.03
-        amount: 1..7
-        place: true
-      - item: minecraft:gold_ore
-        chance: 0.003
-        amount: 1..3
-        place: true
-      - item: minecraft:diamond_ore
-        chance: 0.0015
-        amount: 1..3
-        place: true
-      - item: minecraft:redstone_ore
-        chance: 0.002
-        amount: 1..4
-        place: true
-      - item: minecraft:lapis_ore
-        chance: 0.008
-        amount: 1..3
-        place: true
-      - item: minecraft:quartz
-        chance: 0.002
-        amount: 1..4
-        place: false
-      - item: minecraft:gravel
-        chance: 0.0075
-        amount: 3..12
-      - item: minecraft:sand
-        chance: 0.0075
-        amount: 3..12
-  layerfour_deepslate:
+    - item: mineinabyss:sunsphere_l4
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.002
+      amount: 1..3
+      place: false
+    - item: iron_ore
+      chance: 0.03
+      amount: 1..7
+      place: true
+    - item: mineinabyss:charcoal_sand_ore
+      chance: 0.004
+      amount: 1..3
+      place: true
+    - item: mineinabyss:netherite_ore
+      chance: 0.002
+      amount: 1..3
+      place: false
+    - item: coal_ore
+      chance: 0.02
+      amount: 3..7
+      place: true
+    - item: copper_ore
+      chance: 0.005
+      amount: 2..6
+      place: true
+    - item: gold_ore
+      chance: 0.003
+      amount: 1..3
+      place: true
+    - item: diamond_ore
+      chance: 0.0015
+      amount: 1..3
+      place: true
+    - item: redstone_ore
+      chance: 0.002
+      amount: 2..4
+      place: true
+    - item: lapis_lazuli_ore
+      chance: 0.0008
+      amount: 1..3
+      place: true
+    - item: emerald_ore
+      chance: 0.002
+      amount: 1..4
+      place: true
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+    - item: sand
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer4_deepslate:
     mode: WEIGHTED
     drops:
-      - item: minecraft:deepslate_coal_ore
-        chance: 0.02
-        amount: 3..10
-        place: true
-      - item: minecraft:deepslate_iron_ore
-        chance: 0.03
-        amount: 1..7
-        place: true
-      - item: minecraft:deepslate_gold_ore
-        chance: 0.003
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_diamond_ore
-        chance: 0.0015
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_redstone_ore
-        chance: 0.002
-        amount: 1..4
-        place: true
-      - item: minecraft:deepslate_lapis_ore
-        chance: 0.008
-        amount: 1..3
-        place: true
-  layerfour_blackstone:
+    - item: mineinabyss:sunsphere_l4
+      chance: 0.004
+      amount: 1..2
+      place: false
+    - item: mineinabyss:glowstone
+      chance: 0.002
+      amount: 1..3
+      place: false
+    - item: deepslate_iron_ore
+      chance: 0.03
+      amount: 1..7
+      place: true
+    - item: mineinabyss:charcoal_sand_ore
+      chance: 0.004
+      amount: 1..3
+      place: true
+    - item: mineinabyss:netherite_ore
+      chance: 0.002
+      amount: 1..3
+      place: false
+    - item: deepslate_coal_ore
+      chance: 0.02
+      amount: 3..7
+      place: true
+    - item: deepslate_copper_ore
+      chance: 0.005
+      amount: 2..6
+      place: true
+    - item: deepslate_gold_ore
+      chance: 0.003
+      amount: 1..3
+      place: true
+    - item: deepslate_diamond_ore
+      chance: 0.0015
+      amount: 1..3
+      place: true
+    - item: deepslate_redstone_ore
+      chance: 0.002
+      amount: 2..4
+      place: true
+    - item: deepslate_lapis_lazuli_ore
+      chance: 0.0008
+      amount: 1..3
+      place: true
+    - item: deepslate_emerald_ore
+      chance: 0.002
+      amount: 1..4
+      place: true
+    - item: gravel
+      chance: 0.01
+      amount: 3..12
+      place: false
+    - item: sand
+      chance: 0.01
+      amount: 3..12
+      place: false
+  layer4_blackstone:
     mode: WEIGHTED
     drops:
-      - item: minecraft:gilded_blackstone
-        chance: 0.003
-        amount: 1..3
-        place: true
-  layerfour_netherrack:
+    - item: gilded_blackstone
+      chance: 0.003
+      amount: 1..3
+      place: true
+  layer4_netherrack:
     mode: WEIGHTED
     drops:
-      - item: minecraft:nether_gold_ore
-        chance: 0.003
-        amount: 1..3
-        place: true
-      - item: minecraft:nether_quartz_ore
-        chance: 0.002
-        amount: 1..4
-        place: true
-  layerfive_ice:
-    mode: WEIGHTED
-    drops:
-      - item: minecraft:ender_pearl
-        chance: 0.01
-        amount: 1
-  layerfive_default:
-    mode: WEIGHTED
-    drops:
-      - item: minecraft:coal_ore
-        chance: 0.015
-        amount: 3..10
-        place: true
-      - item: minecraft:iron_ore
-        chance: 0.02
-        amount: 1..7
-        place: true
-      - item: minecraft:gold_ore
-        chance: 0.0015
-        amount: 1..3
-        place: true
-      - item: minecraft:diamond_ore
-        chance: 0.003
-        amount: 1..4
-        place: true
-      - item: minecraft:emerald_ore
-        chance: 0.001
-        amount: 1..4
-        place: true
-      - item: minecraft:redstone_ore
-        chance: 0.003
-        amount: 1..4
-        place: true
-      - item: minecraft:lapis_ore
-        chance: 0.004
-        amount: 1..3
-        place: true
-      - item: minecraft:copper_ore
-        chance: 0.0025
-        amount: 1..6
-        place: true
-      - item: minecraft:amethyst_shard
-        chance: 0.0015
-        amount: 2..5
-        place: false
-      - item: minecraft:quartz
-        chance: 0.0015
-        amount: 1..4
-        place: false
-      - item: minecraft:gravel
-        chance: 0.01
-        amount: 3..12
-      - item: minecraft:sand
-        chance: 0.01
-        amount: 3..12
-      - item: minecraft:soul_sand
-        chance: 0.0001
-        amount: 3..6
-  layerfive_deepslate:
-    mode: WEIGHTED
-    drops:
-      - item: minecraft:deepslate_coal_ore
-        chance: 0.015
-        amount: 3..10
-        place: true
-      - item: minecraft:deepslate_iron_ore
-        chance: 0.02
-        amount: 1..7
-        place: true
-      - item: minecraft:deepslate_gold_ore
-        chance: 0.0015
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_diamond_ore
-        chance: 0.003
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_emerald_ore
-        chance: 0.001
-        amount: 1..4
-        place: true
-      - item: minecraft:deepslate_redstone_ore
-        chance: 0.003
-        amount: 1..4
-        place: true
-      - item: minecraft:deepslate_lapis_ore
-        chance: 0.004
-        amount: 1..3
-        place: true
-      - item: minecraft:deepslate_copper_ore
-        chance: 0.0025
-        amount: 1..6
-        place: true
-      - item: minecraft:amethyst_shard
-        chance: 0.0015
-        amount: 2..5
-        place: false
-  layerfive_blackstone:
-    mode: WEIGHTED
-    drops:
-      - item: minecraft:gilded_blackstone
-        chance: 0.0015
-        amount: 1..3
-        place: true
-  layerfive_netherrack:
-    mode: WEIGHTED
-    drops:
-      - item: minecraft:nether_gold_ore
-        chance: 0.0015
-        amount: 1..3
-        place: true
-      - item: minecraft:nether_quartz_ore
-        chance: 0.0015
-        amount: 1..4
-        place: true
-
+    - item: nether_gold_ore
+      chance: 0.003
+      amount: 1..3
+      place: true
+    - item: nether_quartz_ore
+      chance: 0.01
+      amount: 1..4
+      place: true
 regions:
-  layers:
-    layerone:
-      - blocks: [ minecraft:stone, minecraft:cyan_terracotta ]
-        table: layerone_default
-      - blocks: [ minecraft:deepslate, minecraft:cobbled_deepslate ]
-        table: layerone_deepslate
-    layertwo:
-      - blocks: [ minecraft:stone, minecraft:cyan_terracotta, minecraft:white_concrete, minecraft:diorite, minecraft:calcite ]
-        table: layertwo_default
-      - blocks: [ minecraft:deepslate, minecraft:cobbled_deepslate ]
-        table: layertwo_deepslate
-      - blocks: [ minecraft:blackstone ]
-        table: layertwo_blackstone
-      - blocks: [ minecraft:netherrack ]
-        table: layertwo_netherrack
-    layerthree:
-      - blocks: [ minecraft:stone, minecraft:cyan_terracotta, minecraft:diorite, minecraft:white_concrete, minecraft:calcite ]
-        table: layerthree_default
-      - blocks: [ minecraft:deepslate, minecraft:cobbled_deepslate ]
-        table: layerthree_deepslate
-      - blocks: [ minecraft:blackstone ]
-        table: layerthree_blackstone
-      - blocks: [ minecraft:netherrack ]
-        table: layerthree_netherrack
-    layerfour:
-      - blocks: [ minecraft:stone, minecraft:cyan_terracotta, minecraft:diorite, minecraft:white_concrete, minecraft:calcite ]
-        table: layerfour_default
-      - blocks: [ minecraft:deepslate, minecraft:cobbled_deepslate ]
-        table: layerfour_deepslate
-      - blocks: [ minecraft:blackstone ]
-        table: layerfour_blackstone
-      - blocks: [ minecraft:netherrack ]
-        table: layerfour_netherrack
-    layerfive:
-      - blocks: [ minecraft:ice, minecraft:packed_ice, minecraft:blue_ice ]
-        table: layerfive_ice
-      - blocks: [ minecraft:stone, minecraft:cyan_terracotta, minecraft:blue_terracotta, minecraft:green_terracotta ]
-        table: layerfive_default
-      - blocks: [ minecraft:deepslate, minecraft:cobbled_deepslate ]
-        table: layerfive_deepslate
-      - blocks: [ minecraft:blackstone ]
-        table: layerfive_blackstone
-      - blocks: [ minecraft:netherrack ]
-        table: layerfive_netherrack
+  layer1:
+  - blocks:
+    - minecraft:stone
+    - minecraft:cyan_terracotta
+    - minecraft:tuff
+    table: layer1_default
+  - blocks:
+    - minecraft:deepslate
+    - minecraft:cobbled_deepslate
+    table: layer1_deepslate
+  - blocks:
+    - minecraft:blackstone
+    table: layer1_blackstone
+  - blocks:
+    - minecraft:netherrack
+    table: layer1_netherrack
+  layer2:
+  - blocks:
+    - minecraft:stone
+    - minecraft:cyan_terracotta
+    - minecraft:tuff
+    - minecraft:calcite
+    - minecraft:diorite
+    - minecraft:white_concrete
+    table: layer2_default
+  - blocks:
+    - minecraft:deepslate
+    - minecraft:cobbled_deepslate
+    table: layer2_deepslate
+  - blocks:
+    - minecraft:blackstone
+    table: layer2_blackstone
+  - blocks:
+    - minecraft:netherrack
+    table: layer2_netherrack
+  layer3:
+  - blocks:
+    - minecraft:stone
+    - minecraft:cyan_terracotta
+    - minecraft:tuff
+    - minecraft:calcite
+    - minecraft:diorite
+    - minecraft:white_concrete
+    table: layer3_default
+  - blocks:
+    - minecraft:deepslate
+    - minecraft:cobbled_deepslate
+    table: layer3_deepslate
+  - blocks:
+    - minecraft:blackstone
+    table: layer3_blackstone
+  - blocks:
+    - minecraft:netherrack
+    table: layer3_netherrack
+  layer4:
+  - blocks:
+    - minecraft:stone
+    - minecraft:cyan_terracotta
+    - minecraft:tuff
+    - minecraft:calcite
+    - minecraft:diorite
+    - minecraft:white_concrete
+    table: layer4_default
+  - blocks:
+    - minecraft:deepslate
+    - minecraft:cobbled_deepslate
+    table: layer4_deepslate
+  - blocks:
+    - minecraft:blackstone
+    table: layer4_blackstone
+  - blocks:
+    - minecraft:netherrack
+    table: layer4_netherrack
