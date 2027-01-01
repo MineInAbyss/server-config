@@ -1,4 +1,6 @@
-# image and card are post effect layers, card covering the whole right page
+# model is a ModelEngine model, by default the one named like the id. width is what it sweeps when it turns and height how tall it is, in blocks.
+# base is how far its lowest point is above its feet, below 0 for wings that reach under them
+# animation is played on repeat, like walk. Without one the model stands still
 # defaultLayer is shown to players outside every layer
 defaultLayer: layerone
 hostilities:
@@ -7,6 +9,13 @@ hostilities:
   neutral: Neutral
   flying: Flying
   water: Water
+# What a player has to do before they get to know this about a mob, seen or killed this many times. Either is enough
+# entry is its model and where it lives, stats its name, danger, health and drops, lore its description
+unlocks:
+  entry: { seen: 1 }
+  stats: { kills: 1 }
+  lore: { kills: 10 }
+# types is what counts as the mob in game, the MythicMobs mob named like its id when left out
 mobs:
   - id: okibo
     name: Okibo
@@ -17,15 +26,18 @@ mobs:
     health: 40
     drops: [mineinabyss:milk_bucket, mineinabyss:milk_bowl]
     behaviour: Wanders the cliffs of Orth in small herds. Flees when hurt, never fights back.
+    model: { width: 4.5, height: 2.8, hidden: [saddle_1, saddle_2] }
   - id: hammerbeak
     name: Hammerbeak
     color: "#613F0C"
-    layers: [layerone, layertwo]
+    layers: [layerone, layertwo, layerthree, layerfour]
     hostility: flying
     danger: 2
     health: 18
+    types: [mm:hammerbeak, mm:hammerbeakLarge]
     drops: [mineinabyss:hammerbeak_beak, mineinabyss:hammerbeak_feather]
     behaviour: Circles above the first layer and dives at delvers carrying meat. The giant variant defends its nest.
+    model: { width: 8.5, height: 4.0 }
   - id: silkfang
     name: Silkfang
     color: "#696112"
@@ -35,6 +47,7 @@ mobs:
     health: 22
     drops: [mineinabyss:silkfang_eye, mineinabyss:bundle_of_silkfang_silk]
     behaviour: Hides in webs along the cliff walls and bites anything that touches its silk.
+    model: { width: 4.6, height: 2.6 }
   - id: woodcrier
     name: Woodcrier
     color: "#9A1CAD"
@@ -44,6 +57,7 @@ mobs:
     health: 30
     drops: mineinabyss:woodcrier_horn
     behaviour: Screams to call others of its kind before charging. Fight it alone or not at all.
+    model: { width: 6.0, height: 2.8 }
   - id: spiralsquid
     name: Spiralsquid
     color: "#1B91B5"
@@ -53,24 +67,27 @@ mobs:
     health: 8
     drops: mineinabyss:spiralsquid_raw
     behaviour: Drifts in still pools. Harmless and easy to catch.
+    model: { width: 1.2, height: 0.8 }
   - id: corpse_weeper
     name: Corpse-Weeper
     color: "#D12B26"
-    layers: layertwo
+    layers: [layertwo, layerthree]
     hostility: flying
     danger: 3
     health: 35
     drops: [mineinabyss:corpse_weeper_meat_raw, mineinabyss:corpse_weeper_eye, mineinabyss:corpse_weeper_feather]
     behaviour: Mimics cries for help to lure prey into the canopy, then carries it off.
+    model: { width: 10, height: 1.2, base: -1 }
   - id: neritantan
     name: Neritantan
-    color: "#BDBDBD"
+    color: "#6E6A64"
     layers: [layertwo, layerthree]
     hostility: passive
     danger: 1
     health: 7
     drops: mineinabyss:neritantan_meat_raw
     behaviour: Small rodent found around the inverted forest. Good eating, if you can catch one.
+    model: { width: 1.4, height: 0.4 }
   - id: stinger
     name: Stinger
     color: "#03AC13"
@@ -78,8 +95,10 @@ mobs:
     hostility: flying
     danger: 2
     health: 16
+    types: [mm:stinger, mm:stinger2]
     drops: mineinabyss:stinger_horn
     behaviour: Attacks delvers on sight. Its horn carries a mild venom.
+    model: { width: 2.8, height: 1.5 }
   - id: orbpiercer
     name: Orb Piercer
     color: "#C74040"
@@ -89,7 +108,7 @@ mobs:
     health: 180
     drops: [mineinabyss:orb_piercer_face_fragments, mineinabyss:orb_piercer_spike]
     behaviour: Ambush predator of the goblets. Its spikes inject a paralysing toxin. Do not engage without a plan.
-    image: img_orb_piercer
+    model: { width: 12.0, height: 5.9 }
     buttons:
       - label: "Play its cry"
         actions:
@@ -105,4 +124,547 @@ mobs:
     health: 50
     drops: [mineinabyss:onitsuchi_wing_raw, mineinabyss:onitsuchi_egg, mineinabyss:onitsuchi_feather, mineinabyss:onitsuchi_skull]
     behaviour: Flies toward delver to inflict damage upon contact. No additional moves.
-    card: card_onitsuchi
+    model: { width: 6.3, height: 1.6 }
+  - id: beniguma
+    name: Beniguma
+    color: "#824243"
+    layers: layerone
+    hostility: passive
+    danger: 1
+    health: 16
+    drops: mineinabyss:meat_raw
+    behaviour: Hunts Fuwagi in the brush. Runs from delvers, but turns and bites when cornered.
+    model: { width: 1.5, height: 1.0 }
+  - id: bugswarm
+    name: Bug Swarm
+    color: "#02750D"
+    layers: [layerone, layertwo]
+    hostility: flying
+    danger: 1
+    health: 10
+    behaviour: A drifting cloud of insects. It wanders without aim and does no harm.
+    model: { blueprint: bug_swarm, width: 1.7, height: 0.8, base: 1.0 }
+  - id: cyatoria
+    name: Cyatoria
+    color: "#006F84"
+    layers: [layerone, layertwo]
+    hostility: flying
+    danger: 2
+    health: 25
+    drops: [mineinabyss:feather, mineinabyss:meat_bird_raw]
+    behaviour: Patrols the open air and dives at any delver it spots.
+    model: { width: 9.0, height: 8.0, base: -2.5 }
+  - id: demonfish
+    name: Demonfish
+    color: "#146D89"
+    layers: [layerone, layertwo, layerthree, layerfour]
+    hostility: water
+    danger: 2
+    health: 30
+    drops: [mineinabyss:tooth, mineinabyss:meat_fish_raw]
+    behaviour: Lunges at swimmers in sudden bursts. Keep to the shallows when one is near.
+    model: { width: 3.1, height: 0.8 }
+  - id: fuwagi
+    name: Fuwagi
+    color: "#666666"
+    layers: [layerone, layertwo]
+    hostility: passive
+    danger: 1
+    health: 10
+    drops: [mineinabyss:hide_small, mineinabyss:meat_raw]
+    behaviour: Soft and skittish. Bolts from delvers and from the Beniguma and Chimokami that hunt it.
+    model: { width: 1.3, height: 0.6 }
+  - id: mantoyer
+    name: Man-toyer
+    color: "#CF0000"
+    layers: layerone
+    hostility: hostile
+    danger: 2
+    health: 15
+    drops: [mineinabyss:fur, mineinabyss:tooth, mineinabyss:meat_raw]
+    behaviour: Climbs cliff walls and closes in fast. Can raise its guard, so time your strikes.
+    model: { width: 2.4, height: 1.3, base: 0.1 }
+  - id: spittleshrub
+    name: Spittleshrub
+    color: "#696112"
+    layers: [layerone, layertwo, layerfour]
+    hostility: hostile
+    danger: 3
+    health: 35
+    drops: [mineinabyss:fibers, mineinabyss:roots]
+    behaviour: Waits buried among the plants, then springs up and spits at whoever comes close. Shears can take its glow berries.
+    model: { width: 2.4, height: 2.3, hidden: [bone4] }
+  - id: splitjaw
+    name: Splitjaw
+    color: "#9A1CAD"
+    layers: [layerone, layertwo, layerthree]
+    hostility: flying
+    danger: 5
+    health: 90
+    drops: [mineinabyss:meat_large_raw, mineinabyss:splitjaw_scales]
+    behaviour: Rules the open air of the upper layers. Its roar is the only warning before it dashes at you.
+    model: { width: 15.0, height: 3.6, base: -0.4 }
+  - id: vinebinder
+    name: Vinebinder
+    color: "#007400"
+    layers: [layerone, layertwo]
+    hostility: hostile
+    danger: 2
+    health: 20
+    drops: mineinabyss:fibers
+    behaviour: Looks like an ordinary plant until its vines lash out.
+    model: { width: 0.8, height: 1.4 }
+  - id: vineblaster
+    name: Vineblaster
+    color: "#007400"
+    layers: [layerone, layertwo]
+    hostility: hostile
+    danger: 2
+    health: 16
+    drops: mineinabyss:fibers
+    behaviour: Rooted in place, but it shoots at delvers from a distance. Get close or get behind cover.
+    model: { width: 1.1, height: 1.5 }
+  - id: vinepoofer
+    name: Vinepoofer
+    color: "#007400"
+    layers: [layerone, layertwo]
+    hostility: hostile
+    danger: 1
+    health: 20
+    drops: mineinabyss:fibers
+    behaviour: Rooted in place. Bursts into a cloud when a delver walks by.
+    model: { width: 0.8, height: 1.5 }
+  - id: amanojaku
+    name: Amanojaku
+    color: "#0E7171"
+    layers: layertwo
+    hostility: water
+    danger: 1
+    health: 35
+    drops: mineinabyss:meat_fish_raw
+    behaviour: A shy swimmer of the second layer. Darts away from anything that comes toward it.
+    model: { width: 4.5, height: 1.5, base: -0.7 }
+  - id: billabonk
+    name: Billabonk
+    color: "#9D3CA7"
+    layers: layertwo
+    hostility: passive
+    danger: 1
+    health: 20
+    drops: [mineinabyss:undye, mineinabyss:meat_raw]
+    behaviour: Hops around the forest floor and minds its own business. Terrified of fire.
+    model: { width: 1.5, height: 0.6 }
+  - id: chimokami
+    name: Chimokami
+    color: "#006E6E"
+    layers: layertwo
+    hostility: neutral
+    danger: 2
+    health: 30
+    drops: mineinabyss:meat_raw
+    behaviour: Stalks Fuwagi and ignores delvers until one strikes it.
+    model: { width: 2.4, height: 1.2 }
+  - id: croaker
+    name: Croaker
+    color: "#656565"
+    layers: [layertwo, layerthree, layerfour]
+    hostility: hostile
+    danger: 4
+    health: 90
+    types: [mm:croaker_green, mm:croaker_blue, mm:croaker_yellow]
+    behaviour: Big, heavy and hard to put down. It rams, spits and hunts delvers on sight.
+    model: { blueprint: croaker_green, width: 2.5, height: 2.2, base: -0.3 }
+  - id: dosetori
+    name: Dosetori
+    color: "#38714F"
+    layers: [layertwo, layerthree]
+    hostility: flying
+    danger: 3
+    health: 30
+    drops: [mineinabyss:bone, mineinabyss:hide, mineinabyss:meat_bird_raw]
+    behaviour: Fast on the wing and quick to attack any delver it sees.
+    model: { width: 3.6, height: 1.1, base: 0.3 }
+  - id: hisoishi
+    name: Hisoishi
+    color: "#303E77"
+    layers: [layertwo, layerthree]
+    hostility: neutral
+    danger: 2
+    health: 30
+    drops: mineinabyss:shell
+    behaviour: Calm enough to carry a saddle and a rider. Hits back hard when attacked.
+    model: { width: 3.1, height: 2.0, hidden: [straps, saddle] }
+  - id: ikenosuke
+    name: Ikenosuke
+    color: "#0E7171"
+    layers: [layertwo, layerthree, layerfour]
+    hostility: water
+    danger: 1
+    health: 12
+    drops: mineinabyss:meat_fish_raw
+    behaviour: A small fish that flees at the first ripple.
+    model: { width: 2.2, height: 0.3 }
+  - id: inbyo
+    name: Inbyo
+    color: "#656B26"
+    layers: layertwo
+    hostility: hostile
+    danger: 3
+    health: 30
+    drops: [mineinabyss:fur, mineinabyss:meat_raw]
+    behaviour: Keeps its distance and throws its own dung, then claws at anyone who gets close.
+    model: { width: 3.1, height: 3.2 }
+  - id: kazuraelder
+    name: Kazura Squid
+    color: "#006F84"
+    layers: [layertwo, layerthree, layerfour]
+    hostility: flying
+    danger: 1
+    health: 25
+    drops: mineinabyss:undye
+    behaviour: A full grown Kazura that has left the water to drift through the air. Harmless.
+    model: { blueprint: kazura_elder, width: 5.4, height: 5.5, base: -3.5 }
+  - id: ottobas
+    name: Ottobas
+    color: "#656565"
+    layers: layertwo
+    hostility: hostile
+    danger: 4
+    health: 90
+    drops: [mineinabyss:bone, mineinabyss:meat_large_raw]
+    behaviour: Roams the forest and charges delvers it finds. Step aside, do not try to outrun it.
+    model: { width: 6.7, height: 2.5 }
+  - id: pupacarrier
+    name: Pupa Carrier
+    color: "#02750D"
+    layers: [layertwo, layerthree, layerfour, layerfive]
+    hostility: flying
+    danger: 1
+    health: 50
+    types: [mm:pupacarrier_base, mm:pupacarrier_glow, mm:pupacarrier_snow, mm:pupacarrier_poison]
+    behaviour: Floats along with its pupae and pays delvers no mind.
+    model: { blueprint: pupa_carrier_base, width: 3.6, height: 2.1, base: 0.7 }
+  - id: rockwalker
+    name: Rockwalker
+    color: "#9A5100"
+    layers: [layertwo, layerthree]
+    hostility: neutral
+    danger: 3
+    health: 60
+    drops: [mineinabyss:meat_raw, mineinabyss:rockwalker_mandible]
+    behaviour: Curious about delvers and sometimes playful. Calls for backup when it is badly hurt.
+    model: { width: 3.8, height: 0.8 }
+  - id: rohana
+    name: Rohana
+    color: "#6C19BF"
+    layers: [layertwo, layerfour]
+    hostility: flying
+    danger: 1
+    health: 10
+    behaviour: Drifts through the air and is always drawn toward water.
+    model: { width: 0.5, height: 0.3 }
+  - id: tesuchi
+    name: Tesuchi
+    color: "#007700"
+    layers: layertwo
+    hostility: passive
+    danger: 1
+    health: 20
+    drops: mineinabyss:undye
+    behaviour: Hides in plain sight by blending in with its surroundings. Flees once it is found.
+    model: { width: 3.4, height: 0.7 }
+  - id: buroguro
+    name: Buroguro
+    color: "#0B760A"
+    layers: layerthree
+    hostility: flying
+    danger: 2
+    health: 32
+    behaviour: Wanders the air peacefully. Only fights whoever hurt it first.
+    model: { width: 3.2, height: 2.1, base: 0.4 }
+  - id: daikonchu
+    name: Daikonchu
+    color: "#97551B"
+    layers: layerthree
+    hostility: neutral
+    danger: 3
+    health: 80
+    drops: [mineinabyss:silk, mineinabyss:meat_raw]
+    behaviour: A large climbing insect that guards its ground against delvers.
+    model: { width: 4.3, height: 2.3, base: -0.4 }
+  - id: kakatsumuri
+    name: Kakatsumuri
+    color: "#2B4FFF"
+    layers: layerthree
+    hostility: passive
+    danger: 1
+    health: 5
+    drops: mineinabyss:shell
+    behaviour: A slow snail with a brittle shell. It has no way to defend itself.
+    model: { width: 0.8, height: 0.3 }
+  - id: madokajack
+    name: Madokajack
+    color: "#1C439E"
+    layers: layerthree
+    hostility: flying
+    danger: 4
+    health: 40
+    drops: [mineinabyss:bone, mineinabyss:meat_bird_raw]
+    behaviour: Hunts the open shaft of the Great Fault and strikes hard at anyone climbing it.
+    model: { width: 3.1, height: 0.4 }
+  - id: rinsipede
+    name: Rinsipede
+    color: "#666600"
+    layers: layerthree
+    hostility: passive
+    danger: 1
+    health: 20
+    behaviour: A gentle, many legged wanderer. It never attacks.
+    model: { width: 2.8, height: 0.4 }
+  - id: sakuranbo
+    name: Sakuranbo
+    color: "#8A5C00"
+    layers: layerthree
+    hostility: passive
+    danger: 1
+    health: 10
+    drops: mineinabyss:roots
+    behaviour: Scurries off when a delver steps into view. Known for the roots it leaves behind.
+    model: { width: 1.1, height: 0.5 }
+  - id: shardboar
+    name: Shard Boar
+    color: "#303E77"
+    layers: layerthree
+    hostility: neutral
+    danger: 2
+    health: 50
+    drops: mineinabyss:meat_raw
+    behaviour: Grazes in peace, but gores anyone who attacks it.
+    model: { blueprint: shard_boar, width: 0.9, height: 0.7 }
+  - id: squidfly
+    name: Squidfly
+    color: "#85512E"
+    layers: layerthree
+    hostility: flying
+    danger: 2
+    health: 16
+    drops: mineinabyss:brain_raw
+    behaviour: Looks like a squid and flies like a wasp. Attacks delvers on sight.
+    model: { width: 2.9, height: 2.6, base: -0.5 }
+  - id: tenkoume
+    name: Tenkoume
+    color: "#0E7171"
+    layers: [layerthree, layerfive]
+    hostility: water
+    danger: 1
+    health: 15
+    drops: mineinabyss:meat_fish_raw
+    behaviour: A timid fish that keeps well away from swimmers.
+    model: { width: 1.7, height: 0.7 }
+  - id: virinsipede
+    name: Virinsipede
+    color: "#C02C2C"
+    layers: layerthree
+    hostility: hostile
+    danger: 5
+    health: 150
+    drops: mineinabyss:virinsipede_antlers
+    behaviour: Burrows under the rock and bursts out beneath its prey. Keep moving when the ground goes quiet.
+    model: { width: 6.6, height: 3.0 }
+  - id: yomotsubi
+    name: Yomotsubi
+    color: "#9C0F2C"
+    layers: layerthree
+    hostility: hostile
+    danger: 3
+    health: 40
+    drops: mineinabyss:meat_raw
+    behaviour: Clings to the cliff walls and beats its wings to blast delvers off the edge with air.
+    model: { width: 1.2, height: 0.8 }
+  - id: fukaiasai
+    name: Fukaiasai
+    color: "#556783"
+    layers: [layerfour, layerfive]
+    hostility: water
+    danger: 1
+    health: 10
+    behaviour: A faintly glowing jellyfish of the deeper layers. Keeps away from swimmers.
+    model: { width: 0.9, height: 0.9, base: -0.5 }
+  - id: hagamizukin
+    name: Hagamizukin
+    color: "#0B6623"
+    layers: layerfour
+    hostility: water
+    danger: 3
+    health: 50
+    drops: [mineinabyss:tooth, mineinabyss:meat_fish_raw]
+    behaviour: A predator of the fourth layer's waters. Charges swimmers in quick bursts.
+    model: { width: 2.9, height: 1.4 }
+  - id: hashofu
+    name: Hashofu
+    color: "#454545"
+    layers: [layerfour, layerfive]
+    hostility: flying
+    danger: 1
+    health: 20
+    drops: mineinabyss:meat_raw
+    behaviour: Glides quietly through the deep layers and keeps close to water.
+    model: { width: 1.5, height: 0.5 }
+  - id: horncrier
+    name: Horncrier
+    color: "#9A1CAD"
+    layers: [layerfour, layerfive]
+    hostility: hostile
+    danger: 4
+    health: 60
+    drops: [mineinabyss:bone, mineinabyss:fur, mineinabyss:meat_large_raw]
+    behaviour: The Woodcrier's larger kin. Calls others to its side and charges. Its wool can be sheared.
+    model: { width: 5.8, height: 3.0 }
+  - id: kazura
+    name: Kazura
+    color: "#416D6B"
+    layers: layerfour
+    hostility: water
+    danger: 1
+    health: 5
+    behaviour: A young Kazura. Squirts at whatever hurts it and swims off.
+    model: { blueprint: kazura_young, width: 1.6, height: 0.4 }
+  - id: makihige
+    name: Makihige
+    color: "#AB4400"
+    layers: [layerfour, layerfive]
+    hostility: water
+    danger: 1
+    health: 60
+    drops: [mineinabyss:hide, mineinabyss:shell]
+    behaviour: Lives in a tough shell that has to be broken before it can be hurt. Shuffles away from delvers.
+    model: { width: 6.3, height: 2.3 }
+  - id: shroombear
+    name: Shroombear
+    color: "#85562D"
+    layers: layerfour
+    hostility: passive
+    danger: 1
+    health: 80
+    drops: [mineinabyss:hide_small, mineinabyss:meat_raw]
+    behaviour: Carries mushrooms on its back that can be sheared off. It panics if you take them.
+    model: { width: 3.6, height: 1.9 }
+  - id: swarmshocker
+    name: Swarmshocker
+    color: "#1362CA"
+    layers: [layerfour, layerfive]
+    hostility: hostile
+    danger: 3
+    health: 20
+    drops: mineinabyss:undye
+    behaviour: Glows faintly and gives off electric shocks, more so when hurt.
+    model: { width: 1.1, height: 1.0, base: 0.9 }
+  - id: tachikatana
+    name: Tachikatana
+    color: "#007070"
+    layers: [layerfour, layerfive]
+    hostility: hostile
+    danger: 5
+    health: 220
+    drops: mineinabyss:tachikatana_claw
+    behaviour: Sends out blades and shockwaves, and heals with every kill. Do not face it with a wounded party.
+    model: { width: 5.1, height: 3.8, base: -0.5 }
+  - id: abyssstrider
+    name: Abyss Strider
+    color: "#0B6623"
+    layers: layerfive
+    hostility: water
+    danger: 3
+    health: 50
+    behaviour: Hunts the waters of the fifth layer and rushes swimmers from below.
+    model: { blueprint: abyss_strider, width: 2.5, height: 1.9 }
+  - id: abyssal_snail
+    name: Abyssal Snail
+    color: "#785F34"
+    layers: layerfive
+    hostility: passive
+    danger: 1
+    health: 40
+    drops: mineinabyss:shell
+    behaviour: A giant snail that can be saddled and ridden. Pulls away from delvers it does not know.
+    model: { width: 3.4, height: 2.7, hidden: [saddle] }
+  - id: chikyuoebi
+    name: Chikyuoebi
+    color: "#486E5F"
+    layers: layerfive
+    hostility: hostile
+    danger: 4
+    health: 85
+    drops: mineinabyss:roots
+    behaviour: Lies buried and strikes when something walks over it. Hitting it as it emerges breaks its attack.
+    model: { width: 5.4, height: 3.3 }
+  - id: edusan
+    name: Edusan
+    color: "#800080"
+    layers: layerfive
+    hostility: water
+    danger: 1
+    health: 80
+    drops: [mineinabyss:meat_fish_raw, mineinabyss:edusan_scale]
+    behaviour: A huge, peaceful swimmer of the Sea of Corpses. Prized for its scales.
+    model: { width: 9.0, height: 9.0, base: -1.5 }
+  - id: hisomukuro
+    name: Hisomukuro
+    color: "#73644F"
+    layers: layerfive
+    hostility: water
+    danger: 4
+    health: 80
+    drops: [mineinabyss:bone, mineinabyss:hisomukuro_rib]
+    behaviour: Lurks beneath the surface, charges and grabs hold of its prey.
+    model: { width: 7.6, height: 3.7 }
+  - id: kagi_tachikiri
+    name: Kagi-Tachikiri
+    color: "#5164A1"
+    layers: layerfive
+    hostility: flying
+    danger: 4
+    health: 50
+    drops: mineinabyss:kagi_tachikiri_pincer
+    behaviour: Circles overhead and spits venom before it closes in with its pincers.
+    model: { width: 2.1, height: 1.6 }
+  - id: spikewalker
+    name: Spikewalker
+    color: "#755237"
+    layers: layerfive
+    hostility: passive
+    danger: 2
+    health: 40
+    drops: mineinabyss:spikewalker_spike
+    behaviour: Never attacks, but its spikes hurt anyone who stands too close or hits it by hand.
+    model: { width: 1.2, height: 0.6 }
+  - id: swarmhoarder
+    name: Swarmhoarder
+    color: "#1362CA"
+    layers: layerfive
+    hostility: hostile
+    danger: 4
+    health: 70
+    drops: [mineinabyss:parasite, mineinabyss:undye]
+    behaviour: Bursts into Swarmshockers when it dies. Save some strength for what comes after.
+    model: { width: 1.8, height: 2.8, base: 0.4 }
+  - id: titanjaw
+    name: Titanjaw
+    color: "#3C3B4A"
+    layers: layerfive
+    hostility: neutral
+    danger: 3
+    health: 60
+    drops: [mineinabyss:bone, mineinabyss:hide, mineinabyss:meat_raw]
+    behaviour: Peaceful until provoked. Calls others of its kind when it is attacked.
+    model: { width: 3.3, height: 1.0 }
+  - id: uibuta
+    name: Uibuta
+    color: "#8F2222"
+    layers: layerfive
+    hostility: hostile
+    danger: 4
+    health: 70
+    drops: [mineinabyss:bone, mineinabyss:tooth, mineinabyss:meat_large_raw]
+    behaviour: Winds up and charges at delvers on sight. Wait for the charge, then step aside.
+    model: { width: 3.2, height: 1.6 }

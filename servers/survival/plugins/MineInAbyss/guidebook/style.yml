@@ -48,7 +48,7 @@ layout:
   tabSpacing: 0.03
   tabOverlap: 0.03
   slotGap: 0.01
-  mobsPerPage: 6
+  mobsPerPage: 9
   placesTop: 0.1
   scrollMargin: 0.01
   profile:
@@ -79,17 +79,6 @@ layout:
     galleryColumns: 3
     galleryGap: 0.011
     scrollbar: { x: 0.928, y: 0.108, w: 0.02, h: 0.787 }
-  # Where a card image sits, its height follows the texture
-  card:
-    x: 0.515
-    y: 0.1
-    w: 0.43
-    # The first of the drops painted on the card, the others follow to its right in the order of the mob's drops
-    dropSlot:
-      x: 0.535
-      y: 0.705
-      w: 0.0326
-      h: 0.078
   mapIcons:
     gap: 0.008
     width: 0.03
