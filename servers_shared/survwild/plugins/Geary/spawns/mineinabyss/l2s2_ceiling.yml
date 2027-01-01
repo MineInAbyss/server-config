@@ -7,8 +7,6 @@ l2s2_ceiling_air:
     - maxNearby:
         amount: 3
     - gapBelow: 10..600
-l2s2_ceiling_wtr:
-  regions: [l2s2_ceiling]
 l2s2_ceiling_gnd_pas:
   regions: [l2s2_ceiling]
   position: GROUND

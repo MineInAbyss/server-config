@@ -1,0 +1,22 @@
+# Spawn Template:
+l0s1_gnd_pas:
+  regions: [layer0]
+  position: GROUND
+  amount: 1-2
+  spread: 5
+  ySpread: 1
+  conditions:
+    - blockBelow:
+        allow: ["#sniffer_diggable_block", moss_carpet]
+
+# AIR
+
+# WTR
+
+# GND
+l0s1_gnd_okibo:
+  inherit: l0s1_gnd_pas
+  type: mm:okibo
+  priority: 1
+  amount: 1
+l0s1_gnd_beniguma: { inherit: l0s1_gnd_pas, type: mm:beniguma, priority: 1 }

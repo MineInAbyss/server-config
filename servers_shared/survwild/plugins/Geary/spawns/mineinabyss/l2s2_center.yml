@@ -7,8 +7,6 @@ l2s2_center_air:
     - maxNearby:
         amount: 3
     - gapBelow: 10..600
-l2s2_center_wtr:
-  regions: [l2s2_floor_center]
 l2s2_center_gnd_pas:
   regions: [l2s2_floor_center]
   position: GROUND

@@ -1,0 +1,29 @@
+# Spawn Template:
+l3s3_hot_air:
+  regions: [l3s3]
+  position: AIR
+  spread: 15
+  ySpread: 15
+  conditions:
+    - gap: 6..600
+    - gapBelow: 8..600
+
+# AIR
+l3s3_hot_air_dosetori: { inherit: l3s3_hot_air, type: mm:dosetori, priority: 2 }
+l3s3_hot_air_madokajack: { inherit: l3s3_hot_air, type: mm:madokajack, priority: 1 }
+l3s3_hot_air_splitjaw:
+  inherit: l3s3_hot_air
+  type: mm:splitjaw
+  priority: 1
+  amount: 1
+
+# WTR
+
+# GND
+l3s3_hot_gnd_himushi: { inherit: l3s3_hot_gnd_hos, type: mm:himushi, priority: 2 }
+l3s3_hot_gnd_rinsipede: { inherit: l3s3_hot_gnd_pas, type: mm:rinsipede, priority: 2 }
+l3s3_hot_gnd_virinsipede:
+  inherit: l3s3_hot_gnd_hos
+  type: mm:virinsipede
+  priority: 1.5
+  amount: 1

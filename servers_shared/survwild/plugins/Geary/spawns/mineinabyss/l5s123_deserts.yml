@@ -1,0 +1,54 @@
+# Spawn Template:
+l5s123_deserts_air:
+  regions: [l5s1_reddesert, l5s3_idodesert ]
+  position: AIR
+  conditions:
+    - gap: 8..600
+    - gapBelow: 12..600
+l5s123_deserts_wtr:
+  regions: [l5s1_reddesert, l5s3_idodesert ]
+  position: WATER
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l5s123_deserts_gnd_pas:
+  regions: [l5s1_reddesert, l5s3_idodesert ]
+  position: GROUND
+  amount: 1-2
+  spread: 5
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 5
+l5s123_deserts_gnd_hos:
+  regions: [l5s1_reddesert, l5s3_idodesert ]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
+
+# AIR
+l5s123_deserts_air_onitsuchi: { inherit: l5s123_deserts_air, type: mm:onitsuchi, priority: 2 }
+l5s123_deserts_air_hashofu: { inherit: l5s123_deserts_air, type: mm:hashofu, priority: 2 }
+
+# WTR
+
+# GND
+l5s123_deserts_gnd_swarmshocker: { inherit: l5s123_deserts_gnd_hos, type: mm:swarmshocker, priority: 2 }
+l5s123_deserts_gnd_swarmhoarder: { inherit: l5s123_deserts_gnd_hos, type: mm:swarmhoarder, priority: 2 }
+l5s123_deserts_gnd_chikyuoebi: { inherit: l5s123_deserts_gnd_hos, type: mm:chikyuoebi, priority: 2 }
+l5s123_deserts_gnd_kagi_tachikiri: { inherit: l5s123_deserts_gnd_hos, type: mm:kagi_tachikiri, priority: 3 }
+l5s123_deserts_gnd_ikonia: { inherit: l5s123_deserts_gnd_pas, type: mm:ikonia, priority: 1 }
+l5s123_deserts_gnd_spikewalker: { inherit: l5s123_deserts_gnd_pas, type: mm:spikewalker, priority: 2 }
+l5s123_deserts_gnd_tachikatana:
+  inherit: l5s123_deserts_gnd_hos
+  type: mm:tachikatana
+  priority: 2
+  amount: 1

@@ -35,6 +35,15 @@ l5s3_gnd_hos:
         amount: 4
     - blockBelow:
         allow: ["#sculk_replaceable_world_gen", moss_carpet]
+l5s3_snw:
+  regions: [l5s3]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: [“#snow”, snow_carpet]
 
 # AIR
 l5s3_air_onitsuchi: { inherit: l5s3_air, type: mm:onitsuchi, priority: 0.5 }

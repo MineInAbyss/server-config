@@ -1,0 +1,50 @@
+# Spawn Template:
+l4s3_fortune_field_air:
+  regions: [l4s3_fortune_field]
+  position: AIR
+  conditions:
+    - gap: 8..600
+    - gapBelow: 12..600
+l4s3_fortune_field_wtr:
+  regions: [l4s3_fortune_field]
+  position: WATER
+  amount: 1-3
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 5
+    - isSourceLiquid: { }
+    - waterDepth: 2..600
+l4s3_fortune_field_gnd_pas:
+  regions: [l4s3_fortune_field]
+  position: GROUND
+  amount: 1-2
+  spread: 5
+  ySpread: 1
+  conditions:
+    - maxNearby:
+        amount: 5
+l4s3_fortune_field_gnd_hos:
+  regions: [l4s3_fortune_field]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
+
+# AIR
+l4s3_fortune_field_air_hammerbeakLarge:
+  inherit: l4s3_fortune_field_air
+  type: mm:hammerbeakLarge
+  priority: 2
+  amount: 1
+l4s3_fortune_field_air_onitsuchi: { inherit: l4s3_fortune_field_air, type: mm:onitsuchi, priority: 2 }
+l4s3_fortune_field_air_hashofu: { inherit: l4s3_fortune_field_air, type: mm:hashofu, priority: 2 }
+
+# WTR
+
+# GND
+l4s3_fortune_field_gnd_kuongatari: { inherit: l4s3_fortune_field_gnd_hos, type: mm:kuongatari, priority: 6 }
+l4s3_fortune_field_gnd_stinger: { inherit: l4s3_fortune_field_gnd_hos, type: mm:stinger, priority: 2 }

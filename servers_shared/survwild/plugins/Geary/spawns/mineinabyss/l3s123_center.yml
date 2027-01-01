@@ -9,12 +9,6 @@ l3s123_center_air:
     - maxNearby:
         amount: 2
     - gapBelow: 8..600
-l3s123_center_wtr:
-  regions: [l3s2_center, l3s3_center]
-l3s123_center_gnd_pas:
-  regions: [l3s2_center, l3s3_center]
-l3s123_center_gnd_hos:
-  regions: [l3s2_center, l3s3_center]
 
 # AIR
 l3s123_center_air_dosetori: { inherit: l3s123_center_air, type: mm:dosetori, priority: 2 }

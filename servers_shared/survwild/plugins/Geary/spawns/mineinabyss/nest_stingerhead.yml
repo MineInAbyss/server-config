@@ -1,0 +1,21 @@
+# Spawn Template:
+nest_stingerhead_gnd_hos:
+  regions: [l5s1_nest_stingerhead_reddesert, l5s2_nest_stingerhead_icecave, l5s3_nest_stingerhead_idodesert, l5s3_nest_stingerhead_snowcave]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: [soul_soil, soul_sand, diorite, white_concrete_powder, powder_snow, blackstone, stone, dead_brain_coral_block, dead_fire_coral_block, deepslate, basalt, andesite, brown_terracotta, gray_terracotta, polished_deepslate]
+
+# AIR
+
+# WTR
+
+# GND
+nest_stingerhead_gnd_stingerhead:
+  inherit: nest_stingerhead_gnd_pas
+  type: mm:stingerhead
+  priority: 1
+  amount: 1-3

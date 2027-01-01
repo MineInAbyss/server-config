@@ -1,0 +1,23 @@
+# Spawn Template:
+nest_silkfang_gnd_hos:
+  regions: [l2s1_nest_silkfang_a, l2s1_nest_silkfang_b]
+  position: GROUND
+  spread: 5
+  conditions:
+    - maxNearby:
+        amount: 4
+    - blockBelow:
+        allow: ["#sculk_replaceable_world_gen", moss_carpet]
+
+# AIR
+
+# WTR
+
+# GND
+nest_silkfang_gnd_silkfang:
+  inherit: nest_silkfang_gnd_hos
+  type: mm:silkfang
+  priority: 3
+  amount: 1
+nest_silkfang_gnd_bugswarm: { inherit: nest_silkfang_gnd_hos, type: mm:bugswarm, priority: 1 }
+nest_silkfang_gnd_stinger: { inherit: nest_silkfang_gnd_hos, type: mm:stinger, priority: 1 }
