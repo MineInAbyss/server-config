@@ -1,4 +1,6 @@
-# model is a ModelEngine model, by default the one named like the id. width is what it sweeps when it turns and height how tall it is, in blocks.
+# model is a ModelEngine model, blueprint names it when it is not named like the id
+# width is what it sweeps when it turns and height how tall it is, in blocks
+# hidden lists bones to leave out, like a saddle
 # base is how far its lowest point is above its feet, below 0 for wings that reach under them
 # animation is played on repeat, like walk. Without one the model stands still
 # defaultLayer is shown to players outside every layer
@@ -16,7 +18,7 @@ unlocks:
   stats: { kills: 1 }
   lore: { kills: 10 }
 # A mob in the gallery is blurred until its stats are unlocked, and dark too until its entry is
-# A creature is recorded once all of its unlocks are met, and gets a checkmark in the gallery
+# A creature is recorded once all of its unlocks are met, and gets a stamp in the gallery
 # count is above the lines on the left page, complete takes its place at 100%
 # seal is the hover text of the seal a complete layer gets. color is the line over every layer
 completion:
@@ -369,7 +371,7 @@ mobs:
     health: 60
     drops: [mineinabyss:meat_raw, mineinabyss:rockwalker_mandible]
     behaviour: Curious about delvers and sometimes playful. Calls for backup when it is badly hurt.
-    model: { width: 3.8, height: 0.8 }
+    model: { width: 3.8, height: 0.8, hidden: [saddle, bind] }
   - id: rohana
     name: Rohana
     color: "#6C19BF"
@@ -564,7 +566,7 @@ mobs:
     health: 80
     drops: [mineinabyss:hide_small, mineinabyss:meat_raw]
     behaviour: Carries mushrooms on its back that can be sheared off. It panics if you take them.
-    model: { width: 3.6, height: 1.9 }
+    model: { width: 3.6, height: 1.9, hidden: [saddle] }
   - id: swarmshocker
     name: Swarmshocker
     color: "#1362CA"

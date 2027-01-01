@@ -949,11 +949,6 @@ emotes:
     texture: mineinabyss:ui/mia_guidebook/guidebook_checkbox_checked.png
     height: 9
     ascent: 8
-  - id: guidebook_checkmark
-    font: mineinabyss:mia_guidebook
-    texture: mineinabyss:ui/mia_guidebook/guidebook_checkmark.png
-    height: 8
-    ascent: 7
   - id: guidebook_progress_fill
     font: mineinabyss:mia_guidebook
     texture: mineinabyss:ui/mia_guidebook/guidebook_progress_fill.png
@@ -975,6 +970,11 @@ emotes:
     texture: mineinabyss:ui/mia_guidebook/guidebook_locked.png
     height: 14
     ascent: 14
+  - id: guidebook_stamp
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_stamp.png
+    height: 108
+    ascent: 108
   - id: guidebook_scroll_line
     font: mineinabyss:mia_guidebook
     texture: mineinabyss:ui/mia_guidebook/guidebook_scroll_line.png

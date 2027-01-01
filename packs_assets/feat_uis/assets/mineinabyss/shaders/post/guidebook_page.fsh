@@ -43,6 +43,8 @@ layout(std140) uniform OverlayConfig {
     float ClipFade;
     float BlurredFrom;
     float ContentBlur;
+    float InkTo;
+    float Ink;
 };
 
 layout(location = 0) in vec2 texCoord;
@@ -88,7 +90,14 @@ vec3 paint(vec3 paper, vec2 local) {
     return mix(paper, painted, wear(local * size, size));
 }
 
-// Blurs only what is drawn from BlurredFrom to BehindPage, and leaves out what the cursor or a tooltip covers
+// Depth is reversed and cleared to 0
+float distanceAt(vec2 at) {
+    float depth = texture(DepthSampler, at).r;
+    return depth > 0.0 ? Near / depth : 1.0e9;
+}
+
+// Blurs only what is drawn from BlurredFrom to BehindPage, and leaves out what the cursor or a tooltip covers.
+// ContentBlur is the standard deviation in page heights, which is two strides
 vec4 blurred(vec2 at, float k) {
     vec2 stride = vec2(ContentBlur * Scale * 0.5 * OutSize.y) / OutSize;
     vec3 color = vec3(0.0);
@@ -97,8 +106,7 @@ vec4 blurred(vec2 at, float k) {
     for (int x = -5; x <= 5; x++) {
         for (int y = -5; y <= 5; y++) {
             vec2 sampled = at + vec2(x, y) * stride;
-            float depth = texture(DepthSampler, sampled).r;
-            float dist = depth > 0.0 ? Near / depth : 1.0e9;
+            float dist = distanceAt(sampled);
             if (dist < BlurredFrom * k) continue;
             float weight = exp(-float(x * x + y * y) / 8.0);
             total += weight;
@@ -110,14 +118,35 @@ vec4 blurred(vec2 at, float k) {
     return covered > 0.0 ? vec4(color / covered, covered / total) : vec4(0.0);
 }
 
+// Color and cover of the translucent text here, which text.fsh draws on every other pixel
+vec4 inkAt(vec2 at, float k) {
+    const vec2 AROUND[4] = vec2[](vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0));
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 4; i++) {
+        vec2 beside = at + AROUND[i] / OutSize;
+        float dist = distanceAt(beside);
+        if (dist > NearCutoff * k && dist < InkTo * k) sum += vec4(texture(InSampler, beside).rgb, 1.0);
+    }
+    return sum.a > 0.0 ? vec4(sum.rgb / sum.a, sum.a / 4.0 * Ink) : vec4(0.0);
+}
+
 void main() {
-    vec3 raw = texture(InSampler, texCoord).rgb;
-    // Depth is reversed and cleared to 0
-    float depth = texture(DepthSampler, texCoord).r;
-    float dist = depth > 0.0 ? Near / depth : 1.0e9;
     vec4 fitInfo = texture(ScrollSampler, vec2(0.75, 0.5));
     bool known = fitInfo.b > 0.5;
     float k = known ? (fitInfo.r * 255.0 + fitInfo.g) / 255.0 : 1.0;
+    vec3 raw = texture(InSampler, texCoord).rgb;
+    float dist = distanceAt(texCoord);
+    vec4 ink = vec4(0.0);
+    if (Ink > 0.0 && dist > NearCutoff * k) {
+        if (dist < InkTo * k) {
+            ink = vec4(raw, Ink);
+            vec2 behind = texCoord + vec2(1.0, 0.0) / OutSize;
+            raw = texture(InSampler, behind).rgb;
+            dist = distanceAt(behind);
+        } else {
+            ink = inkAt(texCoord, k);
+        }
+    }
     // Without a measured k the floor could land behind content the server pulled in
     float floorDist = known ? ContentNear * k : 0.0;
     float screenAspect = OutSize.x / OutSize.y;
@@ -153,17 +182,18 @@ void main() {
             element = false;
         }
     }
+    bool inClip = page.y >= clip.x && page.y <= clip.y;
+    bool rightPage = page.x >= 0.5 && page.x <= 1.0;
     bool sharp = element && dist < BlurredFrom * k;
-    if (ContentBlur > 0.0 && !sharp && page.x >= 0.5 && page.x <= 1.0 && page.y >= clip.x && page.y <= clip.y) {
-        vec4 soft = blurred(texCoord, k);
-        fragColor = vec4(mix(color, soft.rgb, soft.a), 1.0);
-        return;
-    }
     bool behindPage = dist > BehindPage * k && page.x > CoverWidth && page.x < 1.0 - CoverWidth;
-    if (element && !behindPage && page.y >= clip.x && page.y <= clip.y) {
+    if (ContentBlur > 0.0 && rightPage && inClip && !sharp) {
+        vec4 soft = blurred(texCoord, k);
+        color = mix(color, soft.rgb, soft.a);
+    } else if (element && !behindPage && inClip) {
         float edge = min(page.y - clip.x, clip.y - page.y);
-        fragColor = vec4(mix(color, raw, ClipFade > 0.0 ? min(edge / ClipFade, 1.0) : 1.0), 1.0);
-        return;
+        color = mix(color, raw, ClipFade > 0.0 ? min(edge / ClipFade, 1.0) : 1.0);
+    } else {
+        ink.a = 0.0;
     }
-    fragColor = vec4(color, 1.0);
+    fragColor = vec4(mix(color, ink.rgb, ink.a), 1.0);
 }

@@ -77,6 +77,14 @@ void main() {
 
     vec4 color = texColor * vertexColor * ColorModulator;
 
+    #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+    // The page shader needs to know what is behind translucent text, so every other pixel of it stays free
+    if (vertexColor.a < 0.9 && mia_overlay_camera()) {
+        if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) > 0.5) discard;
+        color.a = texColor.a;
+    }
+    #endif
+
     if (color.a < 0.1) {
         discard;
     }
