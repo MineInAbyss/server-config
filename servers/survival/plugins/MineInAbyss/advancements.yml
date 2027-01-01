@@ -32,8 +32,9 @@ advancements:
     description: "Finish the tutorial"
     requires: [tgp/rope_climbing]
     conditions:
-      - type: visit
-        regions: [tutorial_exit]
+      - type: geary_action
+        id: tutorial_complete
+        text: "Finish the tutorial"
 
   - id: tgp/edge_of_the_abyss
     name: "Edge of the Abyss"
