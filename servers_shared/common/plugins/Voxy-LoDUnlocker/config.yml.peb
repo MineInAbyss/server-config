@@ -17,16 +17,16 @@ radii:
   - 2304
 # Limits how many regions a player can unlock for the first time, so the map cannot be collected by teleporting or flying through it.
 # Every value is per lod level, lod 0 first. A region costs one the first time a player gets it and is free from then on, the nearest regions go first.
-# With these values collecting all of lod 0 takes about 35 hours online and all of lod 1 about 26, about as long as walking the map with a chunk downloader.
+# With these values collecting all of lod 0 takes about 16 hours online and all of lod 1 about 11.
 # What each player owns is kept in the ledgers folder, per pack id
 budget:
   enabled: true
   # What a new player starts with
-  start: [300, 600]
+  start: [600, 1200]
   # The most that can be saved up
-  max: [400, 1000]
+  max: [800, 2000]
   # Gained while online
-  per-hour: [100, 120]
+  per-hour: [200, 240]
   # Regions this close always unlock, even with nothing left
   always-radius: 96
 # Appends every key grant to grants.log in this folder, with the player, their position and the number of keys.
