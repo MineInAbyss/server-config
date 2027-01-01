@@ -324,6 +324,16 @@
             "name": "ClipFade",
             "type": "float",
             "value": 0.05
+          },
+          {
+            "name": "BlurredFrom",
+            "type": "float",
+            "value": 0.0
+          },
+          {
+            "name": "ContentBlur",
+            "type": "float",
+            "value": 0.0
           }
         ]
       }

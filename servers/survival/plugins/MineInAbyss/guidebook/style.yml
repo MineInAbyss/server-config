@@ -24,6 +24,10 @@ colors:
   dimmed: "#a8a8a8"
   marked: "#2a7a2a"
   summary: "#3a3a3a"
+  # Tints creatures in the bestiary that a player has not seen
+  smudge: "#221612"
+  # Fills the scrollbar line, its outline stays dark
+  scrollbar: "#b9804a"
 layout:
   # Share of the screen height the book covers, text and images follow it
   bookHeight: 0.68
@@ -48,7 +52,6 @@ layout:
   tabSpacing: 0.03
   tabOverlap: 0.03
   slotGap: 0.01
-  mobsPerPage: 9
   placesTop: 0.1
   scrollMargin: 0.01
   profile:
@@ -78,16 +81,23 @@ layout:
     gallery: { x: 0.535, y: 0.18, w: 0.38, h: 0.75 }
     galleryColumns: 3
     galleryGap: 0.011
-    scrollbar: { x: 0.928, y: 0.108, w: 0.02, h: 0.787 }
+    scrollbar: { x: 0.934, y: 0.122, w: 0.008, h: 0.756 }
+  bestiary:
+    gallery: { x: 0.535, y: 0.215, w: 0.38, h: 0.71 }
+    columns: 4
+    # It scrolls by whole rows, this many fit in its height
+    rows: 4
+    columnGap: 0.0104
+    rowGap: 0.033
+    # Height of the checkmark on a recorded creature
+    mark: 0.041
+    # Of the ones a player has not killed yet, in page heights
+    blur: 0.0055
+    scrollbar: { x: 0.9295, y: 0.122, w: 0.008, h: 0.756 }
   mapIcons:
     gap: 0.008
     width: 0.03
     hereWidth: 0.027
-  # Offsets from the right edge of the right page and from the bottom of the book
-  pager:
-    previousX: 0.1
-    nextX: 0.05
-    y: 0.12
   # Offsets from the bottom right corner of the book
   backTag:
     x: 0.03
@@ -113,10 +123,6 @@ reveal:
 text:
   back: "Back"
   close: "Close"
-  previous: "Previous"
-  next: "Next"
-  previousGlyph: "▲"
-  nextGlyph: "▼"
   checked: ":guidebook_checkbox_checked:"
   unchecked: ":guidebook_checkbox:"
   unknown: ":guidebook_slot_unknown:"

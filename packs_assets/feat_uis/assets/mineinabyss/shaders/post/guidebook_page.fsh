@@ -41,6 +41,8 @@ layout(std140) uniform OverlayConfig {
     float CoverWidth;
     float Painted;
     float ClipFade;
+    float BlurredFrom;
+    float ContentBlur;
 };
 
 layout(location = 0) in vec2 texCoord;
@@ -86,6 +88,28 @@ vec3 paint(vec3 paper, vec2 local) {
     return mix(paper, painted, wear(local * size, size));
 }
 
+// Blurs only what is drawn from BlurredFrom to BehindPage, and leaves out what the cursor or a tooltip covers
+vec4 blurred(vec2 at, float k) {
+    vec2 stride = vec2(ContentBlur * Scale * 0.5 * OutSize.y) / OutSize;
+    vec3 color = vec3(0.0);
+    float covered = 0.0;
+    float total = 0.0;
+    for (int x = -5; x <= 5; x++) {
+        for (int y = -5; y <= 5; y++) {
+            vec2 sampled = at + vec2(x, y) * stride;
+            float depth = texture(DepthSampler, sampled).r;
+            float dist = depth > 0.0 ? Near / depth : 1.0e9;
+            if (dist < BlurredFrom * k) continue;
+            float weight = exp(-float(x * x + y * y) / 8.0);
+            total += weight;
+            if (dist > BehindPage * k) continue;
+            color += texture(InSampler, sampled).rgb * weight;
+            covered += weight;
+        }
+    }
+    return covered > 0.0 ? vec4(color / covered, covered / total) : vec4(0.0);
+}
+
 void main() {
     vec3 raw = texture(InSampler, texCoord).rgb;
     // Depth is reversed and cleared to 0
@@ -128,6 +152,12 @@ void main() {
             color = mix(color, image.rgb, image.a);
             element = false;
         }
+    }
+    bool sharp = element && dist < BlurredFrom * k;
+    if (ContentBlur > 0.0 && !sharp && page.x >= 0.5 && page.x <= 1.0 && page.y >= clip.x && page.y <= clip.y) {
+        vec4 soft = blurred(texCoord, k);
+        fragColor = vec4(mix(color, soft.rgb, soft.a), 1.0);
+        return;
     }
     bool behindPage = dist > BehindPage * k && page.x > CoverWidth && page.x < 1.0 - CoverWidth;
     if (element && !behindPage && page.y >= clip.x && page.y <= clip.y) {

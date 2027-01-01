@@ -15,16 +15,22 @@ unlocks:
   entry: { seen: 1 }
   stats: { kills: 1 }
   lore: { kills: 10 }
-# A creature is recorded once all of its unlocks are met, and gets the mark behind its name
+# A mob in the gallery is blurred until its stats are unlocked, and dark too until its entry is
+# A creature is recorded once all of its unlocks are met, and gets a checkmark in the gallery
 # count is above the lines on the left page, complete takes its place at 100%
-# seal is below the seal on the page of a complete layer. color is the line over every layer
+# seal is the hover text of the seal a complete layer gets. color is the line over every layer
 completion:
   total: Whole bestiary
   count: "{done} of {total}, {percent}%"
   complete: "<gradient:#c4553a:#d9a520:#2f8f96><b>100%"
   seal: "<gradient:#c4553a:#d9a520:#2f8f96><b>Complete"
-  mark: ":guidebook_checkmark:"
   color: "#ffc94a"
+# Second line of the tooltip in the gallery. kills is for a mob whose lore is still locked
+hints:
+  unseen: "<gray>Not seen yet"
+  nameless: "<gray>Not killed yet"
+  kills: "<gray>{done} of {total} kills"
+  recorded: "<green>Recorded"
 # types is what counts as the mob in game, the MythicMobs mob named like its id when left out
 mobs:
   - id: okibo
