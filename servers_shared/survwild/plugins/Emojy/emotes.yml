@@ -924,6 +924,21 @@ emotes:
     texture: mineinabyss:ui/mia_guidebook/guidebook_frame_used.png
     height: 44
     ascent: 44
+  - id: guidebook_slot
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_slot.png
+    height: 10
+    ascent: 8
+  - id: guidebook_slot_checked
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_slot_checked.png
+    height: 10
+    ascent: 8
+  - id: guidebook_slot_unknown
+    font: mineinabyss:mia_guidebook
+    texture: mineinabyss:ui/mia_guidebook/guidebook_slot_unknown.png
+    height: 10
+    ascent: 8
   - id: guidebook_locked
     font: mineinabyss:mia_guidebook
     texture: mineinabyss:ui/mia_guidebook/guidebook_locked.png

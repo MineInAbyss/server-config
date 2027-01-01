@@ -128,9 +128,9 @@ text:
   next: "Next"
   previousGlyph: "▲"
   nextGlyph: "▼"
-  checked: "☑"
-  unchecked: "☐"
-  unknown: "☐"
+  checked: ":guidebook_slot_checked:"
+  unchecked: ":guidebook_slot:"
+  unknown: ":guidebook_slot_unknown:"
   # Empty to hide, object glyphs like heads are tinted by the text colour
   hereMarker: "<white><head:{player}>"
 # Where textures/map.png sits on the left page
