@@ -21,7 +21,7 @@ set.recipes:
       S: { prefab: mineinabyss:stingerhead_scale }
       F: { prefab: mineinabyss:hammerbeak_feather }
       H: { type: minecraft:honey_bottle }
-    shape:
-      - " S "
-      - "FHF"
-      - "FFF"
+    configuration: |-
+      | S |
+      |FHF|
+      |FFF|
