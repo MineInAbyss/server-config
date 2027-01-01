@@ -26,10 +26,13 @@ backgrounds:
   inUse: "<green>In use"
   use: "<gray>Click to use"
   locked: "<red>Locked"
+  buy: "<gray>Click to buy for {cost}"
+  confirmBuy: "<yellow>Click again to buy for {cost}"
   # The id is an Emojy emote, whose texture is also what gets painted on the left page
   # Players keep their choice by id, and one whose background is gone gets the first
   # With a locked text only players who unlocked the background can use it, and the text tells the rest how to get it
-  # Dialogs, trigger points and npcs unlock one with the action mineinabyss:unlock_background: <id>
+  # With a cost players can buy it here, it takes orthCoins, mittyTokens and items
+  # Advancements, dialogs, trigger points and npcs unlock one with the action mineinabyss:unlock_background: <id>
   # Dialogs can check for it with the condition mineinabyss:unlocked: background:<id>
   # Everyone has the first, it cannot be locked
   #   - id: seeker_camp
@@ -40,18 +43,27 @@ backgrounds:
       name: Orth
     - id: golden_bridge
       name: Golden Bridge
+      locked: "<gray>Ride the Okibo-Line"
     - id: layer2_windmills
       name: Inverted Forest
+      locked: "<gray>Enter the <#175ABF>2nd layer"
     - id: seeker_camp
       name: Seeker Camp
-    - id: nanachi_hut
-      name: Nanachi's Hideout
+      locked: "<gray>Complete the advancement <i>Seeker Camp</i>"
     - id: ancient_ship
       name: Ancient Ship
+      locked: "<gray>Find the Ancient Ship in the <#D428B1>3rd layer"
+    - id: nanachi_hut
+      name: Nanachi's Hideout
+      locked: "<gray>Find Nanachi's Hideout in the <#9E1E84>4th layer"
     - id: funeral_plaque
       name: Funeral Plaque
+      cost:
+        orthCoins: 10
     - id: layer6
       name: Capital
+      cost:
+        mittyTokens: 1
 stats:
   hint: Stats
   guild:

@@ -207,6 +207,8 @@ advancements:
     conditions:
       - type: visit
         regions: [poi_l2_seeker_camp]
+    onComplete:
+      - mineinabyss:unlock_background: seeker_camp
 
   - id: tgp/the_great_fault
     name: "The Great Fault"
@@ -411,6 +413,43 @@ advancements:
         category: relic_l4_l5
         regions: [layer0]
 
+  # Hidden ones are not on the map and complete without a message or toast, these unlock the profile backgrounds
+  - id: background/golden_bridge
+    name: "Golden Bridge background"
+    hidden: true
+    conditions:
+      - type: geary_action
+        id: okibo_ride
+        text: "Ride the Okibo-Line"
+    onComplete:
+      - mineinabyss:unlock_background: golden_bridge
+
+  - id: background/layer2_windmills
+    name: "Inverted Forest background"
+    hidden: true
+    conditions:
+      - type: visit
+        regions: [layer2]
+    onComplete:
+      - mineinabyss:unlock_background: layer2_windmills
+
+  - id: background/ancient_ship
+    name: "Ancient Ship background"
+    hidden: true
+    conditions:
+      - type: visit
+        regions: [l3s1_ancientship_cave]
+    onComplete:
+      - mineinabyss:unlock_background: ancient_ship
+
+  - id: background/nanachi_hut
+    name: "Nanachi's Hideout background"
+    hidden: true
+    conditions:
+      - type: visit
+        regions: [poi_l4_nanachi_hut]
+    onComplete:
+      - mineinabyss:unlock_background: nanachi_hut
 
 itemCategories:
   - categoryName: bonfire_ingredient
