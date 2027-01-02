@@ -43,7 +43,7 @@ l5s3_snw:
     - maxNearby:
         amount: 4
     - blockBelow:
-        allow: [“#snow”, snow_carpet]
+        allow: [“#snow”, snow_carpet, “#ice”]
 
 # AIR
 l5s3_air_onitsuchi: { inherit: l5s3_air, type: mm:onitsuchi, priority: 0.5 }

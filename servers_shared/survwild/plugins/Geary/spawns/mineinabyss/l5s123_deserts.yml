@@ -41,6 +41,7 @@ l5s123_deserts_air_hashofu: { inherit: l5s123_deserts_air, type: mm:hashofu, pri
 # WTR
 
 # GND
+l5s123_deserts_gnd_octoliar: { inherit: l5s123_deserts_gnd_hos, type: mm:octoliar, priority: 2 }
 l5s123_deserts_gnd_swarmshocker: { inherit: l5s123_deserts_gnd_hos, type: mm:swarmshocker, priority: 2 }
 l5s123_deserts_gnd_swarmhoarder: { inherit: l5s123_deserts_gnd_hos, type: mm:swarmhoarder, priority: 2 }
 l5s123_deserts_gnd_chikyuoebi: { inherit: l5s123_deserts_gnd_hos, type: mm:chikyuoebi, priority: 2 }

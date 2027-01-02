@@ -1,0 +1,9 @@
+set.recipes:
+  discoverRecipes: true
+  group: "minecraft:rooted_dirt"
+  recipes:
+    - type: shapeless
+      result: { type: minecraft:rooted_dirt, amount: 8 }
+      items:
+        - type: minecraft:dirt
+        - prefab: mineinabyss:roots

@@ -9,7 +9,7 @@ set.recipes:
       items:
         T: { type: minecraft:redstone_torch }
         S: { type: minecraft:stone }
-        A: { prefab: mineinabyss:amber}
+        A: { prefab: mineinabyss:brain}
       shape:
         - " T "
         - "TAT"
