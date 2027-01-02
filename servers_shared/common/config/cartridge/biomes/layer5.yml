@@ -1,7 +1,15 @@
 mineinabyss:l5_default:
   parent: plains
+  waterColor: "#35566e"
   attributes:
-    minecraft:visual/ambient_light_color: "#0a0a0a"
+    minecraft:visual/ambient_light_color: "#1d2329"
+    minecraft:visual/sky_light_factor: 0.42
+    minecraft:visual/sky_light_color: "#d2deec"
+    minecraft:visual/sky_color: "#101a24"
+    minecraft:visual/fog_color: "#15202b"
+    minecraft:visual/fog_start_distance: 60
+    minecraft:visual/fog_end_distance: 1400
+    minecraft:visual/cloud_color: "#00000000"
 
 mineinabyss:l5_idofront:
   parent: mineinabyss:l5_default

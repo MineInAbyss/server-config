@@ -1,9 +1,17 @@
 mineinabyss:l3_default:
   parent: plains
   attributes:
-    minecraft:visual/ambient_light_color: "#0a0a0a"
+    minecraft:visual/ambient_light_color: "#1c1c1a"
+    minecraft:visual/sky_light_factor: 0.8
+    minecraft:visual/sky_color: "#0c0c0c"
+    minecraft:visual/fog_color: "#0c0c0c"
+    minecraft:visual/cloud_color: "#00000000"
 
 mineinabyss:l3_center:
   parent: mineinabyss:l3_default
   attributes:
-    minecraft:visual/ambient_light_color: "#262521"
+    minecraft:visual/ambient_light_color: "#3e3b36"
+    minecraft:visual/sky_light_factor: 0.8
+    minecraft:visual/sky_color: "#0c0c0c"
+    minecraft:visual/fog_color: "#0c0c0c"
+    minecraft:visual/cloud_color: "#00000000"

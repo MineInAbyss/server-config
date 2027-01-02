@@ -1,19 +1,33 @@
 mineinabyss:l2_default:
   parent: plains
   attributes:
-    minecraft:visual/ambient_light_color: "#0a0a0a"
+    minecraft:visual/ambient_light_color: "#181d1c"
+    minecraft:visual/sky_light_factor: 0.9
+    minecraft:visual/sky_color: "#0c1311"
+    minecraft:visual/fog_color: "#0c1311"
+    minecraft:visual/cloud_color: "#00000000"
 
 mineinabyss:l2_invforest_ceiling:
   parent: plains
   fogColor: "#fce3f9"
   attributes:
-    minecraft:visual/ambient_light_color: "#050505"
+    minecraft:visual/ambient_light_color: "#17141b"
+    minecraft:visual/sky_light_factor: 0.65
+    minecraft:visual/sky_light_color: "#e2dcee"
+    minecraft:visual/sky_color: "#120d18"
+    minecraft:visual/fog_color: "#120d18"
+    minecraft:visual/cloud_color: "#00000000"
 
 mineinabyss:l2_invforest_jungle:
   parent: plains
   fogColor: "#abc9c3"
   attributes:
-    minecraft:visual/ambient_light_color: "#050505"
+    minecraft:visual/ambient_light_color: "#17141b"
+    minecraft:visual/sky_light_factor: 0.65
+    minecraft:visual/sky_light_color: "#e2dcee"
+    minecraft:visual/sky_color: "#120d18"
+    minecraft:visual/fog_color: "#120d18"
+    minecraft:visual/cloud_color: "#00000000"
 
 mineinabyss:l2_invforest_jungle_rohanalake:
   parent: mineinabyss:l2_invforest_jungle
@@ -22,5 +36,10 @@ mineinabyss:l2_invforest_jungle_rohanalake:
 mineinabyss:l2_invforest_center:
   parent: plains
   attributes:
-    minecraft:visual/ambient_light_color: "#080808"
+    minecraft:visual/ambient_light_color: "#17141b"
     minecraft:visual/fog_start_distance: 150
+    minecraft:visual/sky_light_factor: 0.65
+    minecraft:visual/sky_light_color: "#e2dcee"
+    minecraft:visual/sky_color: "#120d18"
+    minecraft:visual/fog_color: "#120d18"
+    minecraft:visual/cloud_color: "#00000000"
