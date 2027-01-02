@@ -37,7 +37,7 @@ stinger:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Misc
     - look{} @target ~onTimer:20
@@ -91,7 +91,7 @@ stinger2:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Misc
     - look{} @target ~onTimer:20

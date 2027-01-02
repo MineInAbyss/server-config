@@ -28,7 +28,7 @@ daikonchu:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2
   Skills:
     - cancelevent{sync=true} @Self ~onAttack
     - skill{s=Changetarget} ~onTimer:160 <99%

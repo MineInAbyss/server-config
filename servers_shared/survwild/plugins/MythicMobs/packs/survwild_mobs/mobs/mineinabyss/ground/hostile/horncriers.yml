@@ -46,7 +46,7 @@ woodcrier:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2
   Skills:
     ####### Misc
     - DefaultState{m=horncrier_easy;t=walk;s=not_in_combat} @self ~onSpawnOrLoad

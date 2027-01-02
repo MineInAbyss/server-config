@@ -43,7 +43,7 @@ ashimite:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Shear interactions
     - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}

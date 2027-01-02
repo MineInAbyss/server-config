@@ -41,7 +41,7 @@ yomotsubi:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Misc
     - bodyclamp{m=yomotsubi;c=15} @self ~onSpawnOrLoad
@@ -100,7 +100,7 @@ shiratsubi:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Misc
     - bodyclamp{m=shiratsubi;c=15} @self ~onSpawnOrLoad

@@ -38,7 +38,7 @@ sporemanta:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Misc
     - potion{t=LEVITATION;l=4;force=true;p=true;d=5} @self ~onTimer:1 ?onground{}

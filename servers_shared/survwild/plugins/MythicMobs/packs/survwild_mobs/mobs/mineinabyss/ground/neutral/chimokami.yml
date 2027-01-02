@@ -37,7 +37,7 @@ chimokami:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 1.5
   Skills:
     ####### Combat
     - cancelevent{sync=true} @self ~onAttack

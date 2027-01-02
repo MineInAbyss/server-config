@@ -37,7 +37,7 @@ silkfang:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2.5
   Skills:
     ####### Combat
     - skill{s=silkfang_web;delay=<random.0to20>} @self ~onDamaged 0.65

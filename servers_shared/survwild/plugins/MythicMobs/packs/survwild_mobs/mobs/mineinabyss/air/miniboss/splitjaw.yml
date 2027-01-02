@@ -42,7 +42,7 @@ splitjaw:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 3
   Skills:
     # - CancelEvent{sync=true} ~onAttack
     - bodyclamp{m=splitjaw;c=15} @self ~onSpawnOrLoad

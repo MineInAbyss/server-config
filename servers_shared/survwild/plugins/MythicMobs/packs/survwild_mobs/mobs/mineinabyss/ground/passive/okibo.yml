@@ -39,7 +39,7 @@ okibo:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2.5
   Skills:
     ####### Misc
     - goto{speed=1.0;sh=10;sv=6} @BlocksInRadius{r=16;m=GRASS_BLOCK;limit=1;sort=RANDOM} ~onTimer:600 ?!incombat

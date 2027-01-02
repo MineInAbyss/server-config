@@ -37,7 +37,7 @@ amberfly:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2
   Skills:
     ####### Headshot interactions
     - setvariable{var=caster.impacts_to_stun_counter;value="<caster.var.impacts_to_stun>";type=INTEGER} @self ~onSpawnOrLoad

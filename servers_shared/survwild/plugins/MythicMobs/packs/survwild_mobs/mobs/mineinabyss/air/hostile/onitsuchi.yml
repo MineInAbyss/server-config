@@ -39,7 +39,7 @@ onitsuchi:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2
   Skills:
     # - CancelEvent{sync=true} ~onAttack
     - bodyclamp{m=onitsuchi;c=15} @self ~onSpawnOrLoad

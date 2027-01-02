@@ -36,7 +36,7 @@ himushi:
   Geary:
     mineinabyss:mob_health_bar:
       style: default
-      scale: 1
+      scale: 2
   Skills:
     ####### Misc
     #- skill{s=generic_shell_damaged;stacks=1;mob=himushi} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
