@@ -5,13 +5,14 @@ set.item:
   maxStackSize: 1
   maxDamage: 100
   lore:
-  - <yellow>Knife.
-  - <font:small_text><gray><shadow:#00000000>Used to shear and cut.
+  - <yellow>Tool used for shearing and cutting.
+  - <font:small_text><gray><shadow:#00000000>Right click ability. Works on some mobs.
 resourcepack:
   model: mineinabyss:item_crafted/gear/utility/knife
   textures:
     layers:
     - mineinabyss:item_crafted/gear/utility/knife
+  parentModel: item/handheld
 
 set.recipes: 
   discoverRecipes: true
@@ -21,7 +22,6 @@ set.recipes:
     - type: shapeless
       items:
         - type: minecraft:stick
-        - type: minecraft:iron_ingot
         - type: minecraft:iron_ingot
 creative_tab:
   category: Gear
