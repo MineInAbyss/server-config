@@ -69,6 +69,7 @@ shroombear:
 
     ####### Saddle interactions
     - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
+    - cancelevent ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?variableInRange{var=caster.shroom_3;value=>0} ?~holding{m=saddle}
     - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?variableInRange{var=caster.shroom_3;value=<1} ?~holding{m=saddle}
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
     - mountmodel{mid=shroombear;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
