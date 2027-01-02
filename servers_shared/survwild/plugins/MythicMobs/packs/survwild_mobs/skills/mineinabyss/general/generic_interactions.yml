@@ -45,12 +45,16 @@ generic_saddle_mob:
     - consumeslot @trigger
     - delay 5
     - state{s=saddle_off;remove=true;li=0;lo=0} @self
+    - state{s=saddle_mushroom;remove=false;li=0;lo=0} @self ?mythicmobtype{t=shroombear}
+    - state{s=saddle_bound;remove=false;li=0;lo=0} @self ?mythicmobtype{t=rockwalker}
     - variableadd{var=caster.saddled;amount=1} @self
 
 generic_unsaddle_mob:
   Cooldown: 5
   Skills:
     - state{s=saddle_off;remove=false;li=0;lo=0} @self
+    - state{s=saddle_mushroom;remove=true;li=0;lo=0} @self ?mythicmobtype{t=shroombear}
+    - state{s=saddle_bound;remove=true;li=0;lo=0} @self ?mythicmobtype{t=rockwalker}
     - delay 5
     - variablesubtract{var=caster.saddled;amount=1} @self
     - giveitem{i=saddle} @trigger

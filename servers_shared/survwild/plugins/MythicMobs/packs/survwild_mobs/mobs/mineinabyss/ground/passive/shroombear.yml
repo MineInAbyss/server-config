@@ -35,10 +35,12 @@ shroombear:
     shroom_4: int/1
     shroom_5: int/1
     shroom_6: int/1
+    saddled: int/0
   Model:
     Id: shroombear
     ViewRadius: 48
-    Drive: false
+    Drive: true
+    Ride: true
     DamageTint: true
     Scale: 0.8
   Drops:
@@ -65,8 +67,15 @@ shroombear:
     - skill{s=shroombear_shroom_shear;shroom_number=5} ~onInteract ?hitbox{h=b_shroom5} ?variableInRange{var=caster.shroom_5;value=>0} ?~holding{m=SHEARS}
     - skill{s=shroombear_shroom_shear;shroom_number=6} ~onInteract ?hitbox{h=b_shroom6} ?variableInRange{var=caster.shroom_6;value=>0} ?~holding{m=SHEARS}
 
+    ####### Saddle interactions
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?variableInRange{var=caster.shroom_3;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
+    - mountmodel{mid=shroombear;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
+
     ####### Variable mob drops
     - dropitem{i=ShroombearShroomDrop;dynamic=true;repeat=<caster.var.shrooms>-1;repeatInterval=1} @self ~onDeath ?variableInRange{var=caster.shrooms;value=>0}
+    - dropitem{i=saddle 1} @self ~onDeath ?variableInRange{var=caster.saddled;value=>0}
 
     ####### Sound
     - skill{s=shroombear_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33

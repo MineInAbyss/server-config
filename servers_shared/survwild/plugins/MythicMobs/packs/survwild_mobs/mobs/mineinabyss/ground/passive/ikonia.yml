@@ -15,12 +15,16 @@ ikonia:
     Silent: true
     FollowRange: 48
     MaxCombatDistance: 35
+  Variables:
+    saddled: int/0
   Model:
     Id: Ikonia
     ViewRadius: 48
-    Drive: false
+    Drive: true
+    Ride: true
     DamageTint: true
     Scale: 1
+    Step: 1.1
   Drops:
     - geary mineinabyss:ikonia_plate 1 1
 
@@ -36,3 +40,12 @@ ikonia:
     - skill{s=tjDeath} @self ~onDeath
     - skill{s=i_retreat} @self ~onDamaged
     - skill{s=i_hurt} @self ~onTimer:10
+
+    ####### Saddle interactions
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
+    - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
+    - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
+    - mountmodel{mid=ikonia;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
+
+    ####### Variable mob drops
+    - dropitem{i=saddle 1} @self ~onDeath ?variableInRange{var=caster.saddled;value=>0}

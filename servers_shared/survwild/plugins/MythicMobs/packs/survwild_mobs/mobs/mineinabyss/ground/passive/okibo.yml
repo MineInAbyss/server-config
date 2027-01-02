@@ -42,7 +42,6 @@ okibo:
       scale: 1
   Skills:
     ####### Misc
-    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - goto{speed=1.0;sh=10;sv=6} @BlocksInRadius{r=16;m=GRASS_BLOCK;limit=1;sort=RANDOM} ~onTimer:600 ?!incombat
 
     ####### Shear interactions
@@ -54,6 +53,7 @@ okibo:
     - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<3}
 
     ####### Saddle interactions
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
     - mountmodel{mid=okibo;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}

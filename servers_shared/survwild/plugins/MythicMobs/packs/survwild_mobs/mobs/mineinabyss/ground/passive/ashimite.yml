@@ -45,9 +45,6 @@ ashimite:
       style: default
       scale: 1
   Skills:
-    #######  Misc
-    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
-
     ####### Shear interactions
     - skill{s=generic_shear_mob;shear_drop=light_blue_wool;shear_amount=<random.4to6>} ~onInteract ?variableInRange{var=caster.shearable;val=>0} ?~holding{m=shears}
 
@@ -57,12 +54,14 @@ ashimite:
     - variableadd{var=caster.milkable;amount=1} @self ~onTimer:600 ?variableInRange{var=caster.milkable;value=<2}
 
     ####### Saddle interactions
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
     - mountmodel{mid=ashimite;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}
 
     ####### Variable mob drops
     - dropitem{i=light_blue_wool 4-6;dynamic=true} @self ~onDeath ?variableInRange{var=caster.shearable;value=>0}
+    - dropitem{i=saddle 1} @self ~onDeath ?variableInRange{var=caster.saddled;value=>0}
 
     ####### Sounds
     - skill{s=ashimite_ambient;delay=<random.0to10>} @self ~onTimer:95 0.33

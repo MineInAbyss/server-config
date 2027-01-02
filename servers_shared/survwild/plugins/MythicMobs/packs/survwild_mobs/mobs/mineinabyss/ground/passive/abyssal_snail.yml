@@ -38,11 +38,11 @@ abyssal_snail:
       scale: 1
   Skills:
     ####### Misc
-    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - skill{s=generic_breathe} @self ~onSpawnOrLoad
     #- skill{s=generic_shell_damaged;stacks=2;mob=abyssal_snail} @self ~onDamaged{bones=b_stone} ?~holding{m=#PICKAXES}
 
     ####### Saddle interactions
+    - state{s=saddle_off;remove=false;li=0;lo=0} @self ~onSpawnOrLoad
     - skill{s=generic_saddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=<1} ?~holding{m=saddle}
     - skill{s=generic_unsaddle_mob} ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?!hasPassenger ?~crouching
     - mountmodel{mid=abyssal_snail;mode=walking} @trigger ~onInteract ?variableInRange{var=caster.saddled;value=>0} ?~!crouching ?~!holding{m=bucket} ?~!holding{m=bowl} ?~!holding{m=shears}

@@ -130,6 +130,8 @@ shroombear_sheared_end2:
     - variableadd{var=caster.shroom_2;amount=1} @self
 
 shroombear_sheared_end3:
+  Conditions:
+    - varInRange{var=caster.saddled;val=>0} false
   Cooldown: 1
   Skills:
     - delay 40
